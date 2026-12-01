@@ -1,0 +1,136 @@
+{
+  "theme": {
+    "primary": "#0F2347",
+    "secondary": "#148F77",
+    "accent": "#F59E0B"
+  },
+  "gsheetUrl": "https://script.google.com/macros/s/AKfycbwAT-zTyakCy0-ucKxrjoqrDHM4YthnXtTR3NH6CEt0YmTBLw0Pv_amd3ILBTGGQWg7-g/exec",
+  "contactAddress": "Universiti Utara Malaysia, 06010 UUM Sintok, Kedah Darul Aman",
+  "contactEmail": "perisai@gw.uum.edu.my",
+  "heroBadge": "WADAH KEBAJIKAN STAF • UNIVERSITI UTARA MALAYSIA",
+  "heroTitleHtml": "Menyantuni Amanah,<br/>Memperkasa Potensi <span class=\"text-perisai-teal\">Anak-Anak Syurga</span> Warga UUM",
+  "heroSubtitle": "PERISAI UUM ialah persatuan kebajikan dan jaringan sokongan rasmi bagi staf Universiti Utara Malaysia yang dikurniakan anak-anak istimewa (OKU / keperluan khas). Kami berdiri bersama ibu bapa melalui sokongan moral, perkongsian ilmu terapi, dan advokasi inklusif di kampus.",
+  "cardBadge": "Setiap Anak Istimewa Punya Cahaya Tersendiri",
+  "cardTitle": "Anda Tidak Bersendirian Dalam Perjalanan Ini",
+  "cardDesc": "Membesarkan anak-anak syurga memerlukan kekuatan jiwa, kesabaran, dan sokongan persekitaran yang memahami. Di PERISAI UUM, setiap keluarga staf adalah sebahagian daripada keluarga besar yang saling menguatkan.",
+  "heroHighlights": [
+    {
+      "icon": "home",
+      "color": "teal",
+      "title": "Ruang Selamat Ibu Bapa Staf",
+      "desc": "Berkongsi pengalaman, emosi, dan panduan penjagaan."
+    },
+    {
+      "icon": "puzzle",
+      "color": "amber",
+      "title": "Intervensi Awal & Terapi",
+      "desc": "Akses bengkel pakar terapi pertuturan, cara kerja & tingkah laku."
+    },
+    {
+      "icon": "heart-handshake",
+      "color": "navy",
+      "title": "Kebajikan & Advokasi Kampus",
+      "desc": "Menyuarakan keperluan kemudahan mesra OKU warga UUM."
+    }
+  ],
+  "stats": [
+    {
+      "icon": "users",
+      "color": "navy",
+      "value": "120+",
+      "label": "Ahli Staf Berdaftar"
+    },
+    {
+      "icon": "smile",
+      "color": "teal",
+      "value": "145+",
+      "label": "Anak-Anak Istimewa Disantuni"
+    },
+    {
+      "icon": "calendar",
+      "color": "amber",
+      "value": "24",
+      "label": "Bengkel & Sesi Sokongan"
+    },
+    {
+      "icon": "handshake",
+      "color": "teal",
+      "value": "12",
+      "label": "Rakan Kerjasama & Terapi"
+    }
+  ],
+  "pillars": [
+    {
+      "icon": "heart-handshake",
+      "color": "teal",
+      "title": "Kebajikan & Sokongan Emosi",
+      "desc": "Menjadi kumpulan sokongan rakan sebaya bagi ibu bapa berkongsi pengalaman, cabaran, serta menyalurkan bantuan kebajikan ahli."
+    },
+    {
+      "icon": "sparkles",
+      "color": "amber",
+      "title": "Intervensi & Pendidikan Khas",
+      "desc": "Menganjurkan bengkel terapi cara kerja, terapi pertuturan, pengurusan tingkah laku, dan bimbingan pendidikan bersama pakar jemputan."
+    },
+    {
+      "icon": "shield-check",
+      "color": "navy",
+      "title": "Advokasi & Kemudahan Staf",
+      "desc": "Memudah cara maklumat berkaitan pendaftaran Kad OKU JKM, kemudahan cuti menjaga anak istimewa, serta fasiliti mesra OKU di sekitar Sintok."
+    }
+  ],
+  "programs": [
+    {
+      "tag": "Bengkel & Terapi",
+      "title": "Bengkel Intervensi Awal & Terapi Pertuturan",
+      "date": "Berkala / Semester",
+      "desc": "Sesi bimbingan praktikal bersama pakar terapi bagi membantu ibu bapa melatih kemahiran komunikasi dan motor halus anak di rumah."
+    },
+    {
+      "tag": "Komuniti & Keluarga",
+      "title": "Hari Keluarga Inklusif PERISAI UUM",
+      "date": "Tahunan",
+      "desc": "Aktiviti riadah santai dan sukaneka mesra sensori untuk mengeratkan silaturahim sesama keluarga staf UUM dalam suasana penuh kasih sayang."
+    },
+    {
+      "tag": "Kebajikan",
+      "title": "Ziarah Kasih & Bantuan Persekolahan PPKI",
+      "date": "Sepanjang Tahun",
+      "desc": "Penyaluran sumbangan kebajikan, alat bantuan pembelajaran khas serta sokongan moral kepada ahli yang memerlukan."
+    }
+  ],
+  "committee": [
+    {
+      "role": "Pengerusi",
+      "name": "YBhg. Prof. Madya Dr. Ahmad Zaki",
+      "dept": "Pusat Pengajian / UUM"
+    },
+    {
+      "role": "Timbalan Pengerusi",
+      "name": "Pn. Noraini binti Hashim",
+      "dept": "Jabatan Pendaftar UUM"
+    },
+    {
+      "role": "Setiausaha",
+      "name": "En. Mohd Faizal bin Ismail",
+      "dept": "UUMIT"
+    },
+    {
+      "role": "Bendahari",
+      "name": "Pn. Siti Aishah binti Rahman",
+      "dept": "Jabatan Bendahari"
+    }
+  ],
+  "announcements": [
+    {
+      "date": "Terkini",
+      "title": "Pendaftaran Keahlian Baharu Staf UUM Dibuka",
+      "content": "Warga staf UUM yang mempunyai anak-anak istimewa dialu-alukan mendaftar sebagai ahli PERISAI UUM bagi memudahkan penyaluran info kebajikan dan jemputan bengkel."
+    },
+    {
+      "date": "Info Kebajikan",
+      "title": "Panduan Kemudahan Cuti & Pendaftaran Kad OKU JKM",
+      "content": "Sekretariat sedia membantu ahli baharu dalam urusan rujukan pendaftaran Kad OKU serta maklumat kemudahan berkaitan di peringkat universiti."
+    }
+  ]
+}
