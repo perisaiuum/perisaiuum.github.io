@@ -271,6 +271,8 @@
           <h3 class="text-lg font-extrabold text-perisai-navy mb-1">Tanya Soalan / Pertanyaan</h3>
           <p class="text-xs text-slate-500 mb-4">Mesej anda akan direkodkan terus ke sistem sekretariat kami.</p>
           <form id="contact-form" class="space-y-3.5">
+            <!-- Honeypot anti-spam: manusia tidak nampak medan ini -->
+            <input type="text" name="laman" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">Nama Penuh</label>
               <input type="text" name="nama" required placeholder="Nama anda" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-perisai-teal" />
@@ -333,6 +335,8 @@
       </div>
 
       <form id="member-form" class="p-6 sm:p-8 space-y-4">
+        <!-- Honeypot anti-spam -->
+        <input type="text" name="laman" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Nama Penuh Staf *</label>
@@ -389,6 +393,11 @@
           <textarea name="catatan" rows="2" placeholder="Maklumat tambahan yang ingin dikongsikan dengan sekretariat..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-perisai-teal"></textarea>
         </div>
 
+        <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 leading-relaxed cursor-pointer">
+          <input type="checkbox" name="setuju" value="Ya" required class="mt-0.5 w-4 h-4 shrink-0 accent-[#148F77]" />
+          <span>Saya bersetuju maklumat ini, termasuk maklumat berkaitan anak saya, disimpan dan digunakan oleh Sekretariat PERISAI UUM untuk urusan keahlian dan kebajikan sahaja, dan tidak akan didedahkan kepada pihak lain tanpa kebenaran saya. *</span>
+        </label>
+
         <button type="submit" id="member-submit-btn" class="w-full py-3.5 rounded-xl bg-perisai-teal text-white font-bold text-sm hover:opacity-95 transition shadow-md flex items-center justify-center gap-2">
           <i data-lucide="check-circle" class="w-4 h-4"></i> Hantar Pendaftaran Keahlian
         </button>
@@ -423,7 +432,7 @@
         </div>
         <h4 class="text-lg font-extrabold text-perisai-navy">Pengesahan Pentadbir</h4>
         <p class="text-xs text-slate-500">Masukkan kata laluan pentadbir untuk mengurus kandungan, susunan, warna, dan pangkalan data.</p>
-        <input type="password" id="cms-password-input" placeholder="Kata laluan (Lalai: perisai2026)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-perisai-teal" />
+        <input type="password" id="cms-password-input" placeholder="Kata laluan pentadbir" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-perisai-teal" />
         <p id="cms-login-error" class="hidden text-xs text-red-600 font-semibold">Kata laluan tidak sah.</p>
         <button id="cms-login-submit" class="w-full py-2.5 rounded-xl bg-perisai-navy text-white font-bold text-sm hover:opacity-95 transition">
           Log Masuk Pentadbir
@@ -604,31 +613,199 @@
             </div>
             <ol class="text-xs text-slate-600 list-decimal list-inside space-y-1">
               <li>Log masuk ke <strong>Google Drive (perisai@gw.uum.edu.my)</strong> dan cipta satu <strong>Google Sheets</strong> baharu.</li>
-              <li>Klik menu <strong>Extensions &gt; Apps Script</strong>, padam kod sedia ada dan tampal kod di bawah.</li>
+              <li>Klik menu <strong>Extensions &gt; Apps Script</strong>, padam kod sedia ada dan tampal kod di bawah. Pilih fungsi <code>sediakanSheet</code> dan klik <strong>Run</strong> sekali untuk beri kebenaran.</li>
               <li>Klik <strong>Deploy &gt; New deployment &gt; Web app</strong>. Tetapkan <em>Execute as: Me</em> dan <em>Who has access: Anyone</em>.</li>
               <li>Salin <strong>Web app URL</strong> yang diberikan dan tampal pada ruangan di atas, kemudian klik <strong>Terbit Terus ke GitHub</strong>.</li>
             </ol>
-            <textarea id="apps-script-sample" readonly rows="8" class="w-full p-3 rounded-lg bg-slate-900 text-emerald-300 font-mono text-[11px] mt-2">function doPost(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var data = JSON.parse(e.postData.contents);
-  var sheetName = data.jenis === 'Pendaftaran_Ahli' ? 'Pendaftaran_Ahli' : 'Pertanyaan_Pelawat';
-  var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
-  
-  if (sheet.getLastRow() === 0) {
-    if (sheetName === 'Pendaftaran_Ahli') {
-      sheet.appendRow(['Tarikh/Masa', 'Nama Staf', 'No Staf', 'E-mel', 'No Telefon', 'PTJ', 'Kategori Anak', 'Status OKU', 'Catatan']);
-    } else {
-      sheet.appendRow(['Tarikh/Masa', 'Nama', 'No Telefon', 'PTJ', 'Soalan / Perkara']);
+            <textarea id="apps-script-sample" readonly rows="10" class="w-full p-3 rounded-lg bg-slate-900 text-emerald-300 font-mono text-[11px] mt-2">/**
+ * PERISAI UUM - Penerima borang laman web -&gt; Google Sheets
+ * Tampal dalam: Google Sheets &gt; Extensions &gt; Apps Script
+ *
+ * Langkah pertama: pilih fungsi "sediakanSheet" dan klik Run (sekali sahaja)
+ * untuk cipta tab, tajuk lajur dan beri kebenaran (authorize).
+ */
+
+const CONFIG = {
+  // E-mel yang menerima notifikasi ringkas setiap kali ada borang baharu.
+  // Kosongkan ('') jika tidak mahu notifikasi.
+  EMEL_NOTIFIKASI: 'perisai@gw.uum.edu.my',
+  MAX_PANJANG: 1000 // had aksara setiap medan (elak spam / data pelik)
+};
+
+const SHEETS = {
+  Pendaftaran_Ahli: [
+    'Tarikh/Masa', 'Nama Staf', 'No Staf', 'E-mel', 'No Telefon', 'PTJ',
+    'Kategori Anak', 'Status OKU', 'Catatan', 'Persetujuan PDPA', 'Status Semakan AJK'
+  ],
+  Pertanyaan_Pelawat: [
+    'Tarikh/Masa', 'Nama', 'No Telefon', 'PTJ', 'Soalan / Perkara', 'Status Jawapan'
+  ]
+};
+
+/* ---------------------------------------------------------------------- */
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  try {
+    if (!e || !e.postData || !e.postData.contents) {
+      return balas_(false, 'Tiada data diterima.');
+    }
+
+    let data;
+    try {
+      data = JSON.parse(e.postData.contents);
+    } catch (err) {
+      return balas_(false, 'Format data tidak sah.');
+    }
+
+    // Honeypot: medan tersembunyi "laman" hanya diisi oleh bot.
+    if (data.laman) return balas_(true, 'OK');
+
+    lock.waitLock(10000); // elak dua penghantaran serentak bertindih
+
+    if (data.jenis === 'Pendaftaran_Ahli') return simpanAhli_(data);
+    if (data.jenis === 'Pertanyaan_Pelawat') return simpanPertanyaan_(data);
+    return balas_(false, 'Jenis borang tidak dikenali.');
+  } catch (err) {
+    console.error(err);
+    return balas_(false, 'Ralat pelayan. Sila cuba sebentar lagi.');
+  } finally {
+    try { lock.releaseLock(); } catch (e2) {}
+  }
+}
+
+// Buka URL /exec dalam pelayar untuk semak Web App hidup.
+function doGet() {
+  return balas_(true, 'Pelayan borang PERISAI UUM aktif.');
+}
+
+/* ---------------------------------------------------------------------- */
+
+function simpanAhli_(d) {
+  const r = {
+    nama: bersih_(d.namaStaf),
+    noStaf: bersih_(d.noStaf),
+    emel: bersih_(d.emel).toLowerCase(),
+    telefon: bersih_(d.telefon),
+    ptj: bersih_(d.ptj),
+    kategori: bersih_(d.kategoriAnak),
+    oku: bersih_(d.statusOku),
+    catatan: bersih_(d.catatan),
+    setuju: d.setuju === 'Ya'
+  };
+
+  if (!r.nama || !r.noStaf || !r.emel || !r.telefon || !r.ptj || !r.kategori) {
+    return balas_(false, 'Sila lengkapkan semua medan bertanda *.');
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r.emel)) {
+    return balas_(false, 'Format e-mel tidak sah.');
+  }
+  const digit = r.telefon.replace(/\D/g, '');
+  if (digit.length &lt; 9 || digit.length &gt; 12) {
+    return balas_(false, 'No. telefon tidak sah.');
+  }
+  if (!r.setuju) {
+    return balas_(false, 'Sila tandakan persetujuan perlindungan data peribadi.');
+  }
+
+  const sheet = dapatkanSheet_('Pendaftaran_Ahli');
+
+  // Semak pendua berdasarkan No Staf (lajur C)
+  const akhir = sheet.getLastRow();
+  if (akhir &gt; 1) {
+    const sedia = sheet.getRange(2, 3, akhir - 1, 1).getValues()
+      .map(function (x) { return String(x[0]).replace(/^'/, '').trim().toUpperCase(); });
+    if (sedia.indexOf(r.noStaf.toUpperCase()) !== -1) {
+      return balas_(false, 'No. staf ini telah pun berdaftar. Hubungi sekretariat jika maklumat perlu dikemas kini.');
     }
   }
-  
-  if (sheetName === 'Pendaftaran_Ahli') {
-    sheet.appendRow([new Date(), data.namaStaf, data.noStaf, data.emel, data.telefon, data.ptj, data.kategoriAnak, data.statusOku, data.catatan]);
-  } else {
-    sheet.appendRow([new Date(), data.nama, data.telefon, data.ptj, data.soalan]);
+
+  tambahBaris_(sheet, [
+    new Date(), r.nama, r.noStaf, r.emel, r.telefon, r.ptj,
+    r.kategori, r.oku, r.catatan, 'Ya', 'Baharu'
+  ]);
+
+  // Notifikasi ringkas - sengaja TIDAK sertakan maklumat anak dalam e-mel.
+  notifikasi_('Pendaftaran ahli baharu: ' + r.nama,
+    'Nama: ' + r.nama + '\nPTJ: ' + r.ptj + '\n\nSemak butiran penuh dalam Google Sheets:\n' +
+    SpreadsheetApp.getActiveSpreadsheet().getUrl());
+
+  return balas_(true, 'Pendaftaran berjaya direkodkan.');
+}
+
+function simpanPertanyaan_(d) {
+  const r = {
+    nama: bersih_(d.nama),
+    telefon: bersih_(d.telefon),
+    ptj: bersih_(d.ptj),
+    soalan: bersih_(d.soalan)
+  };
+
+  if (!r.nama || !r.telefon || !r.ptj || !r.soalan) {
+    return balas_(false, 'Sila lengkapkan semua medan.');
   }
-  
-  return ContentService.createTextOutput(JSON.stringify({status: 'success'})).setMimeType(ContentService.MimeType.JSON);
+
+  const sheet = dapatkanSheet_('Pertanyaan_Pelawat');
+  tambahBaris_(sheet, [new Date(), r.nama, r.telefon, r.ptj, r.soalan, 'Belum Dijawab']);
+
+  notifikasi_('Pertanyaan baharu laman web: ' + r.nama,
+    'Nama: ' + r.nama + '\nTelefon: ' + r.telefon + '\nPTJ: ' + r.ptj +
+    '\n\nSoalan:\n' + r.soalan);
+
+  return balas_(true, 'Pertanyaan berjaya dihantar.');
+}
+
+/* ------------------------------ Pembantu ------------------------------- */
+
+function dapatkanSheet_(nama) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(nama);
+  if (!sheet) sheet = ss.insertSheet(nama);
+  if (sheet.getLastRow() === 0) {
+    const tajuk = SHEETS[nama];
+    sheet.getRange(1, 1, 1, tajuk.length).setValues([tajuk])
+      .setFontWeight('bold').setBackground('#0F2347').setFontColor('#FFFFFF');
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+// Lajur 1 = tarikh, selebihnya teks biasa (supaya "0123456789" tidak hilang sifar depan)
+function tambahBaris_(sheet, nilai) {
+  const baris = sheet.getLastRow() + 1;
+  const julat = sheet.getRange(baris, 1, 1, nilai.length);
+  const format = nilai.map(function (_, i) { return i === 0 ? 'dd/MM/yyyy HH:mm' : '@'; });
+  julat.setNumberFormats([format]);
+  julat.setValues([nilai]);
+}
+
+// Potong panjang &amp; neutralkan formula (=, +, -, @) supaya tidak dijalankan dalam Sheets
+function bersih_(v) {
+  let s = String(v == null ? '' : v).trim().slice(0, CONFIG.MAX_PANJANG);
+  if (/^[=+\-@]/.test(s)) s = "'" + s;
+  return s;
+}
+
+function notifikasi_(subjek, isi) {
+  if (!CONFIG.EMEL_NOTIFIKASI) return;
+  try {
+    MailApp.sendEmail(CONFIG.EMEL_NOTIFIKASI, '[PERISAI UUM] ' + subjek, isi);
+  } catch (err) {
+    console.warn('Notifikasi e-mel gagal: ' + err);
+  }
+}
+
+function balas_(ok, mesej) {
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: ok, message: mesej }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+/* Jalankan SEKALI secara manual dari editor untuk sediakan tab &amp; kebenaran */
+function sediakanSheet() {
+  Object.keys(SHEETS).forEach(dapatkanSheet_);
+  SpreadsheetApp.getActiveSpreadsheet().setSpreadsheetTimeZone('Asia/Kuala_Lumpur');
+  if (CONFIG.EMEL_NOTIFIKASI) MailApp.getRemainingDailyQuota(); // cetus kebenaran e-mel
 }</textarea>
           </div>
         </div>
@@ -989,26 +1166,36 @@
     }
 
     // Penghantaran ke Google Sheets / Excel (perisai@gw.uum.edu.my)
+    // Hantar sebagai text/plain (tiada CORS preflight) dan BACA jawapan pelayan,
+    // supaya pengguna hanya nampak "berjaya" jika data betul-betul masuk ke Sheets.
     async function sendToGoogleSheets(payload) {
       const url = siteData.gsheetUrl;
       if (!url) {
-        // Simpan sandaran tempatan jika URL Google Apps Script belum ditetapkan
-        const logs = JSON.parse(localStorage.getItem('perisai_submissions') || '[]');
-        logs.push(Object.assign({ timestamp: new Date().toISOString() }, payload));
-        localStorage.setItem('perisai_submissions', JSON.stringify(logs));
-        return true;
+        return {
+          ok: false,
+          message: 'Sistem borang belum disambungkan. Sila e-mel sekretariat di ' + (siteData.contactEmail || 'perisai@gw.uum.edu.my') + '.'
+        };
       }
       try {
-        await fetch(url, {
+        const res = await fetch(url, {
           method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload),
+          redirect: 'follow'
         });
-        return true;
+        const out = await res.json();
+        return { ok: !!out.ok, message: out.message || '' };
       } catch (err) {
-        return false;
+        return { ok: false, message: 'Gagal menghubungi pelayan. Semak sambungan internet anda dan cuba lagi.' };
       }
+    }
+
+    function showFeedback(id, ok, message) {
+      const el = document.getElementById(id);
+      el.textContent = message;
+      el.className = ok
+        ? 'text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3 font-semibold text-center'
+        : 'text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl p-3 font-semibold text-center';
     }
 
     // Hantar Borang Pertanyaan Umum
@@ -1022,15 +1209,20 @@
       const formData = new FormData(e.target);
       const payload = {
         jenis: 'Pertanyaan_Pelawat',
+        laman: formData.get('laman'),
         nama: formData.get('nama'),
         telefon: formData.get('telefon'),
         ptj: formData.get('ptj'),
         soalan: formData.get('soalan')
       };
 
-      await sendToGoogleSheets(payload);
-      document.getElementById('contact-feedback').classList.remove('hidden');
-      e.target.reset();
+      const result = await sendToGoogleSheets(payload);
+      if (result.ok) {
+        showFeedback('contact-feedback', true, 'Terima kasih! Pertanyaan anda telah berjaya dihantar dan direkodkan.');
+        e.target.reset();
+      } else {
+        showFeedback('contact-feedback', false, result.message || 'Penghantaran gagal. Sila cuba lagi.');
+      }
       btn.disabled = false;
       btn.innerHTML = origText;
       refreshIcons();
@@ -1054,12 +1246,18 @@
         ptj: formData.get('ptj'),
         kategoriAnak: formData.get('kategoriAnak'),
         statusOku: formData.get('statusOku'),
-        catatan: formData.get('catatan')
+        catatan: formData.get('catatan'),
+        setuju: formData.get('setuju'),
+        laman: formData.get('laman')
       };
 
-      await sendToGoogleSheets(payload);
-      document.getElementById('member-feedback').classList.remove('hidden');
-      e.target.reset();
+      const result = await sendToGoogleSheets(payload);
+      if (result.ok) {
+        showFeedback('member-feedback', true, 'Alhamdulillah! Pendaftaran keahlian anda telah direkodkan ke dalam pangkalan data PERISAI UUM.');
+        e.target.reset();
+      } else {
+        showFeedback('member-feedback', false, result.message || 'Pendaftaran gagal dihantar. Sila cuba lagi.');
+      }
       btn.disabled = false;
       btn.innerHTML = origText;
       refreshIcons();
