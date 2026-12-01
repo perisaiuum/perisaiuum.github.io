@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PERISAI UUM | Persatuan Staf yang Mempunyai Anak-Anak Istimewa</title>
+  <title>PERISAI UUM | Persatuan Staf Mempunyai Anak-Anak Istimewa</title>
   <meta name="description" content="Laman Web Rasmi PERISAI UUM - Persatuan Staf yang Mempunyai Anak-Anak Istimewa, Universiti Utara Malaysia." />
 
   <!-- Favicon Rasmi PERISAI UUM -->
@@ -15,7 +15,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -24,163 +24,241 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
           },
           colors: {
             perisai: {
-              blue: '#3B66F5',
-              dark: '#0F172A',
-              gold: '#FACC15',
-              soft: '#EFF6FF'
+              navy: '#0F2347',      // Biru Gelap Utama
+              navyLight: '#1B3664',
+              teal: '#148F77',      // Hijau Teal Utama
+              tealDark: '#0E6B59',
+              tealSoft: '#E8F6F3',
+              amber: '#F59E0B',     // Kuning Emas Harmoni
+              amberSoft: '#FEF6E6',
+              blueSoft: '#EEF3FA',
+              bg: '#F8FAFC'
             }
+          },
+          boxShadow: {
+            'soft': '0 10px 40px -10px rgba(15, 35, 71, 0.08)',
+            'card': '0 4px 20px -2px rgba(15, 35, 71, 0.05)',
           }
         }
       }
     }
   </script>
+
+  <style>
+    .hero-gradient {
+      background-color: #F8FAFC;
+      background-image: 
+        radial-gradient(at 92% 15%, rgba(20, 143, 119, 0.14) 0px, transparent 48%),
+        radial-gradient(at 10% 80%, rgba(15, 35, 71, 0.04) 0px, transparent 50%);
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+<body class="bg-perisai-bg text-slate-600 antialiased selection:bg-perisai-teal selection:text-white">
 
   <!-- Navigasi Utama (Tiada Butang Admin CMS untuk Keselamatan) -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center h-20">
         <!-- Logo & Nama -->
-        <a href="#utama" class="flex items-center gap-3 group">
-          <div class="relative w-12 h-12 flex items-center justify-center rounded-xl bg-blue-50 border border-blue-100 overflow-hidden p-1">
+        <a href="#utama" class="flex items-center gap-3.5 group">
+          <div class="relative w-11 h-11 flex items-center justify-center rounded-xl bg-perisai-navy border border-perisai-navyLight overflow-hidden p-1.5 shadow-xs">
             <img src="Logo Perisai.png" alt="Logo PERISAI UUM" class="w-full h-full object-contain"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
             <!-- Sandaran SVG jika fail Logo Perisai.png belum dimuat naik -->
             <div class="hidden w-full h-full items-center justify-center">
-              <svg viewBox="0 0 100 100" class="w-9 h-9">
-                <path d="M20 22 C40 16, 60 16, 80 22 C80 58, 65 78, 50 90 C35 78, 20 58, 20 22 Z" fill="none" stroke="#3B66F5" stroke-width="11" stroke-linejoin="round"/>
-                <circle cx="50" cy="48" r="14" fill="#FACC15"/>
+              <svg viewBox="0 0 100 100" class="w-8 h-8">
+                <path d="M20 22 C40 16, 60 16, 80 22 C80 58, 65 78, 50 90 C35 78, 20 58, 20 22 Z" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+                <circle cx="50" cy="48" r="14" fill="#F59E0B"/>
               </svg>
             </div>
           </div>
           <div>
-            <span class="block text-xl font-extrabold tracking-tight text-slate-900 group-hover:text-blue-600 transition">PERISAI UUM</span>
-            <span class="block text-xs font-medium text-slate-500">Persatuan Staf Mempunyai Anak Istimewa</span>
+            <span class="block font-heading text-lg font-extrabold tracking-tight text-perisai-navy leading-none">
+              PERISAI <span class="text-perisai-teal">UUM</span>
+            </span>
+            <span class="block text-[11px] font-medium text-slate-500 mt-1">Persatuan Staf Mempunyai Anak-Anak Istimewa</span>
           </div>
         </a>
 
         <!-- Menu Desktop -->
-        <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
-          <a href="#utama" class="hover:text-blue-600 transition">Utama</a>
-          <a href="#tentang" class="hover:text-blue-600 transition">Tentang Kami</a>
-          <a href="#program" class="hover:text-blue-600 transition">Program & Aktiviti</a>
-          <a href="#ajk" class="hover:text-blue-600 transition">Jawatankuasa</a>
-          <a href="#hebahan" class="hover:text-blue-600 transition">Hebahan</a>
-          <a href="#hubungi" class="px-4 py-2.5 rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition shadow-sm">Hubungi Kami</a>
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600">
+          <a href="#tentang" class="hover:text-perisai-navy transition">Tentang Kami</a>
+          <a href="#program" class="hover:text-perisai-navy transition">Program &amp; Sokongan</a>
+          <a href="#ajk" class="hover:text-perisai-navy transition">Jawatankuasa</a>
+          <a href="#hebahan" class="hover:text-perisai-navy transition">Hebahan</a>
+          <a href="#hubungi" class="hover:text-perisai-navy transition">Hubungi</a>
         </nav>
 
-        <!-- Butang Menu Mudah Alih -->
-        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Menu">
-          <i data-lucide="menu" class="w-6 h-6"></i>
-        </button>
+        <!-- Butang CTA & Menu Mudah Alih -->
+        <div class="flex items-center gap-3">
+          <a href="#hubungi" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-perisai-teal hover:bg-perisai-tealDark text-white font-semibold text-sm transition shadow-sm">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            Sertai Komuniti
+          </a>
+
+          <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl text-perisai-navy hover:bg-slate-100" aria-label="Menu">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- Menu Mudah Alih -->
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 space-y-2 shadow-lg">
-      <a href="#utama" class="block px-3 py-2 rounded-lg font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600">Utama</a>
-      <a href="#tentang" class="block px-3 py-2 rounded-lg font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600">Tentang Kami</a>
-      <a href="#program" class="block px-3 py-2 rounded-lg font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600">Program & Aktiviti</a>
-      <a href="#ajk" class="block px-3 py-2 rounded-lg font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600">Jawatankuasa</a>
-      <a href="#hebahan" class="block px-3 py-2 rounded-lg font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-600">Hebahan</a>
-      <a href="#hubungi" class="block px-3 py-2 rounded-lg font-semibold bg-blue-600 text-white text-center mt-2">Hubungi Kami</a>
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+      <a href="#utama" class="mobile-link block px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-perisai-tealSoft hover:text-perisai-teal">Utama</a>
+      <a href="#tentang" class="mobile-link block px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-perisai-tealSoft hover:text-perisai-teal">Tentang Kami</a>
+      <a href="#program" class="mobile-link block px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-perisai-tealSoft hover:text-perisai-teal">Program &amp; Sokongan</a>
+      <a href="#ajk" class="mobile-link block px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-perisai-tealSoft hover:text-perisai-teal">Jawatankuasa</a>
+      <a href="#hebahan" class="mobile-link block px-3 py-2.5 rounded-lg font-medium text-slate-700 hover:bg-perisai-tealSoft hover:text-perisai-teal">Hebahan</a>
+      <a href="#hubungi" class="mobile-link flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-semibold bg-perisai-teal text-white mt-2">
+        <i data-lucide="user-plus" class="w-4 h-4"></i> Sertai Komuniti
+      </a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section id="utama" class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white py-20 lg:py-28">
-    <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#60a5fa_1px,transparent_1px)] [background-size:24px_24px]"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+  <!-- Hero Section (Tema Cerah + Navy + Teal + Amber seperti Rujukan) -->
+  <section id="utama" class="hero-gradient pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Kolum Kiri -->
         <div class="lg:col-span-7 space-y-6">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold">
-            <span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span>
-            Universiti Utara Malaysia (UUM)
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200/80 shadow-xs">
+            <i data-lucide="heart" class="w-3.5 h-3.5 text-perisai-amber fill-perisai-amber"></i>
+            <span class="text-xs font-bold tracking-wider text-perisai-teal uppercase">
+              Wadah Kebajikan Staf • Universiti Utara Malaysia
+            </span>
           </div>
-          <h1 id="hero-title" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-            Menyantuni Kasih, Memperkasa Potensi Anak-Anak Istimewa Warga UUM
+
+          <h1 id="hero-title" class="font-heading text-4xl sm:text-5xl lg:text-[50px] font-extrabold text-perisai-navy tracking-tight leading-[1.15]">
+            Menyantuni Amanah, Memperkasa Potensi <span class="text-perisai-teal">Anak-Anak Syurga</span> Warga UUM
           </h1>
-          <p id="hero-subtitle" class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-            PERISAI UUM merupakan wadah kebajikan, sokongan emosi, advokasi dan perkongsian ilmu bagi warga staf Universiti Utara Malaysia yang dikurniakan anak-anak istimewa.
+
+          <p id="hero-subtitle" class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+            PERISAI UUM merupakan wadah kebajikan, sokongan emosi, advokasi dan perkongsian ilmu bagi warga staf Universiti Utara Malaysia yang dikurniakan anak-anak istimewa (OKU / keperluan khas).
           </p>
-          <div class="flex flex-wrap gap-4 pt-2">
-            <a href="#program" class="px-6 py-3.5 rounded-xl bg-yellow-400 text-slate-950 font-bold hover:bg-yellow-300 transition shadow-lg shadow-yellow-400/20 flex items-center gap-2">
-              Terokai Program <i data-lucide="arrow-right" class="w-4 h-4"></i>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#program" class="px-6 py-3.5 rounded-xl bg-perisai-navy hover:bg-perisai-navyLight text-white font-semibold text-sm sm:text-base transition shadow-md flex items-center gap-2.5">
+              <i data-lucide="hand-heart" class="w-5 h-5 text-perisai-amber"></i>
+              Terokai Sokongan &amp; Program
             </a>
-            <a href="#tentang" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold transition">
-              Kenali PERISAI
+            <a href="#hubungi" class="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-perisai-navy font-semibold text-sm sm:text-base transition shadow-xs flex items-center gap-2">
+              Hubungi Kami <i data-lucide="arrow-right" class="w-4 h-4 text-perisai-teal"></i>
             </a>
           </div>
         </div>
 
-        <!-- Kad Logo & Sorotan -->
+        <!-- Kolum Kanan: Kad Highlight & Logo -->
         <div class="lg:col-span-5">
-          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-8 text-center shadow-2xl">
-            <div class="w-36 h-36 mx-auto bg-white rounded-2xl p-4 shadow-lg flex items-center justify-center mb-6">
-              <img src="Logo Perisai.png" alt="Logo PERISAI UUM" class="w-full h-full object-contain"
-                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-              <div class="hidden w-full h-full items-center justify-center">
-                <svg viewBox="0 0 100 100" class="w-24 h-24">
-                  <path d="M20 22 C40 16, 60 16, 80 22 C80 58, 65 78, 50 90 C35 78, 20 58, 20 22 Z" fill="none" stroke="#3B66F5" stroke-width="11" stroke-linejoin="round"/>
-                  <circle cx="50" cy="48" r="14" fill="#FACC15"/>
-                </svg>
+          <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-slate-100 space-y-5">
+            <div class="flex items-center justify-between gap-3">
+              <div class="inline-flex items-center gap-2 bg-perisai-amberSoft border border-amber-200/60 px-3.5 py-1.5 rounded-full">
+                <i data-lucide="star" class="w-3.5 h-3.5 text-perisai-amber fill-perisai-amber"></i>
+                <span class="text-xs font-bold text-amber-800">Setiap Anak Punya Cahaya Tersendiri</span>
+              </div>
+              <!-- Logo PERISAI -->
+              <div class="w-12 h-12 rounded-2xl bg-perisai-blueSoft border border-blue-100 p-1.5 flex items-center justify-center shrink-0">
+                <img src="Logo Perisai.png" alt="Logo PERISAI UUM" class="w-full h-full object-contain"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="hidden w-full h-full items-center justify-center">
+                  <svg viewBox="0 0 100 100" class="w-8 h-8">
+                    <path d="M20 22 C40 16, 60 16, 80 22 C80 58, 65 78, 50 90 C35 78, 20 58, 20 22 Z" fill="none" stroke="#0F2347" stroke-width="11" stroke-linejoin="round"/>
+                    <circle cx="50" cy="48" r="14" fill="#F59E0B"/>
+                  </svg>
+                </div>
               </div>
             </div>
-            <h2 class="text-xl font-bold text-white">Bersama Melindungi & Membimbing</h2>
-            <p class="text-sm text-blue-200 mt-2 leading-relaxed">
-              "Setiap anak istimewa adalah permata berharga. Melalui sokongan komuniti staf yang prihatin, tiada ibu bapa yang berjalan sendirian."
-            </p>
+
+            <div>
+              <h2 class="font-heading text-xl sm:text-2xl font-bold text-perisai-navy">Anda Tidak Bersendirian Dalam Perjalanan Ini</h2>
+              <p class="text-sm text-slate-500 mt-2 leading-relaxed">
+                "Setiap anak istimewa adalah permata berharga. Melalui sokongan komuniti staf yang prihatin di PERISAI UUM, tiada ibu bapa yang berjalan sendirian."
+              </p>
+            </div>
+
+            <!-- 3 Item Teras Warna Lembut -->
+            <div class="space-y-3">
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-perisai-tealSoft/80 border border-teal-100">
+                <div class="w-9 h-9 rounded-xl bg-perisai-teal text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="home" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h3 class="font-heading font-bold text-sm text-perisai-navy">Ruang Selamat Ibu Bapa Staf</h3>
+                  <p class="text-xs text-slate-600 mt-0.5">Berkongsi pengalaman, emosi, dan panduan penjagaan.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-perisai-amberSoft/80 border border-amber-100">
+                <div class="w-9 h-9 rounded-xl bg-perisai-amber text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="puzzle" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h3 class="font-heading font-bold text-sm text-perisai-navy">Intervensi Awal &amp; Terapi</h3>
+                  <p class="text-xs text-slate-600 mt-0.5">Akses bengkel pakar terapi pertuturan, cara kerja &amp; tingkah laku.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-perisai-blueSoft border border-blue-100">
+                <div class="w-9 h-9 rounded-xl bg-perisai-navy text-white flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="shield-check" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <h3 class="font-heading font-bold text-sm text-perisai-navy">Kebajikan &amp; Advokasi Kampus</h3>
+                  <p class="text-xs text-slate-600 mt-0.5">Menyuarakan keperluan kemudahan mesra OKU warga UUM.</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Statistik Dinamik -->
-      <div id="stats-container" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-16">
+      <!-- Statistik Dinamik (Diisi oleh JavaScript / CMS) -->
+      <div id="stats-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-12 lg:mt-16">
         <!-- Diisi oleh JavaScript -->
       </div>
     </div>
   </section>
 
   <!-- Tentang Kami -->
-  <section id="tentang" class="py-20 bg-white">
+  <section id="tentang" class="py-20 bg-white border-t border-slate-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-blue-600 font-bold text-sm uppercase tracking-wider">Tentang Persatuan</span>
-        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Teras Sokongan PERISAI UUM</h2>
-        <p class="text-slate-600 mt-4">Kami komited membina ekosistem kampus yang inklusif dan mesra keluarga untuk staf UUM yang membesarkan anak berkeperluan khas.</p>
+        <span class="inline-block px-3.5 py-1.5 rounded-full bg-perisai-tealSoft text-perisai-teal font-bold text-xs uppercase tracking-wider">Tentang Persatuan</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-perisai-navy mt-3">Teras Sokongan PERISAI UUM</h2>
+        <p class="text-slate-600 mt-4 leading-relaxed">Kami komited membina ekosistem kampus yang inklusif dan mesra keluarga untuk staf UUM yang membesarkan anak berkeperluan khas.</p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-8">
-        <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:border-blue-200 hover:shadow-md transition">
-          <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-5">
+        <div class="p-8 rounded-3xl bg-perisai-bg border border-slate-100 hover:border-perisai-teal/40 hover:shadow-card transition">
+          <div class="w-12 h-12 rounded-2xl bg-perisai-tealSoft text-perisai-teal flex items-center justify-center mb-5">
             <i data-lucide="heart-handshake" class="w-6 h-6"></i>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 mb-3">Kebajikan & Sokongan Emosi</h3>
+          <h3 class="font-heading text-xl font-bold text-perisai-navy mb-3">Kebajikan &amp; Sokongan Emosi</h3>
           <p class="text-slate-600 text-sm leading-relaxed">
-            Menjadi kumpulan sokongan rakan sebaya (*support group*) bagi ibu bapa berkongsi pengalaman, cabaran, serta menyalurkan bantuan kebajikan ahli.
+            Menjadi kumpulan sokongan rakan sebaya (<em>support group</em>) bagi ibu bapa berkongsi pengalaman, cabaran, serta menyalurkan bantuan kebajikan ahli.
           </p>
         </div>
 
-        <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:border-blue-200 hover:shadow-md transition">
-          <div class="w-12 h-12 rounded-xl bg-yellow-100 text-yellow-700 flex items-center justify-center mb-5">
+        <div class="p-8 rounded-3xl bg-perisai-bg border border-slate-100 hover:border-perisai-amber/50 hover:shadow-card transition">
+          <div class="w-12 h-12 rounded-2xl bg-perisai-amberSoft text-amber-700 flex items-center justify-center mb-5">
             <i data-lucide="sparkles" class="w-6 h-6"></i>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 mb-3">Intervensi & Pendidikan Khas</h3>
+          <h3 class="font-heading text-xl font-bold text-perisai-navy mb-3">Intervensi &amp; Pendidikan Khas</h3>
           <p class="text-slate-600 text-sm leading-relaxed">
             Menganjurkan bengkel terapi cara kerja, terapi pertuturan, pengurusan tingkah laku, dan bimbingan pendidikan bersama pakar jemputan.
           </p>
         </div>
 
-        <div class="p-8 rounded-2xl bg-slate-50 border border-slate-100 hover:border-blue-200 hover:shadow-md transition">
-          <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center mb-5">
+        <div class="p-8 rounded-3xl bg-perisai-bg border border-slate-100 hover:border-perisai-navy/30 hover:shadow-card transition">
+          <div class="w-12 h-12 rounded-2xl bg-perisai-blueSoft text-perisai-navy flex items-center justify-center mb-5">
             <i data-lucide="shield-check" class="w-6 h-6"></i>
           </div>
-          <h3 class="text-xl font-bold text-slate-900 mb-3">Advokasi & Kemudahan Staf</h3>
+          <h3 class="font-heading text-xl font-bold text-perisai-navy mb-3">Advokasi &amp; Kemudahan Staf</h3>
           <p class="text-slate-600 text-sm leading-relaxed">
             Memudah cara maklumat berkaitan pendaftaran Kad OKU JKM, kemudahan cuti menjaga anak istimewa, serta fasiliti mesra OKU di sekitar Sintok.
           </p>
@@ -190,14 +268,14 @@
   </section>
 
   <!-- Program & Aktiviti -->
-  <section id="program" class="py-20 bg-slate-50 border-t border-slate-200/60">
+  <section id="program" class="py-20 bg-perisai-bg border-t border-slate-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
         <div>
-          <span class="text-blue-600 font-bold text-sm uppercase tracking-wider">Aktiviti & Inisiatif</span>
-          <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Program Utama PERISAI UUM</h2>
+          <span class="text-perisai-teal font-bold text-xs uppercase tracking-wider">Aktiviti &amp; Inisiatif</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-perisai-navy mt-2">Program Utama PERISAI UUM</h2>
         </div>
-        <p class="text-slate-600 text-sm max-w-md">Program berkala yang dirangka khusus untuk pembangunan anak-anak istimewa dan kesejahteraan keluarga staf.</p>
+        <p class="text-slate-500 text-sm max-w-md">Program berkala yang dirangka khusus untuk pembangunan anak-anak istimewa dan kesejahteraan keluarga staf.</p>
       </div>
 
       <div id="programs-container" class="grid md:grid-cols-3 gap-8">
@@ -207,12 +285,12 @@
   </section>
 
   <!-- Jawatankuasa -->
-  <section id="ajk" class="py-20 bg-white border-t border-slate-200/60">
+  <section id="ajk" class="py-20 bg-white border-t border-slate-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="text-blue-600 font-bold text-sm uppercase tracking-wider">Kepimpinan</span>
-        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Ahli Jawatankuasa PERISAI UUM</h2>
-        <p class="text-slate-600 mt-3">Barisan penggerak yang komited menguruskan kebajikan dan program persatuan.</p>
+        <span class="text-perisai-teal font-bold text-xs uppercase tracking-wider">Kepimpinan</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-perisai-navy mt-2">Ahli Jawatankuasa PERISAI UUM</h2>
+        <p class="text-slate-500 mt-3">Barisan penggerak yang komited menguruskan kebajikan dan program persatuan.</p>
       </div>
 
       <div id="committee-container" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -222,11 +300,11 @@
   </section>
 
   <!-- Hebahan & Pengumuman -->
-  <section id="hebahan" class="py-20 bg-blue-50/60 border-t border-blue-100">
+  <section id="hebahan" class="py-20 bg-perisai-tealSoft/50 border-t border-teal-100/80">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
-        <span class="text-blue-600 font-bold text-sm uppercase tracking-wider">Info Terkini</span>
-        <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Hebahan & Pengumuman</h2>
+        <span class="text-perisai-teal font-bold text-xs uppercase tracking-wider">Info Terkini</span>
+        <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-perisai-navy mt-2">Hebahan &amp; Pengumuman</h2>
       </div>
 
       <div id="announcements-container" class="space-y-4">
@@ -236,45 +314,48 @@
   </section>
 
   <!-- Hubungi Kami -->
-  <section id="hubungi" class="py-20 bg-white border-t border-slate-200">
+  <section id="hubungi" class="py-20 bg-white border-t border-slate-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-slate-900 rounded-3xl p-8 sm:p-12 lg:p-16 text-white grid lg:grid-cols-12 gap-10 items-center">
+      <div class="bg-perisai-navy rounded-3xl p-8 sm:p-12 lg:p-16 text-white grid lg:grid-cols-12 gap-10 items-center shadow-soft">
         <div class="lg:col-span-7 space-y-5">
-          <h2 class="text-3xl font-extrabold">Ingin Menyertai atau Perlukan Bantuan?</h2>
+          <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 text-perisai-amber text-xs font-bold">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Sertai Keluarga PERISAI UUM
+          </span>
+          <h2 class="font-heading text-3xl font-extrabold">Ingin Menyertai atau Perlukan Bantuan?</h2>
           <p class="text-slate-300 leading-relaxed">
             Keahlian PERISAI UUM terbuka kepada semua staf Universiti Utara Malaysia yang mempunyai anak-anak istimewa. Hubungi sekretariat kami untuk pendaftaran keahlian atau pertanyaan lanjut.
           </p>
           <div class="space-y-3 pt-2 text-sm text-slate-200">
             <div class="flex items-center gap-3">
-              <i data-lucide="map-pin" class="w-5 h-5 text-yellow-400 shrink-0"></i>
+              <i data-lucide="map-pin" class="w-5 h-5 text-perisai-amber shrink-0"></i>
               <span>Universiti Utara Malaysia, 06010 UUM Sintok, Kedah Darul Aman</span>
             </div>
             <div class="flex items-center gap-3">
-              <i data-lucide="mail" class="w-5 h-5 text-yellow-400 shrink-0"></i>
+              <i data-lucide="mail" class="w-5 h-5 text-perisai-amber shrink-0"></i>
               <span>perisai@uum.edu.my</span>
             </div>
           </div>
         </div>
 
         <div class="lg:col-span-5 bg-white text-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
-          <h3 class="text-lg font-bold text-slate-900 mb-4">Hantar Mesej Ringkas</h3>
+          <h3 class="font-heading text-lg font-bold text-perisai-navy mb-4">Hantar Mesej Ringkas</h3>
           <form id="contact-form" class="space-y-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Penuh</label>
-              <input type="text" required placeholder="Nama anda" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600" />
+              <label class="block text-xs font-semibold text-perisai-navy mb-1">Nama Penuh</label>
+              <input type="text" required placeholder="Nama anda" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-perisai-teal" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Pusat Pengajian / Jabatan (PTJ)</label>
-              <input type="text" required placeholder="Contoh: UUMIT / COB / Canselori" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600" />
+              <label class="block text-xs font-semibold text-perisai-navy mb-1">Pusat Pengajian / Jabatan (PTJ)</label>
+              <input type="text" required placeholder="Contoh: UUMIT / COB / Canselori" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-perisai-teal" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Perkara / Pertanyaan</label>
-              <textarea rows="3" required placeholder="Nyatakan tujuan atau pertanyaan anda..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600"></textarea>
+              <label class="block text-xs font-semibold text-perisai-navy mb-1">Perkara / Pertanyaan</label>
+              <textarea rows="3" required placeholder="Nyatakan tujuan atau pertanyaan anda..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-perisai-teal"></textarea>
             </div>
-            <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 transition">
+            <button type="submit" class="w-full py-3 rounded-xl bg-perisai-teal hover:bg-perisai-tealDark text-white font-bold text-sm transition shadow-sm">
               Hantar Pertanyaan
             </button>
-            <p id="contact-feedback" class="hidden text-xs text-emerald-600 font-semibold text-center pt-1">
+            <p id="contact-feedback" class="hidden text-xs text-perisai-teal font-semibold text-center pt-1">
               Terima kasih! Mesej anda telah direkodkan. Sekretariat akan menghubungi anda segera.
             </p>
           </form>
@@ -284,11 +365,11 @@
   </section>
 
   <!-- Footer (Tiada Butang Admin CMS) -->
-  <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800">
+  <footer class="bg-[#09162E] text-slate-400 py-10 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
         <img src="Logo Perisai.png" alt="Logo PERISAI" class="w-8 h-8 object-contain bg-white rounded-lg p-1" onerror="this.style.display='none'" />
-        <span class="text-sm font-semibold text-white">PERISAI UUM</span>
+        <span class="font-heading text-sm font-bold text-white">PERISAI <span class="text-perisai-teal">UUM</span></span>
       </div>
       <p class="text-xs text-center sm:text-right">
         &copy; <span id="year"></span> Persatuan Staf yang Mempunyai Anak-Anak Istimewa, Universiti Utara Malaysia. Hak Cipta Terpelihara.
@@ -300,13 +381,13 @@
        PANEL ADMIN CMS TERSEMBUNYI
        Akses hanya melalui URL #admin atau tekan Ctrl + Shift + L
        ===================================================================== -->
-  <div id="cms-modal" class="hidden fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
+  <div id="cms-modal" class="hidden fixed inset-0 z-50 bg-perisai-navy/80 backdrop-blur-sm overflow-y-auto p-4 sm:p-6">
     <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-8">
       <!-- Header Modal -->
-      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between">
+      <div class="bg-perisai-navy text-white px-6 py-4 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <i data-lucide="lock" class="w-5 h-5 text-yellow-400"></i>
-          <h3 class="font-bold text-base">Panel Pentadbir Kandungan (PERISAI UUM)</h3>
+          <i data-lucide="lock" class="w-5 h-5 text-perisai-amber"></i>
+          <h3 class="font-heading font-bold text-base">Panel Pentadbir Kandungan (PERISAI UUM)</h3>
         </div>
         <button id="close-cms-btn" class="text-slate-400 hover:text-white p-1">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -315,14 +396,14 @@
 
       <!-- Skrin Log Masuk -->
       <div id="cms-login-view" class="p-8 max-w-md mx-auto text-center space-y-4">
-        <div class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mx-auto">
+        <div class="w-12 h-12 rounded-full bg-perisai-tealSoft text-perisai-teal flex items-center justify-center mx-auto">
           <i data-lucide="key-round" class="w-6 h-6"></i>
         </div>
-        <h4 class="text-lg font-bold text-slate-900">Pengesahan Pentadbir</h4>
+        <h4 class="font-heading text-lg font-bold text-perisai-navy">Pengesahan Pentadbir</h4>
         <p class="text-xs text-slate-500">Masukkan kata laluan pentadbir untuk mengemas kini kandungan laman web.</p>
-        <input type="password" id="cms-password-input" placeholder="Kata laluan (Lalai: perisai2026)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-blue-600" />
+        <input type="password" id="cms-password-input" placeholder="Kata laluan (Lalai: perisai2026)" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-perisai-teal" />
         <p id="cms-login-error" class="hidden text-xs text-red-600 font-semibold">Kata laluan tidak sah.</p>
-        <button id="cms-login-submit" class="w-full py-2.5 rounded-xl bg-blue-600 text-white font-bold text-sm hover:bg-blue-700 transition">
+        <button id="cms-login-submit" class="w-full py-2.5 rounded-xl bg-perisai-teal text-white font-bold text-sm hover:bg-perisai-tealDark transition">
           Log Masuk
         </button>
       </div>
@@ -331,11 +412,11 @@
       <div id="cms-dashboard-view" class="hidden p-6 space-y-6">
         <!-- Tab Navigasi CMS -->
         <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3 text-xs font-bold">
-          <button class="cms-tab-btn px-3 py-2 rounded-lg bg-blue-600 text-white" data-tab="tab-umum">Utama & Statistik</button>
+          <button class="cms-tab-btn px-3 py-2 rounded-lg bg-perisai-navy text-white" data-tab="tab-umum">Utama &amp; Statistik</button>
           <button class="cms-tab-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700" data-tab="tab-program">Program</button>
           <button class="cms-tab-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700" data-tab="tab-ajk">Jawatankuasa</button>
           <button class="cms-tab-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700" data-tab="tab-hebahan">Hebahan</button>
-          <button class="cms-tab-btn px-3 py-2 rounded-lg bg-amber-100 text-amber-800" data-tab="tab-github">Tetapan GitHub API</button>
+          <button class="cms-tab-btn px-3 py-2 rounded-lg bg-perisai-amberSoft text-amber-800" data-tab="tab-github">Tetapan GitHub API</button>
         </div>
 
         <!-- Tab 1: Utama & Statistik -->
@@ -354,19 +435,19 @@
         <!-- Tab 2: Program -->
         <div id="tab-program" class="cms-tab-panel hidden space-y-4">
           <div id="edit-programs-list" class="space-y-3"></div>
-          <button id="add-program-btn" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-bold hover:bg-slate-700">+ Tambah Program</button>
+          <button id="add-program-btn" class="px-4 py-2 rounded-lg bg-perisai-navy text-white text-xs font-bold hover:bg-perisai-navyLight">+ Tambah Program</button>
         </div>
 
         <!-- Tab 3: Jawatankuasa -->
         <div id="tab-ajk" class="cms-tab-panel hidden space-y-4">
           <div id="edit-committee-list" class="space-y-3"></div>
-          <button id="add-committee-btn" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-bold hover:bg-slate-700">+ Tambah AJK</button>
+          <button id="add-committee-btn" class="px-4 py-2 rounded-lg bg-perisai-navy text-white text-xs font-bold hover:bg-perisai-navyLight">+ Tambah AJK</button>
         </div>
 
         <!-- Tab 4: Hebahan -->
         <div id="tab-hebahan" class="cms-tab-panel hidden space-y-4">
           <div id="edit-announcements-list" class="space-y-3"></div>
-          <button id="add-announcement-btn" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-bold hover:bg-slate-700">+ Tambah Hebahan</button>
+          <button id="add-announcement-btn" class="px-4 py-2 rounded-lg bg-perisai-navy text-white text-xs font-bold hover:bg-perisai-navyLight">+ Tambah Hebahan</button>
         </div>
 
         <!-- Tab 5: Tetapan GitHub API -->
@@ -396,12 +477,12 @@
 
         <!-- Butang Tindakan Bawah -->
         <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
-          <span id="cms-status-msg" class="text-xs font-semibold text-blue-600"></span>
+          <span id="cms-status-msg" class="text-xs font-semibold text-perisai-teal"></span>
           <div class="flex gap-3">
             <button id="save-local-btn" class="px-4 py-2.5 rounded-xl bg-slate-200 text-slate-800 text-xs font-bold hover:bg-slate-300">
               Pratonton Sementara
             </button>
-            <button id="publish-github-btn" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 flex items-center gap-2">
+            <button id="publish-github-btn" class="px-5 py-2.5 rounded-xl bg-perisai-teal text-white text-xs font-bold hover:bg-perisai-tealDark flex items-center gap-2">
               <i data-lucide="upload-cloud" class="w-4 h-4"></i> Terbit Terus ke GitHub (Live)
             </button>
           </div>
@@ -411,9 +492,11 @@
   </div>
 
   <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
     // Data Lalai PERISAI UUM
     const defaultData = {
-      heroTitle: "Menyantuni Kasih, Memperkasa Potensi Anak-Anak Istimewa Warga UUM",
+      heroTitle: "Menyantuni Amanah, Memperkasa Potensi Anak-Anak Syurga Warga UUM",
       heroSubtitle: "PERISAI UUM merupakan wadah kebajikan, sokongan emosi, advokasi dan perkongsian ilmu bagi warga staf Universiti Utara Malaysia yang dikurniakan anak-anak istimewa.",
       stats: [
         { label: "Keluarga Staf Berdaftar", value: "85+" },
@@ -478,50 +561,74 @@
     }
 
     function renderSite() {
-      document.getElementById('hero-title').textContent = siteData.heroTitle;
+      // Serlahkan frasa "Anak-Anak Syurga" atau "Anak-Anak Istimewa" dengan warna Teal jika ada
+      const rawTitle = siteData.heroTitle || "";
+      const formattedTitle = rawTitle
+        .replace(/(Anak-Anak Syurga)/gi, '<span class="text-perisai-teal">$1</span>')
+        .replace(/(Anak-Anak Istimewa)/gi, '<span class="text-perisai-teal">$1</span>');
+      document.getElementById('hero-title').innerHTML = formattedTitle;
       document.getElementById('hero-subtitle').textContent = siteData.heroSubtitle;
 
-      // Render Statistik
-      document.getElementById('stats-container').innerHTML = siteData.stats.map(s => `
-        <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-5 text-center">
-          <div class="text-2xl sm:text-3xl font-extrabold text-yellow-400">${s.value}</div>
-          <div class="text-xs sm:text-sm text-blue-100 mt-1 font-medium">${s.label}</div>
+      // Render Statistik (Gaya Kad Putih Moden dengan Ikon Berwarna)
+      const statIcons = ['users', 'calendar-heart', 'sparkles', 'shield-check'];
+      const statStyles = [
+        'bg-perisai-blueSoft text-perisai-navy',
+        'bg-perisai-tealSoft text-perisai-teal',
+        'bg-perisai-amberSoft text-perisai-amber',
+        'bg-perisai-tealSoft text-perisai-teal'
+      ];
+
+      document.getElementById('stats-container').innerHTML = siteData.stats.map((s, idx) => `
+        <div class="bg-white rounded-2xl p-5 shadow-card border border-slate-100 flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl ${statStyles[idx % statStyles.length]} flex items-center justify-center shrink-0">
+            <i data-lucide="${statIcons[idx % statIcons.length]}" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <div class="font-heading text-2xl font-extrabold text-perisai-navy">${s.value}</div>
+            <div class="text-xs font-medium text-slate-500 mt-0.5">${s.label}</div>
+          </div>
         </div>
       `).join('');
 
       // Render Program
-      document.getElementById('programs-container').innerHTML = siteData.programs.map(p => `
-        <div class="bg-white rounded-2xl p-7 border border-slate-200/80 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold">${p.tag}</span>
-              <span class="text-xs text-slate-400 font-medium">${p.date}</span>
+      document.getElementById('programs-container').innerHTML = siteData.programs.map((p, idx) => {
+        const badgeStyle = idx % 2 === 0 
+          ? 'bg-perisai-tealSoft text-perisai-teal' 
+          : 'bg-perisai-amberSoft text-amber-800';
+        return `
+          <div class="bg-white rounded-3xl p-7 border border-slate-100 shadow-card hover:border-perisai-teal/40 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full ${badgeStyle} text-xs font-bold">${p.tag}</span>
+                <span class="text-xs text-slate-400 font-medium">${p.date}</span>
+              </div>
+              <h3 class="font-heading text-lg font-bold text-perisai-navy mb-2.5">${p.title}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">${p.desc}</p>
             </div>
-            <h3 class="text-lg font-bold text-slate-900 mb-2">${p.title}</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">${p.desc}</p>
           </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       // Render AJK
-      document.getElementById('committee-container').innerHTML = siteData.committee.map(c => `
-        <div class="bg-slate-50 rounded-2xl p-6 border border-slate-100 text-center">
-          <div class="w-14 h-14 rounded-full bg-blue-600 text-white font-extrabold text-lg flex items-center justify-center mx-auto mb-4">
+      const avatarBg = ['bg-perisai-navy', 'bg-perisai-teal', 'bg-perisai-amber', 'bg-perisai-navyLight'];
+      document.getElementById('committee-container').innerHTML = siteData.committee.map((c, idx) => `
+        <div class="bg-perisai-bg rounded-3xl p-6 border border-slate-100 text-center hover:shadow-card transition">
+          <div class="w-14 h-14 rounded-2xl ${avatarBg[idx % avatarBg.length]} text-white font-heading font-extrabold text-lg flex items-center justify-center mx-auto mb-4 shadow-xs">
             ${c.name.charAt(0)}
           </div>
-          <span class="inline-block px-2.5 py-0.5 rounded-md bg-yellow-100 text-yellow-800 text-xs font-bold mb-2">${c.role}</span>
-          <h3 class="font-bold text-slate-900 text-base">${c.name}</h3>
+          <span class="inline-block px-3 py-1 rounded-full bg-perisai-tealSoft text-perisai-teal text-xs font-bold mb-2">${c.role}</span>
+          <h3 class="font-heading font-bold text-perisai-navy text-base">${c.name}</h3>
           <p class="text-xs text-slate-500 mt-1">${c.dept}</p>
         </div>
       `).join('');
 
       // Render Hebahan
       document.getElementById('announcements-container').innerHTML = siteData.announcements.map(a => `
-        <div class="bg-white rounded-2xl p-6 border border-blue-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <span class="inline-block text-xs font-bold text-blue-600">${a.date}</span>
-            <h3 class="text-lg font-bold text-slate-900">${a.title}</h3>
-            <p class="text-sm text-slate-600">${a.content}</p>
+        <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-md bg-perisai-amberSoft text-amber-800 text-xs font-bold">${a.date}</span>
+            <h3 class="font-heading text-lg font-bold text-perisai-navy">${a.title}</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">${a.content}</p>
           </div>
         </div>
       `).join('');
@@ -532,6 +639,12 @@
     // Menu Mudah Alih
     document.getElementById('mobile-menu-btn').addEventListener('click', () => {
       document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
     });
 
     // Borang Hubungi
@@ -591,96 +704,78 @@
     document.querySelectorAll('.cms-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.cms-tab-btn').forEach(b => {
-          b.classList.remove('bg-blue-600', 'text-white');
-          b.classList.add('bg-slate-100', 'text-slate-700');
+          b.classList.remove('bg-perisai-navy', 'text-white');
+          if (!b.classList.contains('bg-perisai-amberSoft')) {
+            b.classList.add('bg-slate-100', 'text-slate-700');
+          }
         });
-        btn.classList.add('bg-blue-600', 'text-white');
         btn.classList.remove('bg-slate-100', 'text-slate-700');
+        btn.classList.add('bg-perisai-navy', 'text-white');
 
         document.querySelectorAll('.cms-tab-panel').forEach(p => p.classList.add('hidden'));
         document.getElementById(btn.dataset.tab).classList.remove('hidden');
       });
     });
 
+    // Isi Borang CMS dengan Data Semasa
     function populateCmsForms() {
       document.getElementById('edit-hero-title').value = siteData.heroTitle;
       document.getElementById('edit-hero-subtitle').value = siteData.heroSubtitle;
-      document.getElementById('gh-owner').value = localStorage.getItem('gh_owner') || 'perisaiuum';
-      document.getElementById('gh-repo').value = localStorage.getItem('gh_repo') || 'perisaiuum.github.io';
-      document.getElementById('gh-token').value = localStorage.getItem('gh_token') || '';
 
+      // Muatkan tetapan GitHub tersimpan
+      if (localStorage.getItem('gh_owner')) document.getElementById('gh-owner').value = localStorage.getItem('gh_owner');
+      if (localStorage.getItem('gh_repo')) document.getElementById('gh-repo').value = localStorage.getItem('gh_repo');
+      if (localStorage.getItem('gh_token')) document.getElementById('gh-token').value = localStorage.getItem('gh_token');
+
+      renderCmsLists();
+    }
+
+    function renderCmsLists() {
       // Statistik
       document.getElementById('edit-stats-list').innerHTML = siteData.stats.map((s, i) => `
-        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-2">
-          <input type="text" data-stat-val="${i}" value="${s.value}" class="w-full px-2 py-1 border rounded text-xs font-bold" />
-          <input type="text" data-stat-lbl="${i}" value="${s.label}" class="w-full px-2 py-1 border rounded text-xs" />
+        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+          <input type="text" data-stat-val="${i}" value="${s.value}" placeholder="Nilai (cth: 85+)" class="w-full px-2.5 py-1.5 rounded border text-xs font-bold" />
+          <input type="text" data-stat-lbl="${i}" value="${s.label}" placeholder="Label" class="w-full px-2.5 py-1.5 rounded border text-xs" />
         </div>
       `).join('');
 
-      renderProgramEditors();
-      renderCommitteeEditors();
-      renderAnnouncementEditors();
-    }
-
-    function renderProgramEditors() {
+      // Program
       document.getElementById('edit-programs-list').innerHTML = siteData.programs.map((p, i) => `
-        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-2">
-          <div class="flex gap-2">
-            <input type="text" data-prog-tag="${i}" value="${p.tag}" placeholder="Kategori" class="w-1/3 px-2 py-1 border rounded text-xs" />
-            <input type="text" data-prog-date="${i}" value="${p.date}" placeholder="Tarikh/Kekerapan" class="w-1/3 px-2 py-1 border rounded text-xs" />
-            <button onclick="removeProgram(${i})" class="ml-auto text-xs text-red-600 font-bold">Padam</button>
+        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2 relative">
+          <button onclick="removeProgram(${i})" class="text-xs text-red-600 font-bold float-right">Padam</button>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" data-prog-tag="${i}" value="${p.tag}" placeholder="Kategori" class="px-2.5 py-1.5 rounded border text-xs" />
+            <input type="text" data-prog-date="${i}" value="${p.date}" placeholder="Tarikh/Kekerapan" class="px-2.5 py-1.5 rounded border text-xs" />
           </div>
-          <input type="text" data-prog-title="${i}" value="${p.title}" placeholder="Tajuk Program" class="w-full px-2 py-1 border rounded text-xs font-bold" />
-          <textarea data-prog-desc="${i}" rows="2" class="w-full px-2 py-1 border rounded text-xs">${p.desc}</textarea>
+          <input type="text" data-prog-title="${i}" value="${p.title}" placeholder="Tajuk Program" class="w-full px-2.5 py-1.5 rounded border text-xs font-bold" />
+          <textarea data-prog-desc="${i}" rows="2" class="w-full px-2.5 py-1.5 rounded border text-xs">${p.desc}</textarea>
         </div>
       `).join('');
-    }
 
-    window.removeProgram = (i) => { siteData.programs.splice(i, 1); renderProgramEditors(); };
-    document.getElementById('add-program-btn').addEventListener('click', () => {
-      siteData.programs.push({ tag: "Program Baharu", title: "Tajuk Program", date: "2026", desc: "Penerangan ringkas program." });
-      renderProgramEditors();
-    });
-
-    function renderCommitteeEditors() {
+      // AJK
       document.getElementById('edit-committee-list').innerHTML = siteData.committee.map((c, i) => `
-        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 grid sm:grid-cols-3 gap-2 items-center">
-          <input type="text" data-ajk-role="${i}" value="${c.role}" placeholder="Jawatan" class="px-2 py-1 border rounded text-xs font-bold" />
-          <input type="text" data-ajk-name="${i}" value="${c.name}" placeholder="Nama" class="px-2 py-1 border rounded text-xs" />
+        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 grid sm:grid-cols-3 gap-2 items-center">
+          <input type="text" data-ajk-role="${i}" value="${c.role}" placeholder="Jawatan" class="px-2.5 py-1.5 rounded border text-xs font-bold" />
+          <input type="text" data-ajk-name="${i}" value="${c.name}" placeholder="Nama Penuh" class="px-2.5 py-1.5 rounded border text-xs" />
           <div class="flex gap-2">
-            <input type="text" data-ajk-dept="${i}" value="${c.dept}" placeholder="PTJ" class="w-full px-2 py-1 border rounded text-xs" />
-            <button onclick="removeCommittee(${i})" class="text-xs text-red-600 font-bold">X</button>
+            <input type="text" data-ajk-dept="${i}" value="${c.dept}" placeholder="Jabatan/PTJ" class="w-full px-2.5 py-1.5 rounded border text-xs" />
+            <button onclick="removeCommittee(${i})" class="text-xs text-red-600 font-bold px-2">X</button>
           </div>
         </div>
       `).join('');
-    }
 
-    window.removeCommittee = (i) => { siteData.committee.splice(i, 1); renderCommitteeEditors(); };
-    document.getElementById('add-committee-btn').addEventListener('click', () => {
-      siteData.committee.push({ role: "Ahli Jawatankuasa", name: "Nama Staf", dept: "UUM" });
-      renderCommitteeEditors();
-    });
-
-    function renderAnnouncementEditors() {
+      // Hebahan
       document.getElementById('edit-announcements-list').innerHTML = siteData.announcements.map((a, i) => `
-        <div class="p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-2">
-          <div class="flex gap-2">
-            <input type="text" data-ann-date="${i}" value="${a.date}" placeholder="Label/Tarikh" class="w-1/3 px-2 py-1 border rounded text-xs" />
-            <button onclick="removeAnnouncement(${i})" class="ml-auto text-xs text-red-600 font-bold">Padam</button>
-          </div>
-          <input type="text" data-ann-title="${i}" value="${a.title}" placeholder="Tajuk Hebahan" class="w-full px-2 py-1 border rounded text-xs font-bold" />
-          <textarea data-ann-content="${i}" rows="2" class="w-full px-2 py-1 border rounded text-xs">${a.content}</textarea>
+        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+          <button onclick="removeAnnouncement(${i})" class="text-xs text-red-600 font-bold float-right">Padam</button>
+          <input type="text" data-ann-date="${i}" value="${a.date}" placeholder="Label/Tarikh" class="px-2.5 py-1.5 rounded border text-xs" />
+          <input type="text" data-ann-title="${i}" value="${a.title}" placeholder="Tajuk Hebahan" class="w-full px-2.5 py-1.5 rounded border text-xs font-bold" />
+          <textarea data-ann-content="${i}" rows="2" class="w-full px-2.5 py-1.5 rounded border text-xs">${a.content}</textarea>
         </div>
       `).join('');
     }
 
-    window.removeAnnouncement = (i) => { siteData.announcements.splice(i, 1); renderAnnouncementEditors(); };
-    document.getElementById('add-announcement-btn').addEventListener('click', () => {
-      siteData.announcements.push({ date: "Terkini", title: "Tajuk Hebahan Baharu", content: "Butiran hebahan di sini." });
-      renderAnnouncementEditors();
-    });
-
-    function collectFormData() {
+    function collectCmsData() {
       siteData.heroTitle = document.getElementById('edit-hero-title').value;
       siteData.heroSubtitle = document.getElementById('edit-hero-subtitle').value;
 
@@ -709,18 +804,43 @@
       });
 
       const newPass = document.getElementById('cms-new-pass').value.trim();
-      if (newPass) localStorage.setItem('perisai_cms_pass', newPass);
+      if (newPass) {
+        localStorage.setItem('perisai_cms_pass', newPass);
+      }
     }
 
+    // Tambah / Padam Item Dinamik
+    document.getElementById('add-program-btn').addEventListener('click', () => {
+      collectCmsData();
+      siteData.programs.push({ tag: "Program Baharu", title: "Tajuk Program", date: "Akan Diumumkan", desc: "Penerangan ringkas program." });
+      renderCmsLists();
+    });
+    window.removeProgram = (i) => { collectCmsData(); siteData.programs.splice(i, 1); renderCmsLists(); };
+
+    document.getElementById('add-committee-btn').addEventListener('click', () => {
+      collectCmsData();
+      siteData.committee.push({ role: "AJK", name: "Nama Ahli", dept: "PTJ UUM" });
+      renderCmsLists();
+    });
+    window.removeCommittee = (i) => { collectCmsData(); siteData.committee.splice(i, 1); renderCmsLists(); };
+
+    document.getElementById('add-announcement-btn').addEventListener('click', () => {
+      collectCmsData();
+      siteData.announcements.push({ date: "Terkini", title: "Tajuk Hebahan Baharu", content: "Kandungan hebahan." });
+      renderCmsLists();
+    });
+    window.removeAnnouncement = (i) => { collectCmsData(); siteData.announcements.splice(i, 1); renderCmsLists(); };
+
+    // Pratonton Sementara
     document.getElementById('save-local-btn').addEventListener('click', () => {
-      collectFormData();
+      collectCmsData();
       renderSite();
-      document.getElementById('cms-status-msg').textContent = "Paparan dikemas kini (Pratonton tempatan sahaja).";
+      document.getElementById('cms-status-msg').textContent = "Pratonton dikemas kini pada paparan semasa.";
     });
 
     // Terbit Terus ke GitHub API (cms-data.json)
     document.getElementById('publish-github-btn').addEventListener('click', async () => {
-      collectFormData();
+      collectCmsData();
       renderSite();
 
       const owner = document.getElementById('gh-owner').value.trim();
@@ -729,7 +849,7 @@
       const statusEl = document.getElementById('cms-status-msg');
 
       if (!owner || !repo || !token) {
-        statusEl.textContent = "Sila lengkapkan maklumat GitHub Owner, Repo & Token di tab Tetapan GitHub API.";
+        statusEl.textContent = "Sila lengkapkan maklumat GitHub API di tab 'Tetapan GitHub API'.";
         return;
       }
 
@@ -738,46 +858,47 @@
       localStorage.setItem('gh_token', token);
 
       statusEl.textContent = "Sedang menerbitkan ke GitHub...";
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/cms-data.json`;
 
       try {
-        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/cms-data.json`;
         let sha = null;
-
         const getRes = await fetch(apiUrl, {
-          headers: { Authorization: `token ${token}` }
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
         });
         if (getRes.ok) {
-          const existing = await getRes.json();
-          sha = existing.sha;
+          const fileInfo = await getRes.json();
+          sha = fileInfo.sha;
         }
 
-        const contentBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(siteData, null, 2))));
+        const jsonStr = JSON.stringify(siteData, null, 2);
+        const base64Content = btoa(unescape(encodeURIComponent(jsonStr)));
+
         const putRes = await fetch(apiUrl, {
           method: 'PUT',
           headers: {
-            Authorization: `token ${token}`,
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json',
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
             message: 'Kemas kini kandungan PERISAI UUM melalui CMS',
-            content: contentBase64,
+            content: base64Content,
             ...(sha ? { sha } : {})
           })
         });
 
         if (putRes.ok) {
-          statusEl.textContent = "Berjaya diterbitkan! Laman web akan dikemas kini dalam 1-2 minit.";
+          statusEl.textContent = "Berjaya diterbitkan ke GitHub! Laman web akan dikemas kini dalam 1-2 minit.";
         } else {
           const err = await putRes.json();
-          statusEl.textContent = "Ralat GitHub: " + (err.message || "Gagal menyimpan.");
+          statusEl.textContent = "Ralat GitHub: " + (err.message || "Gagal memuat naik.");
         }
       } catch (err) {
-        statusEl.textContent = "Ralat rangkaian semasa menyambung ke GitHub.";
+        statusEl.textContent = "Ralat rangkaian semasa menghubungi GitHub.";
       }
     });
 
-    // Inisialisasi
-    document.getElementById('year').textContent = new Date().getFullYear();
+    // Mulakan Laman Web
     checkHashTrigger();
     loadSiteData();
   </script>
