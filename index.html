@@ -1275,6 +1275,98 @@ function sediakanSheet() {
     </div>
   </div>
 
+  <!-- =====================================================================
+       MODAL LARAS & PRATONTON GAMBAR OVAL AJK
+       ===================================================================== -->
+  <div id="ajk-crop-modal" class="hidden fixed inset-0 z-[60] bg-slate-900/80 backdrop-blur-sm overflow-y-auto p-3 sm:p-6 flex items-center justify-center" onclick="if(event.target===this) closeAjkCropModal()">
+    <div class="w-full max-w-2xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <div class="h-1.5 perisai-accent-bar"></div>
+      <div class="px-5 sm:px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
+        <div>
+          <h3 class="font-extrabold text-sm sm:text-base text-perisai-navy flex items-center gap-2">
+            <i data-lucide="crop" class="w-4 h-4 text-perisai-teal"></i>
+            Laras &amp; Pratonton Gambar Jawatankuasa
+          </h3>
+          <p id="ajk-crop-person-label" class="text-[11px] text-slate-500 mt-0.5">Seret gambar untuk ubah kedudukan dan gunakan zum supaya ngam dalam bingkai oval.</p>
+        </div>
+        <button type="button" onclick="closeAjkCropModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Tutup">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 grid md:grid-cols-12 gap-6 items-start">
+        <!-- Kiri: Kanvas Interaktif -->
+        <div class="md:col-span-6 flex flex-col items-center">
+          <div class="relative rounded-2xl overflow-hidden border-2 border-slate-200 shadow-inner bg-slate-100 select-none">
+            <canvas id="ajk-crop-canvas" width="260" height="325" class="block cursor-grab active:cursor-grabbing touch-none"></canvas>
+            <div class="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-slate-900/65 text-white text-[10px] font-semibold whitespace-nowrap">
+              Seret untuk alih • Skrol untuk zum
+            </div>
+          </div>
+        </div>
+
+        <!-- Kanan: Kawalan & Pratonton Kad Sebenar -->
+        <div class="md:col-span-6 space-y-4">
+          <!-- Pilihan Bentuk Bingkai -->
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Bentuk Bingkai</label>
+            <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 text-xs font-bold">
+              <button type="button" data-crop-shape="oval" onclick="setAjkCropShape('oval')" class="ajk-shape-btn py-1.5 rounded-lg bg-perisai-navy text-white transition">Oval</button>
+              <button type="button" data-crop-shape="circle" onclick="setAjkCropShape('circle')" class="ajk-shape-btn py-1.5 rounded-lg text-slate-600 hover:text-perisai-navy transition">Bulat</button>
+              <button type="button" data-crop-shape="rect" onclick="setAjkCropShape('rect')" class="ajk-shape-btn py-1.5 rounded-lg text-slate-600 hover:text-perisai-navy transition">Petak</button>
+            </div>
+          </div>
+
+          <!-- Kawalan Zum -->
+          <div>
+            <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
+              <span>Zum Gambar</span>
+              <span id="ajk-crop-zoom-val" class="text-perisai-teal font-mono">100%</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="nudgeAjkCropZoom(-0.1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm flex items-center justify-center shrink-0">−</button>
+              <input type="range" id="ajk-crop-zoom" min="0.5" max="3" step="0.02" value="1" class="flex-1 accent-[#148F77] cursor-pointer" />
+              <button type="button" onclick="nudgeAjkCropZoom(0.1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-sm flex items-center justify-center shrink-0">+</button>
+            </div>
+          </div>
+
+          <!-- Butang Putar & Pusat Semula -->
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="rotateAjkCropImage()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Putar 90°
+            </button>
+            <button type="button" onclick="resetAjkCropTransform()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition inline-flex items-center justify-center gap-1.5">
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> Pusat Semula
+            </button>
+          </div>
+
+          <!-- Pratonton Kad Sebenar -->
+          <div class="pt-2 border-t border-slate-100">
+            <span class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">Pratonton Paparan Kad</span>
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-row items-stretch h-[112px]">
+              <div class="w-[90px] flex-none bg-slate-100 border-r border-slate-100 overflow-hidden">
+                <img id="ajk-crop-live-preview" src="" alt="Pratonton" class="w-full h-full object-cover object-center" />
+              </div>
+              <div class="p-3 flex flex-col justify-center min-w-0">
+                <p id="ajk-crop-preview-name" class="text-xs font-bold text-perisai-navy leading-snug line-clamp-2">Nama Ahli</p>
+                <p id="ajk-crop-preview-role" class="text-[11px] font-semibold text-perisai-teal mt-1 truncate">Jawatan</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 sm:px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-3">
+        <button type="button" onclick="closeAjkCropModal()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-100 transition">
+          Batal
+        </button>
+        <button type="button" id="ajk-crop-apply-btn" onclick="applyAjkCropResult()" class="px-5 py-2.5 rounded-xl bg-perisai-teal text-white text-xs font-bold hover:opacity-95 transition shadow-sm inline-flex items-center gap-1.5">
+          <i data-lucide="check" class="w-4 h-4"></i> Guna Gambar Ini
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // Data Lalai PERISAI UUM
     const defaultData = {
@@ -2625,9 +2717,14 @@ function sediakanSheet() {
       });
     }
 
-    // Tutup modal pembaca / kongsi dengan kekunci Escape
+    // Tutup modal pembaca / kongsi / crop dengan kekunci Escape
     window.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') {
+        const cropModal = document.getElementById('ajk-crop-modal');
+        if (cropModal && !cropModal.classList.contains('hidden')) {
+          closeAjkCropModal();
+          return;
+        }
         const shareModal = document.getElementById('share-modal');
         if (shareModal && !shareModal.classList.contains('hidden')) {
           closeShareModal();
@@ -3049,7 +3146,8 @@ function sediakanSheet() {
               '<input type="file" accept="image/*" class="hidden" onchange="handleAjkPhotoUpload(this,' + idx + ')" />' +
             '</label>' +
             (c.photo
-              ? '<button type="button" onclick="clearAjkPhoto(' + idx + ')" class="px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-500 hover:text-red-600 text-[11px] font-bold shrink-0" title="Padam gambar">Padam</button>'
+              ? '<button type="button" onclick="openAjkCropFromExisting(' + idx + ')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-[11px] font-bold shrink-0" title="Laras / crop semula gambar">✂️ Laras</button>' +
+                '<button type="button" onclick="clearAjkPhoto(' + idx + ')" class="px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-500 hover:text-red-600 text-[11px] font-bold shrink-0" title="Padam gambar">Padam</button>'
               : '') +
           '</div>' +
         '</div>';
@@ -3246,54 +3344,272 @@ function sediakanSheet() {
       document.getElementById('cms-status-msg').textContent = 'Kod Google Apps Script berjaya disalin!';
     }
 
-    // Muat naik & mampat gambar AJK daripada peranti
-    function compressAjkImageFile(file) {
-      return new Promise(function(resolve, reject) {
-        const reader = new FileReader();
-        reader.onerror = function() { reject(new Error('Gagal membaca fail gambar.')); };
-        reader.onload = function(ev) {
-          const img = new Image();
-          img.onerror = function() { reject(new Error('Format gambar tidak disokong.')); };
-          img.onload = function() {
-            const maxW = 480;
-            const maxH = 600;
-            let w = img.width;
-            let h = img.height;
-            const ratio = Math.min(maxW / w, maxH / h, 1);
-            w = Math.max(1, Math.round(w * ratio));
-            h = Math.max(1, Math.round(h * ratio));
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.fillStyle = '#F1F5F9';
-            ctx.fillRect(0, 0, w, h);
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', 0.86));
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
+    // =====================================================================
+    // EDITOR LARAS & PRATONTON GAMBAR OVAL AJK (INTERAKTIF)
+    // =====================================================================
+    const ajkCropState = {
+      idx: -1,
+      img: null,
+      scale: 1,
+      baseScale: 1,
+      offsetX: 0,
+      offsetY: 0,
+      rotation: 0, // 0, 90, 180, 270
+      shape: 'oval', // 'oval' | 'circle' | 'rect'
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      bound: false
+    };
+
+    function drawAjkPortraitToContext(ctx, W, H, state, showGuides) {
+      ctx.clearRect(0, 0, W, H);
+      // Latar studio lembut slate-100
+      ctx.fillStyle = '#F1F5F9';
+      ctx.fillRect(0, 0, W, H);
+      if (!state.img) return;
+
+      const scaleFactor = W / 260;
+      const cx = W / 2;
+      const cy = H * 0.48;
+      const rx = state.shape === 'circle' ? W * 0.41 : W * 0.415;
+      const ry = state.shape === 'circle' ? W * 0.41 : H * 0.425;
+
+      function traceShapePath(pad) {
+        ctx.beginPath();
+        if (state.shape === 'rect') {
+          ctx.rect(0, 0, W, H);
+        } else {
+          ctx.ellipse(cx, cy, Math.max(1, rx + pad), Math.max(1, ry + pad), 0, 0, Math.PI * 2);
+        }
+      }
+
+      // 1. Jika dalam mod suntingan, papar gambar separa telus di luar bingkai supaya mudah laras
+      if (showGuides && state.shape !== 'rect') {
+        ctx.save();
+        ctx.globalAlpha = 0.22;
+        ctx.translate(cx + state.offsetX * scaleFactor, cy + state.offsetY * scaleFactor);
+        ctx.rotate((state.rotation * Math.PI) / 180);
+        const s0 = state.baseScale * state.scale * scaleFactor;
+        ctx.scale(s0, s0);
+        ctx.drawImage(state.img, -state.img.width / 2, -state.img.height / 2);
+        ctx.restore();
+      }
+
+      // 2. Bingkai putih halus di sekeliling oval/bulat
+      if (state.shape !== 'rect') {
+        ctx.save();
+        traceShapePath(4 * scaleFactor);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 3. Gambar utama diklip kemas dalam bentuk oval/bulat/petak
+      ctx.save();
+      traceShapePath(0);
+      ctx.clip();
+      ctx.fillStyle = '#E2E8F0';
+      ctx.fillRect(0, 0, W, H);
+      ctx.translate(cx + state.offsetX * scaleFactor, cy + state.offsetY * scaleFactor);
+      ctx.rotate((state.rotation * Math.PI) / 180);
+      const s = state.baseScale * state.scale * scaleFactor;
+      ctx.scale(s, s);
+      ctx.drawImage(state.img, -state.img.width / 2, -state.img.height / 2);
+      ctx.restore();
+
+      // 4. Garis panduan halus semasa melaras
+      if (showGuides) {
+        ctx.save();
+        if (state.shape !== 'rect') {
+          traceShapePath(0);
+          ctx.strokeStyle = 'rgba(20, 143, 119, 0.85)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+        // Garis silang tengah lembut untuk bantu pusatkan wajah
+        ctx.strokeStyle = 'rgba(15, 35, 71, 0.16)';
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - ry * 0.85);
+        ctx.lineTo(cx, cy + ry * 0.85);
+        ctx.moveTo(cx - rx * 0.85, cy - ry * 0.12);
+        ctx.lineTo(cx + rx * 0.85, cy - ry * 0.12);
+        ctx.stroke();
+        ctx.restore();
+      }
     }
 
-    async function handleAjkPhotoUpload(inputEl, idx) {
+    function renderAjkCropCanvas() {
+      const canvas = document.getElementById('ajk-crop-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      drawAjkPortraitToContext(ctx, canvas.width, canvas.height, ajkCropState, true);
+
+      // Kemas kini pratonton kad mini tanpa garis panduan
+      const prevCanvas = document.createElement('canvas');
+      prevCanvas.width = 180;
+      prevCanvas.height = 225;
+      drawAjkPortraitToContext(prevCanvas.getContext('2d'), 180, 225, ajkCropState, false);
+      const prevImg = document.getElementById('ajk-crop-live-preview');
+      if (prevImg) prevImg.src = prevCanvas.toDataURL('image/jpeg', 0.8);
+
+      const zoomValEl = document.getElementById('ajk-crop-zoom-val');
+      if (zoomValEl) zoomValEl.textContent = Math.round(ajkCropState.scale * 100) + '%';
+      const zoomSlider = document.getElementById('ajk-crop-zoom');
+      if (zoomSlider) zoomSlider.value = String(ajkCropState.scale);
+    }
+
+    function resetAjkCropTransform() {
+      if (!ajkCropState.img) return;
+      const rotSwap = (ajkCropState.rotation % 180) !== 0;
+      const iw = rotSwap ? ajkCropState.img.height : ajkCropState.img.width;
+      const ih = rotSwap ? ajkCropState.img.width : ajkCropState.img.height;
+      // Skalakan supaya memenuhi bingkai oval/kanvas dengan kemas
+      ajkCropState.baseScale = Math.max(260 / iw, 325 / ih);
+      ajkCropState.scale = 1;
+      ajkCropState.offsetX = 0;
+      ajkCropState.offsetY = 0;
+      renderAjkCropCanvas();
+    }
+
+    function setAjkCropShape(shape) {
+      ajkCropState.shape = shape;
+      document.querySelectorAll('.ajk-shape-btn').forEach(function(b) {
+        const active = b.getAttribute('data-crop-shape') === shape;
+        b.className = active
+          ? 'ajk-shape-btn py-1.5 rounded-lg bg-perisai-navy text-white transition'
+          : 'ajk-shape-btn py-1.5 rounded-lg text-slate-600 hover:text-perisai-navy transition';
+      });
+      renderAjkCropCanvas();
+    }
+
+    function nudgeAjkCropZoom(delta) {
+      ajkCropState.scale = Math.max(0.5, Math.min(3.0, Math.round((ajkCropState.scale + delta) * 100) / 100));
+      renderAjkCropCanvas();
+    }
+
+    function rotateAjkCropImage() {
+      ajkCropState.rotation = (ajkCropState.rotation + 90) % 360;
+      resetAjkCropTransform();
+    }
+
+    function bindAjkCropEvents() {
+      if (ajkCropState.bound) return;
+      ajkCropState.bound = true;
+      const canvas = document.getElementById('ajk-crop-canvas');
+      const slider = document.getElementById('ajk-crop-zoom');
+      if (!canvas || !slider) return;
+
+      slider.addEventListener('input', function() {
+        ajkCropState.scale = parseFloat(slider.value) || 1;
+        renderAjkCropCanvas();
+      });
+
+      canvas.addEventListener('pointerdown', function(e) {
+        ajkCropState.dragging = true;
+        ajkCropState.lastX = e.clientX;
+        ajkCropState.lastY = e.clientY;
+        if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener('pointermove', function(e) {
+        if (!ajkCropState.dragging) return;
+        const rect = canvas.getBoundingClientRect();
+        const ratioX = canvas.width / (rect.width || canvas.width);
+        const ratioY = canvas.height / (rect.height || canvas.height);
+        ajkCropState.offsetX += (e.clientX - ajkCropState.lastX) * ratioX;
+        ajkCropState.offsetY += (e.clientY - ajkCropState.lastY) * ratioY;
+        ajkCropState.lastX = e.clientX;
+        ajkCropState.lastY = e.clientY;
+        renderAjkCropCanvas();
+      });
+      function endDrag() { ajkCropState.dragging = false; }
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+      canvas.addEventListener('wheel', function(e) {
+        e.preventDefault();
+        const step = e.deltaY < 0 ? 0.08 : -0.08;
+        nudgeAjkCropZoom(step);
+      }, { passive: false });
+    }
+
+    function openAjkCropModalWithImage(imgEl, idx) {
+      bindAjkCropEvents();
+      ajkCropState.idx = idx;
+      ajkCropState.img = imgEl;
+      ajkCropState.rotation = 0;
+      ajkCropState.shape = 'oval';
+
+      const person = (siteData.committee && siteData.committee[idx]) ? siteData.committee[idx] : {};
+      document.getElementById('ajk-crop-person-label').textContent =
+        'Laras gambar untuk: ' + (person.name || 'Ahli Jawatankuasa') + ' — seret & zum supaya ngam dalam bingkai oval.';
+      document.getElementById('ajk-crop-preview-name').textContent = person.name || 'Nama Ahli';
+      document.getElementById('ajk-crop-preview-role').textContent = person.role || 'Jawatan';
+
+      setAjkCropShape('oval');
+      resetAjkCropTransform();
+      document.getElementById('ajk-crop-modal').classList.remove('hidden');
+      refreshIcons();
+    }
+
+    function closeAjkCropModal() {
+      const m = document.getElementById('ajk-crop-modal');
+      if (m) m.classList.add('hidden');
+      ajkCropState.img = null;
+      ajkCropState.idx = -1;
+    }
+
+    function applyAjkCropResult() {
+      if (!ajkCropState.img || ajkCropState.idx < 0) return;
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = 360;
+      outCanvas.height = 450;
+      drawAjkPortraitToContext(outCanvas.getContext('2d'), 360, 450, ajkCropState, false);
+      const finalDataUrl = outCanvas.toDataURL('image/jpeg', 0.90);
+
+      if (siteData.committee && siteData.committee[ajkCropState.idx]) {
+        siteData.committee[ajkCropState.idx].photo = finalDataUrl;
+      }
+      closeAjkCropModal();
+      populateCmsForms();
+      renderSite();
+      document.getElementById('cms-status-msg').textContent =
+        'Gambar oval berjaya dilaraskan! Klik "Terbit Terus ke GitHub (Live)" untuk simpan kekal.';
+    }
+
+    function handleAjkPhotoUpload(inputEl, idx) {
       const file = inputEl && inputEl.files && inputEl.files[0];
       if (!file) return;
-      const statusEl = document.getElementById('cms-status-msg');
-      statusEl.textContent = 'Memproses gambar potret...';
-      try {
-        syncFormsToSiteData();
-        const dataUrl = await compressAjkImageFile(file);
-        if (siteData.committee && siteData.committee[idx]) {
-          siteData.committee[idx].photo = dataUrl;
-        }
-        populateCmsForms();
-        renderSite();
-        statusEl.textContent = 'Gambar berjaya dipilih! Klik "Terbit Terus ke GitHub (Live)" untuk muat naik & simpan kekal.';
-      } catch (err) {
-        statusEl.textContent = 'Ralat gambar: ' + (err.message || 'Gagal memproses fail.');
-      }
+      syncFormsToSiteData();
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          openAjkCropModalWithImage(img, idx);
+        };
+        img.onerror = function() {
+          document.getElementById('cms-status-msg').textContent = 'Format gambar tidak disokong.';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+      inputEl.value = '';
+    }
+
+    function openAjkCropFromExisting(idx) {
+      syncFormsToSiteData();
+      const c = siteData.committee && siteData.committee[idx];
+      if (!c || !c.photo) return;
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function() {
+        openAjkCropModalWithImage(img, idx);
+      };
+      img.onerror = function() {
+        document.getElementById('cms-status-msg').textContent = 'Gambar luar tidak dapat dilaras terus (sila muat naik fail dari peranti).';
+      };
+      img.src = c.photo;
     }
 
     function clearAjkPhoto(idx) {
