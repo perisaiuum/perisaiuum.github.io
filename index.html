@@ -634,6 +634,10 @@
           </div>
         </div>
 
+        <div id="article-modal-poster" class="hidden mt-6">
+          <!-- Poster artikel diisi oleh JavaScript -->
+        </div>
+
         <div id="article-modal-body" class="article-prose mt-6 space-y-4">
           <!-- Diisi oleh JavaScript -->
         </div>
@@ -2369,6 +2373,7 @@ function sediakanSheet() {
           dateFormatted: formatAnnouncementDate(dateStr, false),
           dateShort: formatAnnouncementDate(dateStr, true),
           title: String(item.title || 'Hebahan PERISAI UUM'),
+          image: String(item.image || '').trim(),
           content: content,
           type: isArticle ? 'artikel' : 'pengumuman',
           typeLabel: isArticle ? 'Artikel Harian' : 'Pengumuman',
@@ -2620,6 +2625,30 @@ function sediakanSheet() {
       document.getElementById('article-modal-readtime').textContent = item.type === 'artikel' ? ('• ~' + item.readMin + ' min bacaan') : '';
       document.getElementById('article-modal-title').textContent = item.title;
 
+      const posterEl = document.getElementById('article-modal-poster');
+      if (posterEl) {
+        if (item.image) {
+          posterEl.innerHTML =
+            '<div class="rounded-2xl border border-slate-200/90 bg-slate-50 p-3 sm:p-4 text-center space-y-3">' +
+              '<a href="' + escapeHtml(item.image) + '" target="_blank" rel="noopener noreferrer" class="block group">' +
+                '<img src="' + escapeHtml(item.image) + '" alt="Poster ' + escapeHtml(item.title) + '" class="max-h-[540px] w-auto max-w-full mx-auto rounded-xl shadow-sm group-hover:opacity-95 transition" />' +
+              '</a>' +
+              '<div class="flex flex-wrap items-center justify-center gap-2">' +
+                '<a href="' + escapeHtml(item.image) + '" download="' + escapeHtml(item.slug) + '-poster.png" class="px-3.5 py-1.5 rounded-lg bg-perisai-navy text-white text-xs font-bold hover:opacity-95 transition inline-flex items-center gap-1.5">' +
+                  '<i data-lucide="download" class="w-3.5 h-3.5 text-perisai-amber"></i> Muat Turun Poster' +
+                '</a>' +
+                '<a href="' + escapeHtml(item.image) + '" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-700 hover:border-perisai-teal hover:text-perisai-teal text-xs font-bold transition inline-flex items-center gap-1.5">' +
+                  '<i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> Lihat Saiz Penuh' +
+                '</a>' +
+              '</div>' +
+            '</div>';
+          posterEl.classList.remove('hidden');
+        } else {
+          posterEl.innerHTML = '';
+          posterEl.classList.add('hidden');
+        }
+      }
+
       const formatted = formatArticleContent(item.content);
       document.getElementById('article-modal-body').innerHTML = formatted.bodyHtml;
 
@@ -2814,71 +2843,121 @@ function sediakanSheet() {
       // Kad Sorotan Utama (#1)
       const featExcerpt = getCleanExcerpt(featuredItem.content, 240);
       const featWaText = encodeURIComponent(featuredItem.title + '\n\nBaca penuh di laman PERISAI UUM:\n' + getArticleShareUrl(featuredItem));
-      elFeatured.innerHTML =
-        '<article class="bg-white rounded-3xl border border-slate-200/80 shadow-soft overflow-hidden hover:border-perisai-teal/40 transition">' +
-          '<div class="h-1.5 perisai-accent-bar"></div>' +
-          '<div class="p-6 sm:p-8 lg:p-9 grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">' +
-            '<div class="lg:col-span-8 space-y-3.5">' +
-              '<div class="flex flex-wrap items-center gap-2">' +
-                '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-perisai-navy text-white text-[11px] font-extrabold uppercase tracking-wider">' +
-                  '<span class="w-1.5 h-1.5 rounded-full bg-perisai-amber animate-pulse"></span> Terkini' +
-                '</span>' +
-                '<span class="px-2.5 py-1 rounded-full bg-perisai-tealSoft text-perisai-teal text-[11px] font-bold">' + escapeHtml(featuredItem.typeLabel) + '</span>' +
-                '<span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">' +
-                  '<i data-lucide="calendar" class="w-3.5 h-3.5 text-perisai-amber"></i> ' + escapeHtml(featuredItem.dateFormatted) +
-                '</span>' +
-                (featuredItem.type === 'artikel'
-                  ? '<span class="inline-flex items-center gap-1 text-xs font-medium text-slate-400">• <i data-lucide="clock" class="w-3.5 h-3.5"></i> ~' + featuredItem.readMin + ' min bacaan</span>'
-                  : '') +
+      const featMetaHtml =
+        '<div class="flex flex-wrap items-center gap-2">' +
+          '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-perisai-navy text-white text-[11px] font-extrabold uppercase tracking-wider">' +
+            '<span class="w-1.5 h-1.5 rounded-full bg-perisai-amber animate-pulse"></span> Terkini' +
+          '</span>' +
+          '<span class="px-2.5 py-1 rounded-full bg-perisai-tealSoft text-perisai-teal text-[11px] font-bold">' + escapeHtml(featuredItem.typeLabel) + '</span>' +
+          '<span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">' +
+            '<i data-lucide="calendar" class="w-3.5 h-3.5 text-perisai-amber"></i> ' + escapeHtml(featuredItem.dateFormatted) +
+          '</span>' +
+          (featuredItem.type === 'artikel'
+            ? '<span class="inline-flex items-center gap-1 text-xs font-medium text-slate-400">• <i data-lucide="clock" class="w-3.5 h-3.5"></i> ~' + featuredItem.readMin + ' min bacaan</span>'
+            : '') +
+        '</div>';
+
+      if (featuredItem.image) {
+        elFeatured.innerHTML =
+          '<article class="bg-white rounded-3xl border border-slate-200/80 shadow-soft overflow-hidden hover:border-perisai-teal/40 transition">' +
+            '<div class="h-1.5 perisai-accent-bar"></div>' +
+            '<div class="p-6 sm:p-8 grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">' +
+              '<div class="lg:col-span-4">' +
+                '<div onclick="openArticleModalBySlug(\'' + featuredItem.slug + '\', true)" class="rounded-2xl overflow-hidden border border-slate-200/90 bg-slate-900/5 shadow-sm cursor-pointer group">' +
+                  '<img src="' + escapeHtml(featuredItem.image) + '" alt="Poster ' + escapeHtml(featuredItem.title) + '" loading="lazy" class="w-full h-auto max-h-[360px] object-contain mx-auto group-hover:scale-[1.02] transition duration-300" />' +
+                '</div>' +
               '</div>' +
-              '<h3 onclick="openArticleModalBySlug(\'' + featuredItem.slug + '\', true)" class="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-perisai-navy hover:text-perisai-teal transition cursor-pointer leading-snug">' +
-                escapeHtml(featuredItem.title) +
-              '</h3>' +
-              '<p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed line-clamp-3">' +
-                escapeHtml(featExcerpt) +
-              '</p>' +
-            '</div>' +
-            '<div class="lg:col-span-4 flex flex-col gap-2.5 lg:border-l lg:border-slate-100 lg:pl-7">' +
-              '<button type="button" onclick="openArticleModalBySlug(\'' + featuredItem.slug + '\', true)" class="w-full px-5 py-3.5 rounded-xl bg-perisai-navy text-white font-bold text-sm hover:opacity-95 transition shadow-md flex items-center justify-center gap-2">' +
-                '<i data-lucide="book-open" class="w-4 h-4 text-perisai-amber"></i> ' + (featuredItem.type === 'artikel' ? 'Baca Artikel Penuh' : 'Lihat Butiran Penuh') +
-              '</button>' +
-              '<div class="grid grid-cols-2 gap-2">' +
-                '<button type="button" onclick="copyArticleLinkBySlug(\'' + featuredItem.slug + '\', this)" class="px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-perisai-tealSoft border border-slate-200/80 text-slate-700 hover:text-perisai-teal text-xs font-bold transition flex items-center justify-center gap-1.5">' +
-                  '<i data-lucide="link-2" class="w-3.5 h-3.5"></i> <span>Salin Pautan</span>' +
-                '</button>' +
-                '<button type="button" onclick="shareArticleBySlug(\'' + featuredItem.slug + '\')" class="px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-perisai-amberSoft border border-slate-200/80 text-slate-700 hover:text-amber-900 text-xs font-bold transition flex items-center justify-center gap-1.5">' +
-                  '<i data-lucide="share-2" class="w-3.5 h-3.5"></i> <span>Kongsi</span>' +
-                '</button>' +
+              '<div class="lg:col-span-8 flex flex-col justify-between space-y-5">' +
+                '<div class="space-y-3.5">' +
+                  featMetaHtml +
+                  '<h3 onclick="openArticleModalBySlug(\'' + featuredItem.slug + '\', true)" class="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-perisai-navy hover:text-perisai-teal transition cursor-pointer leading-snug">' +
+                    escapeHtml(featuredItem.title) +
+                  '</h3>' +
+                  '<p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed line-clamp-3">' +
+                    escapeHtml(featExcerpt) +
+                  '</p>' +
+                '</div>' +
+                '<div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-slate-100">' +
+                  '<button type="button" onclick="openArticleModalBySlug(\'' + featuredItem.slug + '\', true)" class="px-5 py-3 rounded-xl bg-perisai-navy text-white font-bold text-xs sm:text-sm hover:opacity-95 transition shadow-md inline-flex items-center gap-2">' +
+                    '<i data-lucide="book-open" class="w-4 h-4 text-perisai-amber"></i> ' + (featuredItem.type === 'artikel' ? 'Baca Artikel Penuh' : 'Lihat Butiran Penuh') +
+                  '</button>' +
+                  '<button type="button" onclick="copyArticleLinkBySlug(\'' + featuredItem.slug + '\', this)" class="px-3.5 py-3 rounded-xl bg-slate-50 hover:bg-perisai-tealSoft border border-slate-200/80 text-slate-700 hover:text-perisai-teal text-xs font-bold transition inline-flex items-center gap-1.5">' +
+                    '<i data-lucide="link-2" class="w-3.5 h-3.5"></i> <span>Salin Pautan</span>' +
+                  '</button>' +
+                  '<button type="button" onclick="shareArticleBySlug(\'' + featuredItem.slug + '\')" class="px-3.5 py-3 rounded-xl bg-slate-50 hover:bg-perisai-amberSoft border border-slate-200/80 text-slate-700 hover:text-amber-900 text-xs font-bold transition inline-flex items-center gap-1.5">' +
+                    '<i data-lucide="share-2" class="w-3.5 h-3.5"></i> <span>Kongsi</span>' +
+                  '</button>' +
+                  '<a href="https://wa.me/?text=' + featWaText + '" target="_blank" rel="noopener noreferrer" class="px-3.5 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200/70 text-emerald-800 text-xs font-bold transition inline-flex items-center gap-1.5">' +
+                    '<i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp' +
+                  '</a>' +
+                '</div>' +
               '</div>' +
-              '<a href="https://wa.me/?text=' + featWaText + '" target="_blank" rel="noopener noreferrer" class="w-full px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200/70 text-emerald-800 text-xs font-bold transition flex items-center justify-center gap-1.5">' +
-                '<i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Kongsi terus ke WhatsApp' +
-              '</a>' +
             '</div>' +
-          '</div>' +
-        '</article>';
+          '</article>';
+      } else {
+        elFeatured.innerHTML =
+          '<article class="bg-white rounded-3xl border border-slate-200/80 shadow-soft overflow-hidden hover:border-perisai-teal/40 transition">' +
+            '<div class="h-1.5 perisai-accent-bar"></div>' +
+            '<div class="p-6 sm:p-8 lg:p-9 grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">' +
+              '<div class="lg:col-span-8 space-y-3.5">' +
+                featMetaHtml +
+                '<h3 onclick="openArticleModalBySlug(\'' + featuredItem.slug + '\', true)" class="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-perisai-navy hover:text-perisai-teal transition cursor-pointer leading-snug">' +
+                  escapeHtml(featuredItem.title) +
+                '</h3>' +
+                '<p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed line-clamp-3">' +
+                  escapeHtml(featExcerpt) +
+                '</p>' +
+              '</div>' +
+              '<div class="lg:col-span-4 flex flex-col gap-2.5 lg:border-l lg:border-slate-100 lg:pl-7">' +
+                '<button type="button" onclick="openArticleModalBySlug(\'' + featuredItem.slug + '\', true)" class="w-full px-5 py-3.5 rounded-xl bg-perisai-navy text-white font-bold text-sm hover:opacity-95 transition shadow-md flex items-center justify-center gap-2">' +
+                  '<i data-lucide="book-open" class="w-4 h-4 text-perisai-amber"></i> ' + (featuredItem.type === 'artikel' ? 'Baca Artikel Penuh' : 'Lihat Butiran Penuh') +
+                '</button>' +
+                '<div class="grid grid-cols-2 gap-2">' +
+                  '<button type="button" onclick="copyArticleLinkBySlug(\'' + featuredItem.slug + '\', this)" class="px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-perisai-tealSoft border border-slate-200/80 text-slate-700 hover:text-perisai-teal text-xs font-bold transition flex items-center justify-center gap-1.5">' +
+                    '<i data-lucide="link-2" class="w-3.5 h-3.5"></i> <span>Salin Pautan</span>' +
+                  '</button>' +
+                  '<button type="button" onclick="shareArticleBySlug(\'' + featuredItem.slug + '\')" class="px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-perisai-amberSoft border border-slate-200/80 text-slate-700 hover:text-amber-900 text-xs font-bold transition flex items-center justify-center gap-1.5">' +
+                    '<i data-lucide="share-2" class="w-3.5 h-3.5"></i> <span>Kongsi</span>' +
+                  '</button>' +
+                '</div>' +
+                '<a href="https://wa.me/?text=' + featWaText + '" target="_blank" rel="noopener noreferrer" class="w-full px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200/70 text-emerald-800 text-xs font-bold transition flex items-center justify-center gap-1.5">' +
+                  '<i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Kongsi terus ke WhatsApp' +
+                '</a>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+      }
 
       // Grid Kad Lainnya
       elContainer.innerHTML = gridItems.map(function(item) {
         const excerpt = getCleanExcerpt(item.content, 155);
         const isArticle = item.type === 'artikel';
-        return '<article class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card hover:shadow-soft hover:border-perisai-teal/40 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between">' +
+        const cardPosterHtml = item.image
+          ? '<div onclick="openArticleModalBySlug(\'' + item.slug + '\', true)" class="h-44 bg-slate-100 border-b border-slate-100 overflow-hidden cursor-pointer group">' +
+              '<img src="' + escapeHtml(item.image) + '" alt="Poster ' + escapeHtml(item.title) + '" loading="lazy" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300" />' +
+            '</div>'
+          : '';
+        return '<article class="bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-soft hover:border-perisai-teal/40 hover:-translate-y-0.5 transition-all duration-200 overflow-hidden flex flex-col justify-between">' +
           '<div>' +
-            '<div class="flex items-center justify-between gap-2 mb-3.5">' +
-              '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ' + (isArticle ? 'bg-perisai-tealSoft text-perisai-teal' : 'bg-perisai-amberSoft text-amber-900') + '">' +
-                escapeHtml(item.dateFormatted) +
-              '</span>' +
-              '<span class="text-[11px] font-semibold text-slate-400">' +
-                (isArticle ? ('~' + item.readMin + ' min bacaan') : 'Pengumuman') +
-              '</span>' +
+            cardPosterHtml +
+            '<div class="p-6 pb-0">' +
+              '<div class="flex items-center justify-between gap-2 mb-3.5">' +
+                '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ' + (isArticle ? 'bg-perisai-tealSoft text-perisai-teal' : 'bg-perisai-amberSoft text-amber-900') + '">' +
+                  escapeHtml(item.dateFormatted) +
+                '</span>' +
+                '<span class="text-[11px] font-semibold text-slate-400">' +
+                  (isArticle ? ('~' + item.readMin + ' min bacaan') : 'Pengumuman') +
+                '</span>' +
+              '</div>' +
+              '<h3 onclick="openArticleModalBySlug(\'' + item.slug + '\', true)" class="text-base sm:text-lg font-extrabold text-perisai-navy hover:text-perisai-teal transition cursor-pointer leading-snug line-clamp-2 mb-2.5">' +
+                escapeHtml(item.title) +
+              '</h3>' +
+              '<p class="text-sm text-slate-600 leading-relaxed line-clamp-3">' +
+                escapeHtml(excerpt) +
+              '</p>' +
             '</div>' +
-            '<h3 onclick="openArticleModalBySlug(\'' + item.slug + '\', true)" class="text-base sm:text-lg font-extrabold text-perisai-navy hover:text-perisai-teal transition cursor-pointer leading-snug line-clamp-2 mb-2.5">' +
-              escapeHtml(item.title) +
-            '</h3>' +
-            '<p class="text-sm text-slate-600 leading-relaxed line-clamp-3">' +
-              escapeHtml(excerpt) +
-            '</p>' +
           '</div>' +
-          '<div class="pt-4 mt-5 border-t border-slate-100 flex items-center justify-between gap-2">' +
+          '<div class="px-6 py-4 mt-5 border-t border-slate-100 flex items-center justify-between gap-2">' +
             '<button type="button" onclick="openArticleModalBySlug(\'' + item.slug + '\', true)" class="text-xs font-extrabold text-perisai-teal hover:opacity-80 transition inline-flex items-center gap-1">' +
               (isArticle ? 'Baca Penuh' : 'Lihat Butiran') + ' <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>' +
             '</button>' +
@@ -3439,8 +3518,9 @@ function sediakanSheet() {
 
       // Render Editor Hebahan
       document.getElementById('edit-announcements-list').innerHTML =
-        '<p class="text-[11px] text-slate-500 bg-amber-50/70 border border-amber-200/70 rounded-lg px-3 py-2">Tip: Item paling bawah dalam senarai (paling terkini ditambah) akan dipaparkan secara automatik di bahagian sorotan atas dan teratas seksyen Hebahan.</p>' +
+        '<p class="text-[11px] text-slate-500 bg-amber-50/70 border border-amber-200/70 rounded-lg px-3 py-2">Tip: Item paling bawah dalam senarai (paling terkini ditambah) akan dipaparkan secara automatik di bahagian sorotan atas dan teratas seksyen Hebahan. Anda juga boleh muat naik atau tukar poster/gambar setiap artikel di bawah.</p>' +
         (siteData.announcements || []).map(function(a, idx) {
+        const isPendingImg = String(a.image || '').indexOf('data:image/') === 0;
         return '<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">' +
           '<div class="flex gap-2 items-center">' +
             '<input type="text" data-ann-date="' + idx + '" value="' + escapeHtml(a.date) + '" placeholder="YYYY-MM-DD / Label" class="w-36 px-2.5 py-1.5 rounded border text-xs bg-white" />' +
@@ -3448,6 +3528,21 @@ function sediakanSheet() {
             '<button type="button" onclick="moveArrayItem(\'announcements\',' + idx + ',-1)" class="px-2 py-1 rounded bg-white border text-xs font-bold">↑</button>' +
             '<button type="button" onclick="moveArrayItem(\'announcements\',' + idx + ',1)" class="px-2 py-1 rounded bg-white border text-xs font-bold">↓</button>' +
             '<button type="button" onclick="removeArrayItem(\'announcements\',' + idx + ')" class="px-2 py-1 rounded bg-red-50 text-red-600 text-xs font-bold">✕</button>' +
+          '</div>' +
+          '<div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-white p-2 rounded-lg border border-slate-200/80">' +
+            '<div class="w-10 h-12 rounded-md border border-slate-200 bg-slate-50 overflow-hidden flex items-center justify-center shrink-0">' +
+              (a.image
+                ? '<img src="' + escapeHtml(a.image) + '" alt="" class="w-full h-full object-cover object-top" onerror="this.style.display=\'none\'" />'
+                : '<span class="text-[9px] font-bold text-slate-400 text-center leading-tight">Tiada<br/>Poster</span>') +
+            '</div>' +
+            '<input type="text" data-ann-image="' + idx + '" data-pending-poster="' + (isPendingImg ? '1' : '0') + '" value="' + (isPendingImg ? '' : escapeHtml(a.image || '')) + '" placeholder="' + (isPendingImg ? '✓ Poster baharu dipilih (sedia diterbit ke GitHub)' : 'URL / Fail Poster (cth: poster/artikel.png) atau klik Muat Naik') + '" oninput="this.setAttribute(\'data-pending-poster\',\'0\')" class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded border text-xs bg-slate-50/50 focus:bg-white" />' +
+            '<label class="px-3 py-1.5 rounded-lg bg-perisai-teal text-white text-xs font-bold hover:opacity-95 transition cursor-pointer inline-flex items-center gap-1 shrink-0">' +
+              '<span>🖼️ Muat Naik Poster</span>' +
+              '<input type="file" accept="image/*" class="hidden" onchange="handleAnnouncementPosterUpload(this,' + idx + ')" />' +
+            '</label>' +
+            (a.image
+              ? '<button type="button" onclick="clearAnnouncementPoster(' + idx + ')" class="px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-red-50 text-slate-500 hover:text-red-600 text-[11px] font-bold shrink-0">Padam</button>'
+              : '') +
           '</div>' +
           '<textarea data-ann-content="' + idx + '" rows="4" class="w-full px-3 py-1.5 rounded border text-xs bg-white">' + escapeHtml(a.content) + '</textarea>' +
         '</div>';
@@ -3547,6 +3642,10 @@ function sediakanSheet() {
           a.date = document.querySelector('[data-ann-date="' + i + '"]').value;
           a.title = elT.value;
           a.content = document.querySelector('[data-ann-content="' + i + '"]').value;
+          const elImg = document.querySelector('[data-ann-image="' + i + '"]');
+          if (elImg && elImg.getAttribute('data-pending-poster') !== '1') {
+            a.image = elImg.value.trim();
+          }
         }
       });
     }
@@ -3604,7 +3703,7 @@ function sediakanSheet() {
 
     document.getElementById('add-announcement-btn').addEventListener('click', function() {
       syncFormsToSiteData();
-      siteData.announcements.push({ date: "Baharu", title: "Tajuk Hebahan Baharu", content: "Kandungan hebahan terkini." });
+      siteData.announcements.push({ date: "Baharu", title: "Tajuk Hebahan Baharu", image: "", content: "Kandungan hebahan terkini." });
       populateCmsForms();
     });
 
@@ -3991,11 +4090,130 @@ function sediakanSheet() {
       }
     });
 
+    // Muat naik & mampat poster artikel (kekalkan kualiti teks infografik)
+    function processPosterImageFile(file) {
+      return new Promise(function(resolve, reject) {
+        const reader = new FileReader();
+        reader.onerror = function() { reject(new Error('Gagal membaca fail poster.')); };
+        reader.onload = function(ev) {
+          // Jika PNG dan saiz <= 700KB, simpan PNG asal supaya teks poster kekal paling tajam
+          if (file.type === 'image/png' && file.size <= 700 * 1024) {
+            resolve(ev.target.result);
+            return;
+          }
+          const img = new Image();
+          img.onerror = function() { reject(new Error('Format poster tidak disokong.')); };
+          img.onload = function() {
+            const maxDim = 1280;
+            const ratio = Math.min(maxDim / img.width, maxDim / img.height, 1);
+            const w = Math.max(1, Math.round(img.width * ratio));
+            const h = Math.max(1, Math.round(img.height * ratio));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.90));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleAnnouncementPosterUpload(inputEl, idx) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById('cms-status-msg');
+      statusEl.textContent = 'Memproses poster artikel...';
+      try {
+        syncFormsToSiteData();
+        const dataUrl = await processPosterImageFile(file);
+        if (siteData.announcements && siteData.announcements[idx]) {
+          siteData.announcements[idx].image = dataUrl;
+        }
+        populateCmsForms();
+        renderSite();
+        statusEl.textContent = 'Poster artikel dimuatkan! Klik "Terbit Terus ke GitHub (Live)" untuk simpan kekal & kemas kini pratonton pautan.';
+      } catch (err) {
+        statusEl.textContent = 'Ralat poster: ' + (err.message || 'Gagal memproses fail.');
+      }
+      inputEl.value = '';
+    }
+
+    function clearAnnouncementPoster(idx) {
+      syncFormsToSiteData();
+      if (siteData.announcements && siteData.announcements[idx]) {
+        siteData.announcements[idx].image = '';
+      }
+      populateCmsForms();
+      renderSite();
+    }
+
+    async function uploadPendingPostersToGithub(owner, repo, token, statusEl) {
+      const list = siteData.announcements || [];
+      let uploaded = 0;
+      for (let i = 0; i < list.length; i++) {
+        const a = list[i];
+        if (!a.image || a.image.indexOf('data:image/') !== 0) continue;
+        const commaIdx = a.image.indexOf(',');
+        if (commaIdx === -1) continue;
+        const isPng = a.image.indexOf('data:image/png') === 0;
+        const ext = isPng ? 'png' : 'jpg';
+        const base64Body = a.image.slice(commaIdx + 1);
+        const slug = makeAnnouncementSlug(a.title || ('artikel-' + (i + 1)), i);
+        const repoFilePath = 'poster/' + slug + '.' + ext;
+        statusEl.textContent = 'Memuat naik poster: ' + (a.title || slug) + '...';
+
+        const imgApiUrl = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + repoFilePath;
+        let imgSha = null;
+        const imgGet = await fetch(imgApiUrl, {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (imgGet.ok) {
+          const info = await imgGet.json();
+          imgSha = info.sha;
+        }
+
+        const imgPayload = {
+          message: 'Kemas kini poster artikel: ' + slug,
+          content: base64Body
+        };
+        if (imgSha) imgPayload.sha = imgSha;
+
+        const imgPut = await fetch(imgApiUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': 'Bearer ' + token,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(imgPayload)
+        });
+        if (!imgPut.ok) {
+          const errInfo = await imgPut.json().catch(function() { return {}; });
+          throw new Error('Gagal muat naik ' + repoFilePath + ': ' + (errInfo.message || imgPut.status));
+        }
+        a.image = repoFilePath + '?v=' + Date.now();
+        uploaded++;
+      }
+      return uploaded;
+    }
+
     function buildArticleOgPageHtml(item, siteBaseUrl) {
       const base = String(siteBaseUrl || 'https://perisaiuum.github.io').replace(/\/+$/, '');
       const pageUrl = base + '/artikel/' + encodeURIComponent(item.slug) + '.html';
       const targetUrl = '../?artikel=' + encodeURIComponent(item.slug);
-      const imageUrl = base + '/Logo%20Perisai.png';
+      let imageUrl = base + '/Logo%20Perisai.png';
+      let hasPoster = false;
+      if (item.image && item.image.indexOf('data:image/') !== 0) {
+        hasPoster = true;
+        imageUrl = /^https?:\/\//i.test(item.image)
+          ? item.image
+          : (base + '/' + encodeURI(item.image.replace(/^\/+/, '')));
+      }
+      const twitterCard = hasPoster ? 'summary_large_image' : 'summary';
       const title = String(item.title || 'Hebahan PERISAI UUM');
       const desc = getCleanExcerpt(item.content, 200);
       const safeTitle = escapeHtml(title);
@@ -4003,6 +4221,9 @@ function sediakanSheet() {
       const safeUrl = escapeHtml(pageUrl);
       const safeImg = escapeHtml(imageUrl);
       const safeDate = escapeHtml(item.dateFormatted || 'Terkini');
+      const posterFallback = hasPoster
+        ? '    <img src="' + safeImg + '" alt="' + safeTitle + '" style="width:100%;max-height:420px;object-fit:contain;border-radius:14px;margin:0 0 18px;background:#f1f5f9;" />\n'
+        : '';
       return '<!DOCTYPE html>\n' +
         '<html lang="ms">\n' +
         '<head>\n' +
@@ -4019,7 +4240,7 @@ function sediakanSheet() {
         '  <meta property="og:description" content="' + safeDesc + '" />\n' +
         '  <meta property="og:url" content="' + safeUrl + '" />\n' +
         '  <meta property="og:image" content="' + safeImg + '" />\n' +
-        '  <meta name="twitter:card" content="summary" />\n' +
+        '  <meta name="twitter:card" content="' + twitterCard + '" />\n' +
         '  <meta name="twitter:title" content="' + safeTitle + '" />\n' +
         '  <meta name="twitter:description" content="' + safeDesc + '" />\n' +
         '  <meta name="twitter:image" content="' + safeImg + '" />\n' +
@@ -4029,6 +4250,7 @@ function sediakanSheet() {
         '  <main style="max-width:680px;margin:40px auto;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:32px;box-shadow:0 12px 30px -12px rgba(15,35,71,.08);">\n' +
         '    <p style="font-size:12px;font-weight:700;color:#148f77;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;">PERISAI UUM &bull; ' + safeDate + '</p>\n' +
         '    <h1 style="font-size:24px;line-height:1.3;margin:0 0 14px;">' + safeTitle + '</h1>\n' +
+        posterFallback +
         '    <p style="font-size:15px;line-height:1.7;color:#475569;margin:0 0 24px;">' + safeDesc + '</p>\n' +
         '    <a href="' + escapeHtml(targetUrl) + '" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#148f77;color:#fff;font-weight:700;font-size:14px;text-decoration:none;">Baca Artikel Penuh &rarr;</a>\n' +
         '  </main>\n' +
@@ -4118,8 +4340,9 @@ function sediakanSheet() {
 
       try {
         const uploadedCount = await uploadPendingAjkPhotosToGithub(owner, repo, token, statusEl);
-        if (uploadedCount > 0) {
-          statusEl.textContent = uploadedCount + ' gambar dimuat naik. Sedang menyimpan cms-data.json...';
+        const uploadedPosters = await uploadPendingPostersToGithub(owner, repo, token, statusEl);
+        if (uploadedCount + uploadedPosters > 0) {
+          statusEl.textContent = (uploadedCount + uploadedPosters) + ' gambar/poster dimuat naik. Sedang menyimpan cms-data.json...';
         }
 
         const apiUrl = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/cms-data.json';
