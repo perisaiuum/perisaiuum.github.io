@@ -3032,11 +3032,25 @@ function sediakanSheet() {
             '<input type="text" data-ajk-name="' + idx + '" value="' + escapeHtml(c.name || '') + '" placeholder="Nama Penuh" class="px-2.5 py-1.5 rounded border text-xs bg-white" />' +
             '<input type="text" data-ajk-dept="' + idx + '" value="' + escapeHtml(c.dept || '') + '" placeholder="PTJ / Jabatan" class="px-2.5 py-1.5 rounded border text-xs bg-white" />' +
           '</div>' +
-          '<div class="grid sm:grid-cols-4 gap-2">' +
+          '<div class="grid sm:grid-cols-3 gap-2">' +
             '<input type="email" data-ajk-email="' + idx + '" value="' + escapeHtml(c.email || '') + '" placeholder="E-mel (pilihan)" class="px-2.5 py-1.5 rounded border text-xs bg-white" />' +
             '<input type="text" data-ajk-phone="' + idx + '" value="' + escapeHtml(c.phone || '') + '" placeholder="Sambungan / Telefon" class="px-2.5 py-1.5 rounded border text-xs bg-white" />' +
-            '<input type="text" data-ajk-photo="' + idx + '" value="' + escapeHtml(c.photo || '') + '" placeholder="URL / Fail Gambar (pilihan)" class="px-2.5 py-1.5 rounded border text-xs bg-white" />' +
             '<input type="text" data-ajk-subgroup="' + idx + '" value="' + escapeHtml(c.subGroup || '') + '" placeholder="Sub-unit # (pilihan)" class="px-2.5 py-1.5 rounded border text-xs bg-white" />' +
+          '</div>' +
+          '<div class="flex flex-wrap sm:flex-nowrap items-center gap-2 pt-1 border-t border-slate-200/70">' +
+            '<div class="w-9 h-9 rounded-lg border border-slate-200 bg-white overflow-hidden flex items-center justify-center shrink-0">' +
+              (c.photo
+                ? '<img src="' + escapeHtml(c.photo) + '" alt="" class="w-full h-full object-cover object-[center_15%]" onerror="this.style.display=\'none\'" />'
+                : '<span class="text-[10px] font-bold text-slate-400">Tiada</span>') +
+            '</div>' +
+            '<input type="text" data-ajk-photo="' + idx + '" data-pending-upload="' + (String(c.photo || '').indexOf('data:image/') === 0 ? '1' : '0') + '" value="' + (String(c.photo || '').indexOf('data:image/') === 0 ? '' : escapeHtml(c.photo || '')) + '" placeholder="' + (String(c.photo || '').indexOf('data:image/') === 0 ? '✓ Gambar baharu dipilih (sedia diterbit ke GitHub)' : 'URL / Fail Gambar (atau klik Muat Naik)') + '" oninput="this.setAttribute(\'data-pending-upload\',\'0\')" class="flex-1 min-w-[160px] px-2.5 py-1.5 rounded border text-xs bg-white" />' +
+            '<label class="px-3 py-1.5 rounded-lg bg-perisai-teal text-white text-xs font-bold hover:opacity-95 transition cursor-pointer inline-flex items-center gap-1.5 shrink-0">' +
+              '<span>📷 Muat Naik</span>' +
+              '<input type="file" accept="image/*" class="hidden" onchange="handleAjkPhotoUpload(this,' + idx + ')" />' +
+            '</label>' +
+            (c.photo
+              ? '<button type="button" onclick="clearAjkPhoto(' + idx + ')" class="px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-500 hover:text-red-600 text-[11px] font-bold shrink-0" title="Padam gambar">Padam</button>'
+              : '') +
           '</div>' +
         '</div>';
       }).join('');
@@ -3155,7 +3169,12 @@ function sediakanSheet() {
           c.dept = document.querySelector('[data-ajk-dept="' + i + '"]').value;
           c.email = elEmail ? elEmail.value.trim() : (c.email || '');
           c.phone = elPhone ? elPhone.value.trim() : (c.phone || '');
-          c.photo = elPhoto ? elPhoto.value.trim() : (c.photo || '');
+          if (elPhoto) {
+            const isPending = elPhoto.getAttribute('data-pending-upload') === '1';
+            if (!isPending) {
+              c.photo = elPhoto.value.trim();
+            }
+          }
           c.subGroup = elSub ? elSub.value.trim() : (c.subGroup || '');
         }
       });
@@ -3227,10 +3246,118 @@ function sediakanSheet() {
       document.getElementById('cms-status-msg').textContent = 'Kod Google Apps Script berjaya disalin!';
     }
 
+    // Muat naik & mampat gambar AJK daripada peranti
+    function compressAjkImageFile(file) {
+      return new Promise(function(resolve, reject) {
+        const reader = new FileReader();
+        reader.onerror = function() { reject(new Error('Gagal membaca fail gambar.')); };
+        reader.onload = function(ev) {
+          const img = new Image();
+          img.onerror = function() { reject(new Error('Format gambar tidak disokong.')); };
+          img.onload = function() {
+            const maxW = 480;
+            const maxH = 600;
+            let w = img.width;
+            let h = img.height;
+            const ratio = Math.min(maxW / w, maxH / h, 1);
+            w = Math.max(1, Math.round(w * ratio));
+            h = Math.max(1, Math.round(h * ratio));
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#F1F5F9';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.86));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleAjkPhotoUpload(inputEl, idx) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById('cms-status-msg');
+      statusEl.textContent = 'Memproses gambar potret...';
+      try {
+        syncFormsToSiteData();
+        const dataUrl = await compressAjkImageFile(file);
+        if (siteData.committee && siteData.committee[idx]) {
+          siteData.committee[idx].photo = dataUrl;
+        }
+        populateCmsForms();
+        renderSite();
+        statusEl.textContent = 'Gambar berjaya dipilih! Klik "Terbit Terus ke GitHub (Live)" untuk muat naik & simpan kekal.';
+      } catch (err) {
+        statusEl.textContent = 'Ralat gambar: ' + (err.message || 'Gagal memproses fail.');
+      }
+    }
+
+    function clearAjkPhoto(idx) {
+      syncFormsToSiteData();
+      if (siteData.committee && siteData.committee[idx]) {
+        siteData.committee[idx].photo = '';
+      }
+      populateCmsForms();
+      renderSite();
+    }
+
+    async function uploadPendingAjkPhotosToGithub(owner, repo, token, statusEl) {
+      const list = siteData.committee || [];
+      let uploaded = 0;
+      for (let i = 0; i < list.length; i++) {
+        const c = list[i];
+        if (!c.photo || c.photo.indexOf('data:image/') !== 0) continue;
+        const commaIdx = c.photo.indexOf(',');
+        if (commaIdx === -1) continue;
+        const base64Body = c.photo.slice(commaIdx + 1);
+        const slug = makeAnnouncementSlug(c.name || ('ajk-' + (i + 1)), i).slice(0, 42);
+        const repoFilePath = 'ajk/' + slug + '.jpg';
+        statusEl.textContent = 'Memuat naik gambar ' + (c.name || ('AJK #' + (i + 1))) + ' ke GitHub...';
+
+        const imgApiUrl = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + repoFilePath;
+        let imgSha = null;
+        const imgGet = await fetch(imgApiUrl, {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (imgGet.ok) {
+          const info = await imgGet.json();
+          imgSha = info.sha;
+        }
+
+        const imgPayload = {
+          message: 'Kemas kini gambar AJK: ' + (c.name || slug),
+          content: base64Body
+        };
+        if (imgSha) imgPayload.sha = imgSha;
+
+        const imgPut = await fetch(imgApiUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': 'Bearer ' + token,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(imgPayload)
+        });
+        if (!imgPut.ok) {
+          const errInfo = await imgPut.json().catch(function() { return {}; });
+          throw new Error('Gagal muat naik ' + repoFilePath + ': ' + (errInfo.message || imgPut.status));
+        }
+        c.photo = repoFilePath + '?v=' + Date.now();
+        uploaded++;
+      }
+      return uploaded;
+    }
+
     // Pratonton Perubahan
     document.getElementById('save-local-btn').addEventListener('click', function() {
       syncFormsToSiteData();
-      localStorage.setItem('perisai_site_draft', JSON.stringify(siteData));
+      try {
+        localStorage.setItem('perisai_site_draft', JSON.stringify(siteData));
+      } catch (e) {}
       applyTheme(siteData.theme);
       renderSite();
       document.getElementById('cms-status-msg').textContent = 'Pratonton dikemas kini! Klik "Terbit Terus ke GitHub" untuk simpan kekal.';
@@ -3311,6 +3438,11 @@ function sediakanSheet() {
       statusEl.textContent = 'Sedang menerbitkan perubahan ke GitHub...';
 
       try {
+        const uploadedCount = await uploadPendingAjkPhotosToGithub(owner, repo, token, statusEl);
+        if (uploadedCount > 0) {
+          statusEl.textContent = uploadedCount + ' gambar dimuat naik. Sedang menyimpan cms-data.json...';
+        }
+
         const apiUrl = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/cms-data.json';
         let sha = null;
 
@@ -3342,13 +3474,15 @@ function sediakanSheet() {
 
         if (putRes.ok) {
           localStorage.removeItem('perisai_site_draft');
+          populateCmsForms();
+          renderSite();
           statusEl.textContent = 'Berjaya diterbitkan ke GitHub! Laman web rasmi akan dikemas kini dalam ~1 minit.';
         } else {
           const errData = await putRes.json();
           statusEl.textContent = 'Ralat GitHub: ' + (errData.message || 'Gagal menerbitkan fail.');
         }
       } catch (err) {
-        statusEl.textContent = 'Ralat sambungan ke GitHub API.';
+        statusEl.textContent = (err && err.message) ? ('Ralat: ' + err.message) : 'Ralat sambungan ke GitHub API.';
       }
     });
 
