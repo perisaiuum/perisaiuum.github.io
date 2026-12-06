@@ -43,19 +43,19 @@
     {
       "icon": "smile",
       "color": "teal",
-      "value": "145+",
+      "value": "42+",
       "label": "Anak-Anak Istimewa Disantuni"
     },
     {
       "icon": "calendar",
       "color": "amber",
-      "value": "24",
+      "value": "3",
       "label": "Bengkel & Sesi Sokongan"
     },
     {
       "icon": "handshake",
       "color": "teal",
-      "value": "12",
+      "value": "2",
       "label": "Rakan Kerjasama & Terapi"
     }
   ],
