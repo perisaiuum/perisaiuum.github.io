@@ -6,6 +6,18 @@
   <title>PERISAI UUM | Persatuan Staf UUM Yang Mempunyai Anak-Anak Istimewa</title>
   <meta name="description" content="Laman Web Rasmi PERISAI UUM - Persatuan Staf UUM Yang Mempunyai Anak-Anak Istimewa, Universiti Utara Malaysia." />
 
+  <!-- Open Graph / Pratonton Pautan Sosial -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PERISAI UUM" />
+  <meta property="og:title" content="PERISAI UUM | Persatuan Staf UUM Yang Mempunyai Anak-Anak Istimewa" />
+  <meta property="og:description" content="Persatuan kebajikan dan jaringan sokongan rasmi bagi staf Universiti Utara Malaysia yang dikurniakan anak-anak istimewa (OKU / keperluan khas)." />
+  <meta property="og:url" content="https://perisaiuum.github.io/" />
+  <meta property="og:image" content="https://perisaiuum.github.io/Logo%20Perisai.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="PERISAI UUM | Persatuan Staf UUM Yang Mempunyai Anak-Anak Istimewa" />
+  <meta name="twitter:description" content="Persatuan kebajikan dan jaringan sokongan rasmi bagi staf Universiti Utara Malaysia yang dikurniakan anak-anak istimewa." />
+  <meta name="twitter:image" content="https://perisaiuum.github.io/Logo%20Perisai.png" />
+
   <!-- Favicon Rasmi PERISAI UUM -->
   <link rel="icon" type="image/png" href="Logo Perisai.png" />
   <link rel="apple-touch-icon" href="Logo Perisai.png" />
@@ -2384,8 +2396,9 @@ function sediakanSheet() {
     }
 
     function getArticleShareUrl(item) {
-      const base = window.location.href.split('?')[0].split('#')[0];
-      return base + '?artikel=' + encodeURIComponent(item.slug);
+      const cleanPath = window.location.href.split('?')[0].split('#')[0];
+      const baseDir = cleanPath.replace(/\/[^\/]*\.html?$/i, '').replace(/\/+$/, '');
+      return baseDir + '/artikel/' + encodeURIComponent(item.slug) + '.html';
     }
 
     function showCopyToast(msg) {
@@ -3978,6 +3991,97 @@ function sediakanSheet() {
       }
     });
 
+    function buildArticleOgPageHtml(item, siteBaseUrl) {
+      const base = String(siteBaseUrl || 'https://perisaiuum.github.io').replace(/\/+$/, '');
+      const pageUrl = base + '/artikel/' + encodeURIComponent(item.slug) + '.html';
+      const targetUrl = '../?artikel=' + encodeURIComponent(item.slug);
+      const imageUrl = base + '/Logo%20Perisai.png';
+      const title = String(item.title || 'Hebahan PERISAI UUM');
+      const desc = getCleanExcerpt(item.content, 200);
+      const safeTitle = escapeHtml(title);
+      const safeDesc = escapeHtml(desc);
+      const safeUrl = escapeHtml(pageUrl);
+      const safeImg = escapeHtml(imageUrl);
+      const safeDate = escapeHtml(item.dateFormatted || 'Terkini');
+      return '<!DOCTYPE html>\n' +
+        '<html lang="ms">\n' +
+        '<head>\n' +
+        '  <meta charset="UTF-8" />\n' +
+        '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n' +
+        '  <title>' + safeTitle + ' | PERISAI UUM</title>\n' +
+        '  <meta name="description" content="' + safeDesc + '" />\n' +
+        '  <link rel="canonical" href="' + safeUrl + '" />\n' +
+        '  <link rel="icon" type="image/png" href="../Logo%20Perisai.png" />\n' +
+        '  <meta property="og:type" content="article" />\n' +
+        '  <meta property="og:locale" content="ms_MY" />\n' +
+        '  <meta property="og:site_name" content="PERISAI UUM" />\n' +
+        '  <meta property="og:title" content="' + safeTitle + '" />\n' +
+        '  <meta property="og:description" content="' + safeDesc + '" />\n' +
+        '  <meta property="og:url" content="' + safeUrl + '" />\n' +
+        '  <meta property="og:image" content="' + safeImg + '" />\n' +
+        '  <meta name="twitter:card" content="summary" />\n' +
+        '  <meta name="twitter:title" content="' + safeTitle + '" />\n' +
+        '  <meta name="twitter:description" content="' + safeDesc + '" />\n' +
+        '  <meta name="twitter:image" content="' + safeImg + '" />\n' +
+        '  <script>window.location.replace(' + JSON.stringify(targetUrl) + ');<\/script>\n' +
+        '</head>\n' +
+        '<body style="font-family:system-ui,-apple-system,sans-serif;background:#f8fafc;color:#0f2347;margin:0;padding:32px 16px;">\n' +
+        '  <main style="max-width:680px;margin:40px auto;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:32px;box-shadow:0 12px 30px -12px rgba(15,35,71,.08);">\n' +
+        '    <p style="font-size:12px;font-weight:700;color:#148f77;text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px;">PERISAI UUM &bull; ' + safeDate + '</p>\n' +
+        '    <h1 style="font-size:24px;line-height:1.3;margin:0 0 14px;">' + safeTitle + '</h1>\n' +
+        '    <p style="font-size:15px;line-height:1.7;color:#475569;margin:0 0 24px;">' + safeDesc + '</p>\n' +
+        '    <a href="' + escapeHtml(targetUrl) + '" style="display:inline-block;padding:12px 22px;border-radius:12px;background:#148f77;color:#fff;font-weight:700;font-size:14px;text-decoration:none;">Baca Artikel Penuh &rarr;</a>\n' +
+        '  </main>\n' +
+        '</body>\n' +
+        '</html>\n';
+    }
+
+    async function syncArticlePagesToGithub(owner, repo, token, statusEl) {
+      const items = getOrderedAnnouncements();
+      const siteBaseUrl = (repo && repo.indexOf('.github.io') !== -1)
+        ? ('https://' + repo)
+        : ('https://' + owner + '.github.io/' + repo);
+      let synced = 0;
+      for (let i = 0; i < items.length; i++) {
+        const item = items[i];
+        const filePath = 'artikel/' + item.slug + '.html';
+        const htmlStr = buildArticleOgPageHtml(item, siteBaseUrl);
+        const contentBase64 = btoa(unescape(encodeURIComponent(htmlStr)));
+        const fileApiUrl = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + filePath;
+
+        let existingSha = null;
+        let unchanged = false;
+        const getFileRes = await fetch(fileApiUrl, {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (getFileRes.ok) {
+          const info = await getFileRes.json();
+          existingSha = info.sha;
+          const existingNorm = String(info.content || '').replace(/\s+/g, '');
+          if (existingNorm === contentBase64) unchanged = true;
+        }
+        if (unchanged) continue;
+
+        statusEl.textContent = 'Mengemas kini halaman pratonton artikel (' + (i + 1) + '/' + items.length + ')...';
+        const putPayload = {
+          message: 'Kemas kini pratonton pautan artikel: ' + item.slug,
+          content: contentBase64
+        };
+        if (existingSha) putPayload.sha = existingSha;
+
+        const putFileRes = await fetch(fileApiUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': 'Bearer ' + token,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(putPayload)
+        });
+        if (putFileRes.ok) synced++;
+      }
+      return synced;
+    }
+
     // Terbit Terus ke GitHub (cms-data.json)
     document.getElementById('publish-github-btn').addEventListener('click', async function() {
       syncFormsToSiteData();
@@ -4048,10 +4152,13 @@ function sediakanSheet() {
         });
 
         if (putRes.ok) {
+          try {
+            await syncArticlePagesToGithub(owner, repo, token, statusEl);
+          } catch (e) {}
           localStorage.removeItem('perisai_site_draft');
           populateCmsForms();
           renderSite();
-          statusEl.textContent = 'Berjaya diterbitkan ke GitHub! Laman web rasmi akan dikemas kini dalam ~1 minit.';
+          statusEl.textContent = 'Berjaya diterbitkan ke GitHub! Laman web & pratonton pautan artikel akan dikemas kini dalam ~1 minit.';
         } else {
           const errData = await putRes.json();
           statusEl.textContent = 'Ralat GitHub: ' + (errData.message || 'Gagal menerbitkan fail.');
