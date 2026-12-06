@@ -338,28 +338,27 @@
 
         <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
           <!-- Kad Visi -->
-          <div class="rounded-3xl bg-perisai-navy text-white p-7 sm:p-9 shadow-soft relative overflow-hidden flex flex-col justify-between">
-            <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-white/5 pointer-events-none" aria-hidden="true"></div>
-            <div class="relative space-y-4">
-              <div class="inline-flex items-center gap-2.5">
-                <div class="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
-                  <i data-lucide="compass" class="w-5 h-5 text-perisai-amber"></i>
+          <div class="rounded-3xl bg-white border border-slate-200/90 border-t-4 p-7 sm:p-9 shadow-soft flex flex-col justify-between" style="border-top-color: var(--color-primary);">
+            <div class="space-y-4">
+              <div class="inline-flex items-center gap-3">
+                <div class="w-11 h-11 rounded-xl bg-perisai-navySoft text-perisai-navy flex items-center justify-center shrink-0">
+                  <i data-lucide="compass" class="w-5 h-5"></i>
                 </div>
                 <div>
-                  <span class="block text-[11px] font-bold uppercase tracking-widest text-amber-300">Halatuju</span>
-                  <h3 class="text-xl font-extrabold text-white leading-none mt-0.5">Visi</h3>
+                  <span class="block text-[11px] font-bold uppercase tracking-widest text-slate-400">Halatuju</span>
+                  <h3 class="text-xl font-extrabold text-perisai-navy leading-none mt-0.5">Visi</h3>
                 </div>
               </div>
-              <p id="org-vision-text" class="text-slate-100 text-sm sm:text-[15px] leading-relaxed">
+              <p id="org-vision-text" class="text-slate-600 text-sm sm:text-[15px] leading-relaxed">
                 <!-- Diisi oleh JavaScript -->
               </p>
             </div>
           </div>
 
           <!-- Kad Misi -->
-          <div class="rounded-3xl bg-white border border-slate-200/90 border-t-4 border-t-[#148F77] p-7 sm:p-9 shadow-soft flex flex-col justify-between" style="border-top-color: var(--color-secondary);">
+          <div class="rounded-3xl bg-white border border-slate-200/90 border-t-4 p-7 sm:p-9 shadow-soft flex flex-col justify-between" style="border-top-color: var(--color-secondary);">
             <div class="space-y-4">
-              <div class="inline-flex items-center gap-2.5">
+              <div class="inline-flex items-center gap-3">
                 <div class="w-11 h-11 rounded-xl bg-perisai-tealSoft text-perisai-teal flex items-center justify-center shrink-0">
                   <i data-lucide="target" class="w-5 h-5"></i>
                 </div>
@@ -378,15 +377,13 @@
 
       <!-- Objektif Utama PERISAI UUM -->
       <div class="bg-slate-50/80 rounded-3xl p-6 sm:p-10 border border-slate-200/70">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div>
-            <span class="text-perisai-teal font-bold text-xs uppercase tracking-widest">Objektif Persatuan</span>
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-perisai-navy mt-1.5">Objektif Utama PERISAI UUM</h3>
-          </div>
-          <p class="text-slate-600 text-xs sm:text-sm max-w-md">Matlamat teras yang memandu setiap inisiatif kebajikan, pendidikan khas, dan jaringan sokongan ahli.</p>
+        <div class="text-center max-w-3xl mx-auto mb-8">
+          <span class="text-perisai-teal font-bold text-xs uppercase tracking-widest">Objektif Persatuan</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-perisai-navy mt-1.5">Objektif Utama PERISAI UUM</h3>
+          <p class="text-slate-600 text-xs sm:text-sm mt-2.5">Matlamat teras yang memandu setiap inisiatif kebajikan, pendidikan khas, dan jaringan sokongan ahli.</p>
         </div>
 
-        <div id="objectives-container" class="grid md:grid-cols-2 gap-4 sm:gap-5">
+        <div id="objectives-container" class="flex flex-wrap justify-center gap-4 sm:gap-5">
           <!-- Diisi oleh JavaScript -->
         </div>
       </div>
@@ -1987,7 +1984,7 @@ function sediakanSheet() {
       if (elObjectives && objList) {
         elObjectives.innerHTML = objList.map(function(o, idx) {
           const num = String(idx + 1).padStart(2, '0');
-          return '<div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-card hover:border-perisai-teal/40 transition flex items-start gap-4">' +
+          return '<div class="w-full md:w-[calc(50%-0.625rem)] bg-white rounded-2xl p-5 sm:p-6 border border-slate-200/80 shadow-card hover:border-perisai-teal/40 transition flex items-start gap-4">' +
             '<div class="w-10 h-10 rounded-xl bg-perisai-tealSoft text-perisai-teal font-extrabold text-sm flex items-center justify-center shrink-0 font-mono">' +
               num +
             '</div>' +
