@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semakan Keahlian | PERISAI UUM</title>
+  <meta name="description" content="Portal Semakan Status Keahlian Rasmi PERISAI UUM - Persatuan Staf yang Mempunyai Anak-Anak Istimewa, Universiti Utara Malaysia." />
+
+  <!-- Favicon Rasmi PERISAI UUM -->
+  <link rel="icon" type="image/png" href="Logo Perisai.png" />
+  <link rel="apple-touch-icon" href="Logo Perisai.png" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --color-primary: #0F2347;
+      --color-secondary: #148F77;
+      --color-accent: #F59E0B;
+      --color-primary-soft: rgba(15, 35, 71, 0.06);
+      --color-secondary-soft: rgba(20, 143, 119, 0.10);
+      --color-accent-soft: rgba(245, 158, 11, 0.14);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .bg-perisai-navy { background-color: var(--color-primary); }
+    .text-perisai-navy { color: var(--color-primary); }
+    .border-perisai-navy { border-color: var(--color-primary); }
+    .bg-perisai-navySoft { background-color: var(--color-primary-soft); }
+
+    .bg-perisai-teal { background-color: var(--color-secondary); }
+    .text-perisai-teal { color: var(--color-secondary); }
+    .border-perisai-teal { border-color: var(--color-secondary); }
+    .bg-perisai-tealSoft { background-color: var(--color-secondary-soft); }
+
+    .bg-perisai-amber { background-color: var(--color-accent); }
+    .text-perisai-amber { color: var(--color-accent); }
+    .bg-perisai-amberSoft { background-color: var(--color-accent-soft); }
+
+    .perisai-accent-bar {
+      background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-secondary) 55%, var(--color-accent) 100%);
+    }
+
+    .shadow-soft {
+      box-shadow: 0 20px 45px -15px rgba(15, 35, 71, 0.08);
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-700 antialiased selection:bg-perisai-teal selection:text-white">
+
+  <div class="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Pautan Kembali -->
+    <div class="mb-6 flex items-center justify-between no-print">
+      <a href="index.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 hover:text-perisai-teal transition">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        Kembali ke Laman Utama
+      </a>
+      <a href="index.html?daftar=1" class="inline-flex items-center gap-1.5 text-xs font-bold text-perisai-teal hover:opacity-80 transition">
+        <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+        Daftar Ahli Baharu
+      </a>
+    </div>
+
+    <!-- Header Logo & Tajuk (Ala Portal KESKA UUM) -->
+    <header class="text-center mb-8">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-perisai-navy p-2.5 shadow-md mb-4">
+        <img src="Logo Perisai.png" alt="Logo PERISAI UUM" class="w-full h-full object-contain"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="hidden w-full h-full items-center justify-center">
+          <svg viewBox="0 0 100 100" class="w-9 h-9">
+            <path d="M20 22 C40 16, 60 16, 80 22 C80 58, 65 78, 50 90 C35 78, 20 58, 20 22 Z" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
+            <circle cx="50" cy="48" r="14" fill="#F59E0B"/>
+          </svg>
+        </div>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-perisai-navy tracking-tight">PERISAI UUM</h1>
+      <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Semakan Status &amp; Pengesahan Keahlian Staf UUM</p>
+    </header>
+
+    <!-- Kad Utama Semakan -->
+    <main class="print-card bg-white rounded-2xl border border-slate-200/90 shadow-soft overflow-hidden">
+      <div class="h-1.5 perisai-accent-bar"></div>
+
+      <!-- Borang Semakan No. Staf -->
+      <section class="p-5 sm:p-6 border-b border-slate-100 no-print">
+        <form id="check-form" method="GET" class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <i data-lucide="id-card" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              type="text"
+              id="check-no-input"
+              name="check_no"
+              required
+              autocomplete="off"
+              inputmode="text"
+              placeholder="No. Staf UUM - Contoh: 6233"
+              class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white text-sm font-semibold text-perisai-navy placeholder:font-normal placeholder:text-slate-400 focus:outline-none focus:border-perisai-teal transition"
+            />
+          </div>
+          <button
+            type="submit"
+            id="check-submit-btn"
+            class="px-6 py-3 rounded-xl bg-perisai-navy text-white font-bold text-sm hover:opacity-95 transition shadow-sm flex items-center justify-center gap-2 shrink-0"
+          >
+            <i data-lucide="search" class="w-4 h-4 text-perisai-amber"></i>
+            <span>Semak</span>
+          </button>
+        </form>
+        <p class="text-[11px] text-slate-400 mt-2.5 flex items-center gap-1.5">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-perisai-teal shrink-0"></i>
+          Semakan diselaraskan terus dengan pangkalan data keahlian rasmi PERISAI UUM (maklumat peribadi dilindungi PDPA).
+        </p>
+      </section>
+
+      <!-- Kawasan Keputusan -->
+      <section id="result-area" class="p-5 sm:p-6">
+        <!-- Paparan Awal (Kosong) -->
+        <div id="state-empty" class="text-center py-8 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-perisai-tealSoft text-perisai-teal flex items-center justify-center mx-auto">
+            <i data-lucide="user-check" class="w-6 h-6"></i>
+          </div>
+          <p class="text-sm font-semibold text-slate-600">Masukkan No. Staf UUM untuk menyemak status keahlian anda.</p>
+          <p class="text-xs text-slate-400">Contoh pautan terus: <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">semakan.html?check_no=6233</code></p>
+        </div>
+
+        <!-- Paparan Sedang Menyemak -->
+        <div id="state-loading" class="hidden text-center py-10 space-y-3">
+          <div class="w-10 h-10 rounded-full border-4 border-slate-200 border-t-[#148F77] animate-spin mx-auto"></div>
+          <p class="text-sm font-bold text-perisai-navy">Sedang menyemak rekod keahlian...</p>
+          <p class="text-xs text-slate-400">Menghubungi pangkalan data rasmi PERISAI UUM</p>
+        </div>
+
+        <!-- Paparan Hasil Dinamik (Aktif / Tidak Dijumpai / Ralat) -->
+        <div id="state-result" class="hidden space-y-5"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center mt-8 space-y-1 text-xs text-slate-400">
+      <p>&copy; <span id="year"></span> Persatuan Staf Mempunyai Anak-Anak Istimewa, Universiti Utara Malaysia (PERISAI UUM).</p>
+      <p class="no-print">Di bawah naungan Majlis Kebudayaan, Sukan dan Kebajikan (MKSK) UUM • <span id="footer-email">perisai@uum.edu.my</span></p>
+    </footer>
+  </div>
+
+  <!-- Toast Salin Pautan -->
+  <div id="copy-toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-3 transition-all duration-200 no-print">
+    <div class="px-4 py-2.5 rounded-full bg-perisai-navy text-white text-xs font-bold shadow-xl flex items-center gap-2 border border-white/10">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+      <span id="copy-toast-text">Pautan semakan berjaya disalin!</span>
+    </div>
+  </div>
+
+  <script>
+    let appConfig = {
+      theme: { primary: '#0F2347', secondary: '#148F77', accent: '#F59E0B' },
+      gsheetUrl: '',
+      contactEmail: 'perisai@uum.edu.my'
+    };
+    let toastTimer = null;
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function hexToRgba(hex, alpha) {
+      if (!hex || hex.length < 7) return 'rgba(15, 35, 71, 0.08)';
+      const r = parseInt(hex.slice(1, 3), 16);
+      const g = parseInt(hex.slice(3, 5), 16);
+      const b = parseInt(hex.slice(5, 7), 16);
+      return 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alpha + ')';
+    }
+
+    function applyTheme(theme) {
+      if (!theme) return;
+      const root = document.documentElement;
+      root.style.setProperty('--color-primary', theme.primary);
+      root.style.setProperty('--color-secondary', theme.secondary);
+      root.style.setProperty('--color-accent', theme.accent);
+      root.style.setProperty('--color-primary-soft', hexToRgba(theme.primary, 0.08));
+      root.style.setProperty('--color-secondary-soft', hexToRgba(theme.secondary, 0.1));
+      root.style.setProperty('--color-accent-soft', hexToRgba(theme.accent, 0.14));
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('copy-toast');
+      const textEl = document.getElementById('copy-toast-text');
+      if (!toast || !textEl) return;
+      textEl.textContent = msg || 'Berjaya disalin!';
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    async function copyCheckLink(noStaf) {
+      const base = window.location.href.split('?')[0].split('#')[0];
+      const url = base + '?check_no=' + encodeURIComponent(noStaf);
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(url);
+          showToast('Pautan semakan berjaya disalin!');
+          return;
+        }
+      } catch (e) {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('Pautan semakan berjaya disalin!');
+      } catch (e) {}
+    }
+
+    function setState(mode) {
+      document.getElementById('state-empty').classList.toggle('hidden', mode !== 'empty');
+      document.getElementById('state-loading').classList.toggle('hidden', mode !== 'loading');
+      document.getElementById('state-result').classList.toggle('hidden', mode !== 'result');
+    }
+
+    function renderActiveMember(ahli) {
+      const noStaf = String(ahli.noStaf || '');
+      const ptjText = ahli.ptj ? ahli.ptj : 'Universiti Utara Malaysia';
+      const statusLabel = ahli.status || 'Aktif';
+      const tarikhLabel = ahli.tarikhDaftar || 'Rekod Rasmi PERISAI';
+      const profilHint = !ahli.profilLengkap
+        ? '<div class="rounded-xl border border-amber-200 bg-amber-50/80 p-4 flex items-start gap-3">' +
+            '<i data-lucide="info" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>' +
+            '<div class="text-xs text-amber-950 leading-relaxed">' +
+              '<p class="font-extrabold">Kemas Kini Maklumat Profil (Pilihan)</p>' +
+              '<p class="mt-0.5 text-amber-900/90">Rekod anda diimport daripada senarai ahli sedia ada. Sekiranya maklumat PTJ, e-mel, atau no. telefon anda belum direkodkan, sila maklumkan kepada Sekretariat PERISAI UUM untuk kemudahan penyaluran info bengkel dan kebajikan.</p>' +
+            '</div>' +
+          '</div>'
+        : '';
+
+      document.getElementById('state-result').innerHTML =
+        // 1. Status Hero Banner (Ala KESKA)
+        '<div class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 sm:p-6 space-y-4">' +
+          '<div class="flex flex-wrap items-center gap-2">' +
+            '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-extrabold shadow-sm">' +
+              '<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Keahlian Rasmi Aktif' +
+            '</span>' +
+            '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 border border-sky-200 text-[11px] font-bold">' +
+              '<i data-lucide="refresh-cw" class="w-3 h-3"></i> Diselaraskan Google Sheets' +
+            '</span>' +
+          '</div>' +
+          '<div>' +
+            '<h2 class="text-xl sm:text-2xl font-extrabold text-perisai-navy leading-snug">' + escapeHtml(ahli.nama) + '</h2>' +
+            '<p class="text-xs sm:text-sm font-semibold text-slate-600 mt-1 flex items-center gap-1.5">' +
+              '<i data-lucide="building-2" class="w-4 h-4 text-perisai-teal shrink-0"></i>' +
+              '<span>' + escapeHtml(ptjText) + '</span>' +
+            '</p>' +
+          '</div>' +
+          '<div class="grid grid-cols-2 gap-3 pt-1">' +
+            '<div class="rounded-xl bg-white/95 border border-emerald-200/80 p-3.5">' +
+              '<span class="block text-[11px] font-semibold text-slate-500">No. Ahli PERISAI</span>' +
+              '<span class="block text-base sm:text-lg font-extrabold font-mono text-emerald-700 mt-0.5">' + escapeHtml(ahli.noAhli || '-') + '</span>' +
+            '</div>' +
+            '<div class="rounded-xl bg-white/95 border border-slate-200/80 p-3.5">' +
+              '<span class="block text-[11px] font-semibold text-slate-500">No. Staf / Pekerja</span>' +
+              '<span class="block text-base sm:text-lg font-extrabold font-mono text-perisai-navy mt-0.5">' + escapeHtml(noStaf) + '</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        // 2. Maklumat Keahlian
+        '<div class="rounded-2xl border border-slate-200/90 bg-white p-5 space-y-3.5">' +
+          '<h3 class="text-sm font-extrabold text-perisai-navy flex items-center gap-2 pb-2.5 border-b border-slate-100">' +
+            '<i data-lucide="badge-check" class="w-4 h-4 text-perisai-teal"></i> Maklumat Keahlian' +
+          '</h3>' +
+          '<div class="space-y-2.5 text-xs sm:text-sm">' +
+            '<div class="flex items-center justify-between gap-3">' +
+              '<span class="text-slate-500 font-medium">Tarikh / Rekod Keahlian</span>' +
+              '<span class="font-bold text-perisai-navy text-right">' + escapeHtml(tarikhLabel) + '</span>' +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-3">' +
+              '<span class="text-slate-500 font-medium">Status Rekod</span>' +
+              '<span class="px-2.5 py-0.5 rounded-full bg-perisai-tealSoft text-perisai-teal text-xs font-bold">' + escapeHtml(statusLabel) + '</span>' +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-3">' +
+              '<span class="text-slate-500 font-medium">PTJ / Jabatan</span>' +
+              '<span class="font-bold text-slate-700 text-right">' + escapeHtml(ptjText) + '</span>' +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-3">' +
+              '<span class="text-slate-500 font-medium">Persatuan &amp; Naungan</span>' +
+              '<span class="font-semibold text-slate-700 text-right">PERISAI UUM • MKSK UUM</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        // 3. Manfaat & Akses Ahli PERISAI UUM
+        '<div class="rounded-2xl border border-slate-200/90 bg-slate-50/60 p-5 space-y-3">' +
+          '<div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-200/70">' +
+            '<h3 class="text-sm font-extrabold text-perisai-navy flex items-center gap-2">' +
+              '<i data-lucide="heart-handshake" class="w-4 h-4 text-perisai-amber"></i> Akses &amp; Manfaat Ahli PERISAI UUM' +
+            '</h3>' +
+            '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold">Ahli Sah</span>' +
+          '</div>' +
+          '<div class="space-y-2.5 text-xs">' +
+            '<div class="flex items-center justify-between gap-2 bg-white rounded-xl px-3.5 py-2.5 border border-slate-100">' +
+              '<span class="font-semibold text-slate-700">Bengkel Intervensi Awal &amp; Terapi</span>' +
+              '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold"><i data-lucide="check" class="w-3 h-3"></i> Layak</span>' +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-2 bg-white rounded-xl px-3.5 py-2.5 border border-slate-100">' +
+              '<span class="font-semibold text-slate-700">Program Ziarah Kasih &amp; Kebajikan Ahli</span>' +
+              '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold"><i data-lucide="check" class="w-3 h-3"></i> Layak</span>' +
+            '</div>' +
+            '<div class="flex items-center justify-between gap-2 bg-white rounded-xl px-3.5 py-2.5 border border-slate-100">' +
+              '<span class="font-semibold text-slate-700">Jaringan Sokongan Ibu Bapa &amp; Advokasi Kampus</span>' +
+              '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold"><i data-lucide="check" class="w-3 h-3"></i> Aktif</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        profilHint +
+
+        // 4. Butang Tindakan Bawah
+        '<div class="grid sm:grid-cols-3 gap-2.5 pt-2 no-print">' +
+          '<a href="index.html" class="px-4 py-3 rounded-xl bg-perisai-navy text-white font-bold text-xs hover:opacity-95 transition flex items-center justify-center gap-1.5 shadow-sm">' +
+            '<i data-lucide="home" class="w-4 h-4 text-perisai-amber"></i> Laman Utama' +
+          '</a>' +
+          '<button type="button" onclick="copyCheckLink(\'' + escapeHtml(noStaf) + '\')" class="px-4 py-3 rounded-xl bg-white border border-slate-200 text-perisai-navy font-bold text-xs hover:border-perisai-teal hover:text-perisai-teal transition flex items-center justify-center gap-1.5">' +
+            '<i data-lucide="link-2" class="w-4 h-4"></i> Salin Pautan' +
+          '</button>' +
+          '<button type="button" onclick="window.print()" class="px-4 py-3 rounded-xl bg-perisai-tealSoft text-perisai-teal font-bold text-xs hover:opacity-90 transition flex items-center justify-center gap-1.5">' +
+            '<i data-lucide="printer" class="w-4 h-4"></i> Cetak Slip' +
+          '</button>' +
+        '</div>';
+
+      setState('result');
+      refreshIcons();
+    }
+
+    function renderNotFound(noStaf) {
+      document.getElementById('state-result').innerHTML =
+        '<div class="rounded-2xl border border-rose-200 bg-rose-50/80 p-5 sm:p-6 space-y-4">' +
+          '<div class="flex items-start gap-3">' +
+            '<div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">' +
+              '<i data-lucide="alert-triangle" class="w-5 h-5"></i>' +
+            '</div>' +
+            '<div>' +
+              '<h2 class="text-base sm:text-lg font-extrabold text-rose-900">Rekod Keahlian Tidak Dijumpai</h2>' +
+              '<p class="text-xs sm:text-sm text-rose-800/90 mt-1 leading-relaxed">' +
+                'No. Staf <strong class="font-mono px-1.5 py-0.5 rounded bg-white/80 text-rose-900">' + escapeHtml(noStaf) + '</strong> belum direkodkan dalam pangkalan data keahlian rasmi PERISAI UUM.' +
+              '</p>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="rounded-xl bg-white border border-rose-100 p-4 space-y-2 text-xs text-slate-600 leading-relaxed">' +
+            '<p class="font-extrabold text-perisai-navy">Maklumat Keahlian PERISAI UUM:</p>' +
+            '<ul class="list-disc list-inside space-y-1">' +
+              '<li>Terbuka kepada semua <strong>staf Universiti Utara Malaysia</strong> (Akademik, Pengurusan &amp; Profesional, serta Pelaksana) yang dikurniakan anak-anak istimewa (OKU / keperluan khas).</li>' +
+              '<li>Jika anda sudah mendaftar tetapi rekod tidak dipaparkan, sila hubungi Sekretariat PERISAI UUM untuk pengesahan.</li>' +
+            '</ul>' +
+          '</div>' +
+
+          '<div class="flex flex-col sm:flex-row gap-2.5 pt-1 no-print">' +
+            '<a href="index.html?daftar=1&no_staf=' + encodeURIComponent(noStaf) + '" class="flex-1 px-5 py-3 rounded-xl bg-perisai-teal text-white font-bold text-xs sm:text-sm hover:opacity-95 transition shadow-sm flex items-center justify-center gap-2">' +
+              '<i data-lucide="user-plus" class="w-4 h-4"></i> Daftar Keahlian PERISAI Sekarang' +
+            '</a>' +
+            '<a href="index.html#hubungi" class="px-5 py-3 rounded-xl bg-white border border-slate-200 text-perisai-navy font-bold text-xs sm:text-sm hover:bg-slate-50 transition flex items-center justify-center gap-2">' +
+              '<i data-lucide="message-square" class="w-4 h-4 text-perisai-teal"></i> Hubungi Sekretariat' +
+            '</a>' +
+          '</div>' +
+        '</div>';
+
+      setState('result');
+      refreshIcons();
+    }
+
+    function renderSystemNotice(title, message) {
+      document.getElementById('state-result').innerHTML =
+        '<div class="rounded-2xl border border-amber-200 bg-amber-50/80 p-5 sm:p-6 space-y-3">' +
+          '<div class="flex items-start gap-3">' +
+            '<div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">' +
+              '<i data-lucide="wifi-off" class="w-5 h-5"></i>' +
+            '</div>' +
+            '<div>' +
+              '<h2 class="text-base font-extrabold text-amber-950">' + escapeHtml(title) + '</h2>' +
+              '<p class="text-xs sm:text-sm text-amber-900 mt-1 leading-relaxed">' + escapeHtml(message) + '</p>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      setState('result');
+      refreshIcons();
+    }
+
+    async function performCheck(rawNoStaf) {
+      const noStaf = String(rawNoStaf || '').trim();
+      if (!noStaf) {
+        setState('empty');
+        return;
+      }
+      if (!appConfig.gsheetUrl) {
+        renderSystemNotice('Sambungan Pangkalan Data Belum Ditetapkan', 'URL Google Apps Script belum dijumpai dalam cms-data.json.');
+        return;
+      }
+
+      setState('loading');
+      try {
+        const sep = appConfig.gsheetUrl.indexOf('?') === -1 ? '?' : '&';
+        const endpoint = appConfig.gsheetUrl + sep + 'aksi=semak&no_staf=' + encodeURIComponent(noStaf) + '&t=' + Date.now();
+        const res = await fetch(endpoint, { method: 'GET', redirect: 'follow' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+
+        if (data && typeof data.dijumpai === 'boolean') {
+          if (data.dijumpai && data.ahli) {
+            renderActiveMember(data.ahli);
+          } else {
+            renderNotFound(noStaf);
+          }
+        } else {
+          renderSystemNotice(
+            'Fungsi Semakan Apps Script Perlu Dikemas Kini',
+            'Pelayan Google Sheets aktif, tetapi fungsi semakan keahlian (aksi=semak) belum di-deploy pada Google Apps Script. Sila kemas kini kod Apps Script terkini daripada Panel Admin CMS dan klik Deploy > Manage deployments > New version.'
+          );
+        }
+      } catch (err) {
+        renderSystemNotice(
+          'Gagal Menghubungi Pelayan Semakan',
+          'Sila pastikan sambungan internet anda aktif dan cuba sebentar lagi, atau hubungi ' + (appConfig.contactEmail || 'perisai@uum.edu.my') + '.'
+        );
+      }
+    }
+
+    async function initApp() {
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      try {
+        const res = await fetch('cms-data.json?t=' + Date.now());
+        if (res.ok) {
+          const data = await res.json();
+          if (data.theme) appConfig.theme = data.theme;
+          if (data.gsheetUrl) appConfig.gsheetUrl = data.gsheetUrl;
+          if (data.contactEmail) appConfig.contactEmail = data.contactEmail;
+        }
+      } catch (e) {}
+
+      applyTheme(appConfig.theme);
+      const footerEmail = document.getElementById('footer-email');
+      if (footerEmail) footerEmail.textContent = appConfig.contactEmail;
+      refreshIcons();
+
+      const form = document.getElementById('check-form');
+      const input = document.getElementById('check-no-input');
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const val = input.value.trim();
+        if (!val) return;
+        if (window.history && window.history.replaceState) {
+          try {
+            window.history.replaceState(null, '', window.location.pathname + '?check_no=' + encodeURIComponent(val));
+          } catch (err) {}
+        }
+        performCheck(val);
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const initialNo = (params.get('check_no') || params.get('no_staf') || '').trim();
+      if (initialNo) {
+        input.value = initialNo;
+        performCheck(initialNo);
+      } else {
+        setState('empty');
+      }
+    }
+
+    window.addEventListener('load', initApp);
+  </script>
+</body>
+</html>

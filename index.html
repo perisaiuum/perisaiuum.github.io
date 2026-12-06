@@ -184,6 +184,9 @@
             <span class="w-1.5 h-1.5 rounded-full bg-perisai-amber animate-pulse" aria-hidden="true"></span>
           </a>
           <a href="#hubungi" class="hover:text-perisai-teal transition">Hubungi</a>
+          <a href="semakan.html" class="hover:text-perisai-teal transition inline-flex items-center gap-1.5 text-perisai-navy font-bold">
+            <i data-lucide="badge-check" class="w-4 h-4 text-perisai-teal"></i> Semak Keahlian
+          </a>
           <button type="button" onclick="openMemberModal()" class="px-5 py-2.5 rounded-xl bg-perisai-teal text-white font-bold hover:opacity-95 transition shadow-sm flex items-center gap-2">
             <i data-lucide="user-plus" class="w-4 h-4"></i> Sertai Komuniti
           </button>
@@ -206,6 +209,9 @@
         <span class="px-2 py-0.5 rounded-full bg-perisai-amberSoft text-amber-900 text-[10px] font-bold">Terkini</span>
       </a>
       <a href="#hubungi" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">Hubungi</a>
+      <a href="semakan.html" class="flex items-center gap-2 px-3 py-2.5 rounded-xl font-bold text-perisai-navy bg-perisai-tealSoft/70 hover:bg-perisai-tealSoft">
+        <i data-lucide="badge-check" class="w-4 h-4 text-perisai-teal"></i> Semak Status Keahlian
+      </a>
       <button type="button" onclick="openMemberModal()" class="w-full px-4 py-3 rounded-xl font-bold bg-perisai-teal text-white text-center mt-2 flex items-center justify-center gap-2">
         <i data-lucide="user-plus" class="w-4 h-4"></i> Sertai Komuniti
       </button>
@@ -439,10 +445,13 @@
           <p class="text-slate-200 leading-relaxed text-sm sm:text-base">
             Keahlian PERISAI UUM terbuka kepada semua staf Universiti Utara Malaysia yang mempunyai anak-anak istimewa. Daftar keahlian secara dalam talian atau hantar sebarang pertanyaan terus kepada sekretariat kami.
           </p>
-          <div class="pt-1">
+          <div class="pt-1 flex flex-wrap gap-3">
             <button type="button" onclick="openMemberModal()" class="px-6 py-3.5 rounded-xl bg-perisai-teal text-white font-bold text-sm hover:opacity-95 transition shadow-md inline-flex items-center gap-2">
               <i data-lucide="user-plus" class="w-4 h-4"></i> Borang Pendaftaran Ahli Baharu
             </button>
+            <a href="semakan.html" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm transition inline-flex items-center gap-2">
+              <i data-lucide="badge-check" class="w-4 h-4 text-perisai-amber"></i> Semak Status Keahlian
+            </a>
           </div>
           <div class="space-y-3 pt-3 text-sm text-slate-200 border-t border-white/10">
             <div class="flex items-center gap-3">
@@ -989,11 +998,61 @@ function doPost(e) {
   }
 }
 
-// Buka URL /exec dalam pelayar untuk semak Web App hidup &amp; dapatkan jumlah ahli berdaftar.
-function doGet() {
+// Buka URL /exec untuk semak Web App hidup, jumlah ahli, atau semakan keahlian (?aksi=semak&amp;no_staf=6233).
+function doGet(e) {
+  const params = (e &amp;&amp; e.parameter) ? e.parameter : {};
+  if (params.aksi === 'semak') {
+    return semakAhli_(params.no_staf || params.check_no || '');
+  }
   return balas_(true, 'Pelayan borang PERISAI UUM aktif.', {
     jumlahAhli: kiraAhli_()
   });
+}
+
+// Semakan status keahlian mengikut No. Staf (hanya pulang maklumat asas patuh PDPA).
+function semakAhli_(noStafInput) {
+  const cari = String(noStafInput || '').replace(/^'/, '').trim().toUpperCase();
+  if (!cari) {
+    return balas_(false, 'Sila masukkan No. Staf.', { dijumpai: false });
+  }
+  const sheet = dapatkanSheet_('Pendaftaran_Ahli');
+  const akhir = sheet.getLastRow();
+  if (akhir &lt;= 1) {
+    return balas_(true, 'Rekod tidak dijumpai.', { dijumpai: false });
+  }
+  const rows = sheet.getRange(2, 1, akhir - 1, 11).getValues();
+  for (let i = 0; i &lt; rows.length; i++) {
+    const r = rows[i];
+    const noStaf = String(r[2] == null ? '' : r[2]).replace(/^'/, '').trim();
+    if (noStaf.toUpperCase() === cari) {
+      const tarikhAsal = r[0];
+      let tarikhStr = '';
+      if (tarikhAsal instanceof Date) {
+        tarikhStr = Utilities.formatDate(tarikhAsal, 'Asia/Kuala_Lumpur', 'dd/MM/yyyy');
+      } else {
+        tarikhStr = String(tarikhAsal || '').split(' ')[0];
+      }
+      const catatan = String(r[8] || '').trim();
+      const status = String(r[10] || '').trim() || 'Aktif';
+      const emel = String(r[3] || '').trim();
+      const telefon = String(r[4] || '').trim();
+      const ptj = String(r[5] || '').trim();
+      const noAhli = 'PERISAI-' + String(i + 1).padStart(3, '0');
+      return balas_(true, 'Rekod keahlian dijumpai.', {
+        dijumpai: true,
+        ahli: {
+          noAhli: noAhli,
+          nama: String(r[1] || '').trim(),
+          noStaf: noStaf,
+          ptj: ptj,
+          tarikhDaftar: catatan.indexOf('2024') !== -1 ? 'Ahli PERISAI 2024' : (tarikhStr || 'Rekod Rasmi'),
+          status: status,
+          profilLengkap: Boolean(emel &amp;&amp; telefon &amp;&amp; ptj)
+        }
+      });
+    }
+  }
+  return balas_(true, 'Rekod tidak dijumpai.', { dijumpai: false });
 }
 
 /* ---------------------------------------------------------------------- */
@@ -1473,7 +1532,20 @@ function sediakanSheet() {
       applyTheme(siteData.theme || defaultData.theme);
       renderSite();
       openArticleFromUrl();
+      openRegisterFromUrl();
       syncMemberCountFromSheet();
+    }
+
+    function openRegisterFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('daftar') === '1' || window.location.hash === '#daftar') {
+        openMemberModal();
+        const preNo = (params.get('no_staf') || '').trim();
+        if (preNo) {
+          const inp = document.querySelector('#member-form input[name="noStaf"]');
+          if (inp) inp.value = preNo;
+        }
+      }
     }
 
     let liveMemberCount = null;
