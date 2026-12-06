@@ -406,15 +406,13 @@
   <!-- Program & Aktiviti -->
   <section id="program" class="py-20 bg-slate-50/70 border-t border-slate-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-        <div>
-          <span class="text-perisai-teal font-bold text-xs uppercase tracking-widest">Aktiviti &amp; Inisiatif</span>
-          <h2 class="text-3xl font-extrabold text-perisai-navy mt-2">Program Utama PERISAI UUM</h2>
-        </div>
-        <p class="text-slate-600 text-sm max-w-md">Program berkala yang dirangka khusus untuk pembangunan anak-anak istimewa dan kesejahteraan keluarga staf.</p>
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-perisai-teal font-bold text-xs uppercase tracking-widest">Aktiviti &amp; Inisiatif</span>
+        <h2 class="text-3xl font-extrabold text-perisai-navy mt-2">Program Utama PERISAI UUM</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">Program berkala yang dirangka khusus untuk pembangunan anak-anak istimewa dan kesejahteraan keluarga staf.</p>
       </div>
 
-      <div id="programs-container" class="grid md:grid-cols-3 gap-7">
+      <div id="programs-container" class="flex flex-wrap justify-center gap-6">
         <!-- Diisi oleh JavaScript -->
       </div>
     </div>
@@ -2014,17 +2012,24 @@ function sediakanSheet() {
       // Render Program
       const elPrograms = document.getElementById('programs-container');
       if (elPrograms && siteData.programs) {
-        elPrograms.innerHTML = siteData.programs.map(function(p) {
-          return '<div class="bg-white rounded-2xl p-7 border border-slate-100 shadow-card hover:shadow-soft transition flex flex-col justify-between">' +
-            '<div>' +
-              '<div class="flex items-center justify-between gap-2 mb-4">' +
-                '<span class="px-3 py-1 rounded-full bg-perisai-tealSoft text-perisai-teal text-xs font-bold">' + p.tag + '</span>' +
-                '<span class="text-xs text-slate-400 font-medium">' + p.date + '</span>' +
+        const accentVars = ['var(--color-secondary)', 'var(--color-accent)', 'var(--color-primary)'];
+        elPrograms.innerHTML = siteData.programs.map(function(p, idx) {
+          const barColor = accentVars[idx % accentVars.length];
+          return '<article class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-soft hover:border-perisai-teal/40 hover:-translate-y-0.5 transition overflow-hidden flex flex-col justify-between">' +
+            '<div class="h-1 w-full" style="background-color:' + barColor + ';"></div>' +
+            '<div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">' +
+              '<div>' +
+                '<div class="flex items-center justify-between gap-2 mb-4">' +
+                  '<span class="px-3 py-1 rounded-full bg-perisai-tealSoft text-perisai-teal text-[11px] font-bold">' + escapeHtml(p.tag || 'Program') + '</span>' +
+                  '<span class="inline-flex items-center gap-1 text-[11px] text-slate-500 font-semibold">' +
+                    '<i data-lucide="calendar" class="w-3.5 h-3.5 text-perisai-amber"></i> ' + escapeHtml(p.date || '') +
+                  '</span>' +
+                '</div>' +
+                '<h3 class="text-lg font-extrabold text-perisai-navy leading-snug lg:min-h-[3.25rem] mb-2.5">' + escapeHtml(p.title || '') + '</h3>' +
+                '<p class="text-sm text-slate-600 leading-relaxed">' + escapeHtml(p.desc || '') + '</p>' +
               '</div>' +
-              '<h3 class="text-lg font-bold text-perisai-navy mb-2">' + p.title + '</h3>' +
-              '<p class="text-sm text-slate-600 leading-relaxed">' + p.desc + '</p>' +
             '</div>' +
-          '</div>';
+          '</article>';
         }).join('');
       }
 
