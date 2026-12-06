@@ -60,6 +60,85 @@
     .shadow-card {
       box-shadow: 0 10px 30px -10px rgba(15, 35, 71, 0.05);
     }
+
+    .perisai-accent-bar {
+      background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-secondary) 55%, var(--color-accent) 100%);
+    }
+
+    .spotlight-bar-bg {
+      background: linear-gradient(90deg, var(--color-primary-soft) 0%, rgba(255, 255, 255, 0.96) 45%, var(--color-secondary-soft) 100%);
+    }
+
+    .article-prose p {
+      font-size: 0.96rem;
+      line-height: 1.85;
+      color: #334155;
+    }
+    .article-prose h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-top: 1.75rem;
+      margin-bottom: 0.5rem;
+      padding-left: 0.75rem;
+      border-left: 3px solid var(--color-secondary);
+      line-height: 1.4;
+    }
+    .article-prose h4 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-top: 1.25rem;
+      margin-bottom: 0.35rem;
+    }
+    .article-prose ul {
+      margin: 0.75rem 0;
+      padding-left: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+    }
+    .article-prose ul li {
+      position: relative;
+      padding-left: 1.35rem;
+      font-size: 0.94rem;
+      line-height: 1.75;
+      color: #334155;
+    }
+    .article-prose ul li::before {
+      content: "";
+      position: absolute;
+      left: 0.2rem;
+      top: 0.68rem;
+      width: 0.42rem;
+      height: 0.42rem;
+      border-radius: 9999px;
+      background-color: var(--color-secondary);
+    }
+    .article-prose a,
+    #article-modal-refs a {
+      color: var(--color-secondary);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: break-word;
+    }
+    .article-prose a:hover,
+    #article-modal-refs a:hover {
+      opacity: 0.8;
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
   </style>
 </head>
 <body class="bg-white text-slate-700 antialiased selection:bg-perisai-teal selection:text-white">
@@ -91,7 +170,10 @@
           <a href="#tentang" class="hover:text-perisai-teal transition">Tentang Kami</a>
           <a href="#program" class="hover:text-perisai-teal transition">Program &amp; Sokongan</a>
           <a href="#ajk" class="hover:text-perisai-teal transition">Jawatankuasa</a>
-          <a href="#hebahan" class="hover:text-perisai-teal transition">Hebahan</a>
+          <a href="#hebahan" class="hover:text-perisai-teal transition inline-flex items-center gap-1.5">
+            <span>Hebahan</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-perisai-amber animate-pulse" aria-hidden="true"></span>
+          </a>
           <a href="#hubungi" class="hover:text-perisai-teal transition">Hubungi</a>
           <button type="button" onclick="openMemberModal()" class="px-5 py-2.5 rounded-xl bg-perisai-teal text-white font-bold hover:opacity-95 transition shadow-sm flex items-center gap-2">
             <i data-lucide="user-plus" class="w-4 h-4"></i> Sertai Komuniti
@@ -110,13 +192,55 @@
       <a href="#tentang" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">Tentang Kami</a>
       <a href="#program" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">Program &amp; Sokongan</a>
       <a href="#ajk" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">Jawatankuasa</a>
-      <a href="#hebahan" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">Hebahan</a>
+      <a href="#hebahan" class="flex items-center justify-between px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">
+        <span>Hebahan &amp; Artikel</span>
+        <span class="px-2 py-0.5 rounded-full bg-perisai-amberSoft text-amber-900 text-[10px] font-bold">Terkini</span>
+      </a>
       <a href="#hubungi" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">Hubungi</a>
       <button type="button" onclick="openMemberModal()" class="w-full px-4 py-3 rounded-xl font-bold bg-perisai-teal text-white text-center mt-2 flex items-center justify-center gap-2">
         <i data-lucide="user-plus" class="w-4 h-4"></i> Sertai Komuniti
       </button>
     </div>
   </header>
+
+  <!-- Sorotan Ringkas Hebahan & Artikel Terkini (Bahagian Teratas) -->
+  <div id="latest-hebahan-bar" class="hidden spotlight-bar-bg border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
+      <div class="flex items-center justify-between gap-2.5 sm:gap-4">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-perisai-navy text-white text-[10px] font-extrabold tracking-wider uppercase shrink-0 shadow-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-perisai-amber animate-pulse"></span>
+            <span id="spotlight-label">Artikel Terkini</span>
+          </span>
+          <span id="spotlight-date" class="hidden md:inline-block text-xs font-bold text-perisai-teal shrink-0"></span>
+          <span class="hidden md:inline-block text-slate-300 text-xs shrink-0" aria-hidden="true">•</span>
+          <button type="button" id="spotlight-open-btn" class="text-xs sm:text-sm font-bold text-perisai-navy hover:text-perisai-teal transition truncate text-left flex-1 min-w-0" title="Klik untuk baca penuh">
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <div id="spotlight-nav-controls" class="hidden sm:flex items-center gap-0.5 mr-1">
+            <button type="button" id="spotlight-prev-btn" class="p-1 rounded-lg text-slate-500 hover:text-perisai-navy hover:bg-white/80 transition" aria-label="Hebahan sebelumnya" title="Hebahan sebelumnya">
+              <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+            </button>
+            <span id="spotlight-counter" class="text-[11px] font-bold text-slate-400 tabular-nums px-0.5">1/3</span>
+            <button type="button" id="spotlight-next-btn" class="p-1 rounded-lg text-slate-500 hover:text-perisai-navy hover:bg-white/80 transition" aria-label="Hebahan seterusnya" title="Hebahan seterusnya">
+              <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <button type="button" id="spotlight-copy-btn" class="p-1.5 rounded-lg bg-white/80 border border-slate-200/80 text-slate-600 hover:text-perisai-teal hover:border-perisai-teal/40 transition" aria-label="Salin pautan artikel" title="Salin pautan artikel ini">
+            <i data-lucide="link-2" class="w-3.5 h-3.5"></i>
+          </button>
+          <button type="button" id="spotlight-share-btn" class="p-1.5 rounded-lg bg-white/80 border border-slate-200/80 text-slate-600 hover:text-perisai-teal hover:border-perisai-teal/40 transition" aria-label="Kongsi artikel" title="Kongsi artikel ini">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          </button>
+          <a href="#hebahan" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-perisai-teal hover:bg-white/80 transition whitespace-nowrap">
+            Semua <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Hero Section -->
   <section id="utama" class="hero-gradient pt-12 pb-20 lg:pt-16 lg:pb-24 border-b border-slate-100">
@@ -226,16 +350,64 @@
     </div>
   </section>
 
-  <!-- Hebahan & Pengumuman -->
+  <!-- Hebahan & Artikel Terkini -->
   <section id="hebahan" class="py-20 bg-slate-50/70 border-t border-slate-100">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-12">
-        <span class="text-perisai-teal font-bold text-xs uppercase tracking-widest">Info Terkini</span>
-        <h2 class="text-3xl font-extrabold text-perisai-navy mt-2">Hebahan &amp; Pengumuman</h2>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Header & Kawalan Tapisan -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-perisai-tealSoft text-perisai-teal text-xs font-bold uppercase tracking-wider mb-3">
+            <i data-lucide="newspaper" class="w-3.5 h-3.5"></i>
+            Info &amp; Artikel Harian
+          </div>
+          <h2 class="text-3xl font-extrabold text-perisai-navy">Hebahan &amp; Artikel Terkini</h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base leading-relaxed">
+            Perkongsian artikel harian, panduan intervensi anak istimewa, serta pengumuman rasmi untuk warga staf UUM.
+          </p>
+        </div>
+
+        <!-- Penapis & Carian -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div id="hebahan-filter-bar" class="inline-flex items-center p-1 rounded-xl bg-white border border-slate-200/80 shadow-sm text-xs font-bold">
+            <button type="button" data-filter="semua" class="hebahan-filter-btn px-3 py-1.5 rounded-lg bg-perisai-navy text-white transition">Semua</button>
+            <button type="button" data-filter="artikel" class="hebahan-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-perisai-navy transition">Artikel</button>
+            <button type="button" data-filter="pengumuman" class="hebahan-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-perisai-navy transition">Pengumuman</button>
+          </div>
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input type="text" id="hebahan-search-input" placeholder="Cari tajuk atau topik..." class="w-full sm:w-56 pl-9 pr-3.5 py-2 rounded-xl bg-white border border-slate-200/80 text-xs sm:text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-perisai-teal shadow-sm" />
+          </div>
+        </div>
       </div>
 
-      <div id="announcements-container" class="space-y-4">
+      <!-- Kad Sorotan Utama (Artikel/Hebahan Terkini) -->
+      <div id="announcements-featured" class="mb-6">
         <!-- Diisi oleh JavaScript -->
+      </div>
+
+      <!-- Grid Kad Hebahan & Artikel Lain -->
+      <div id="announcements-container" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Diisi oleh JavaScript -->
+      </div>
+
+      <!-- Paparan Tiada Hasil Carian -->
+      <div id="announcements-empty" class="hidden text-center bg-white rounded-2xl border border-slate-200/80 p-10 mt-4">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-base font-bold text-perisai-navy">Tiada hebahan ditemui</h3>
+        <p class="text-xs text-slate-500 mt-1">Cuba kata kunci lain atau lihat semua hebahan.</p>
+        <button type="button" onclick="resetHebahanFilters()" class="mt-4 px-4 py-2 rounded-xl bg-perisai-navy text-white text-xs font-bold hover:opacity-95 transition">
+          Paparkan Semua Hebahan
+        </button>
+      </div>
+
+      <!-- Butang Muat Lagi -->
+      <div id="announcements-loadmore-wrap" class="hidden text-center mt-8">
+        <button type="button" id="announcements-loadmore-btn" class="px-6 py-3 rounded-xl bg-white border border-slate-200 text-perisai-navy font-bold text-xs sm:text-sm hover:border-perisai-teal hover:text-perisai-teal transition shadow-sm inline-flex items-center gap-2">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          <span id="announcements-loadmore-text">Lihat Lebih Banyak Hebahan</span>
+        </button>
       </div>
     </div>
   </section>
@@ -315,6 +487,121 @@
       </p>
     </div>
   </footer>
+
+  <!-- =====================================================================
+       MODAL PEMBACA ARTIKEL & HEBAHAN PENUH
+       ===================================================================== -->
+  <div id="article-modal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm overflow-y-auto p-3 sm:p-6" onclick="if(event.target===this) closeArticleModal()">
+    <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-2xl border border-slate-100 my-4 sm:my-8">
+      <!-- Header Melekat Modal Pembaca -->
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md border-b border-slate-100 rounded-t-3xl overflow-hidden">
+        <div class="h-1.5 perisai-accent-bar"></div>
+        <div class="px-5 sm:px-8 py-4 flex items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <span id="article-modal-type" class="px-2.5 py-0.5 rounded-full bg-perisai-tealSoft text-perisai-teal text-[11px] font-bold">Artikel</span>
+            <span id="article-modal-date" class="px-2.5 py-0.5 rounded-full bg-perisai-amberSoft text-amber-900 text-[11px] font-bold"></span>
+            <span id="article-modal-readtime" class="text-[11px] font-medium text-slate-400"></span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="article-modal-copy-btn" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-perisai-tealSoft text-slate-700 hover:text-perisai-teal text-xs font-bold transition inline-flex items-center gap-1.5" title="Salin pautan artikel ini">
+              <i data-lucide="link-2" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Salin Pautan</span>
+            </button>
+            <button type="button" onclick="closeArticleModal()" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Tutup">
+              <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kandungan Artikel -->
+      <article class="px-5 sm:px-8 py-6 sm:py-8">
+        <h2 id="article-modal-title" class="text-2xl sm:text-3xl font-extrabold text-perisai-navy leading-tight"></h2>
+        <div class="flex items-center gap-2.5 mt-3 pb-5 border-b border-slate-100 text-xs text-slate-500">
+          <div class="w-7 h-7 rounded-lg bg-perisai-navy flex items-center justify-center p-1 shrink-0">
+            <img src="Logo Perisai.png" alt="" class="w-full h-full object-contain" onerror="this.style.display='none'" />
+          </div>
+          <div>
+            <span class="font-bold text-perisai-navy">PERISAI UUM</span>
+            <span class="mx-1 text-slate-300">•</span>
+            <span>Wadah Kebajikan &amp; Perkongsian Ilmu Staf UUM</span>
+          </div>
+        </div>
+
+        <div id="article-modal-body" class="article-prose mt-6 space-y-4">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+
+        <div id="article-modal-refs" class="hidden mt-8 bg-slate-50 border border-slate-200/80 rounded-2xl p-5">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+      </article>
+
+      <!-- Bar Kongsi & Navigasi Artikel -->
+      <div class="px-5 sm:px-8 py-5 bg-slate-50/90 border-t border-slate-100 rounded-b-3xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs font-bold text-perisai-navy flex items-center gap-1.5">
+            <i data-lucide="share-2" class="w-4 h-4 text-perisai-teal"></i>
+            Kongsi manfaat artikel ini:
+          </div>
+          <div id="article-modal-share-actions" class="flex flex-wrap items-center gap-2">
+            <!-- Diisi oleh JavaScript -->
+          </div>
+        </div>
+
+        <div id="article-modal-nav" class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-200/70">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL KONGSI PANTAS (SHARE SHEET)
+       ===================================================================== -->
+  <div id="share-modal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeShareModal()">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-perisai-tealSoft text-perisai-teal flex items-center justify-center">
+            <i data-lucide="share-2" class="w-4 h-4"></i>
+          </div>
+          <h3 class="font-extrabold text-sm text-perisai-navy">Kongsi Hebahan / Artikel</h3>
+        </div>
+        <button type="button" onclick="closeShareModal()" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Tutup">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <p id="share-modal-title" class="text-sm font-bold text-perisai-navy leading-snug line-clamp-2"></p>
+
+        <!-- Saluran Kongsi -->
+        <div id="share-modal-channels" class="grid grid-cols-2 gap-2.5">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+
+        <!-- Pautan Terus -->
+        <div class="space-y-1.5 pt-2 border-t border-slate-100">
+          <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider">Pautan Terus Artikel</label>
+          <div class="flex items-center gap-2">
+            <input type="text" id="share-modal-url" readonly class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 font-mono focus:outline-none" onclick="this.select()" />
+            <button type="button" id="share-modal-copy-btn" class="px-3.5 py-2 rounded-xl bg-perisai-navy text-white text-xs font-bold hover:opacity-95 transition shrink-0 inline-flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i> Salin
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifikasi Toast Salin Pautan -->
+  <div id="copy-toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-3 transition-all duration-200">
+    <div class="px-4 py-2.5 rounded-full bg-perisai-navy text-white text-xs font-bold shadow-xl flex items-center gap-2 border border-white/10">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+      <span id="copy-toast-text">Pautan artikel berjaya disalin!</span>
+    </div>
+  </div>
 
   <!-- =====================================================================
        MODAL PENDAFTARAN AHLI BAHARU PERISAI UUM
@@ -988,6 +1275,7 @@ function sediakanSheet() {
       }
       applyTheme(siteData.theme || defaultData.theme);
       renderSite();
+      openArticleFromUrl();
     }
 
     // Tukar Warna Tema On-The-Spot menggunakan CSS Variables
@@ -1125,22 +1413,675 @@ function sediakanSheet() {
         }).join('');
       }
 
-      // Render Hebahan
-      const elAnnouncements = document.getElementById('announcements-container');
-      if (elAnnouncements && siteData.announcements) {
-        elAnnouncements.innerHTML = siteData.announcements.map(function(a) {
-          return '<div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-4">' +
-            '<div class="space-y-1.5">' +
-              '<span class="inline-block px-2.5 py-0.5 rounded-md bg-perisai-amberSoft text-amber-800 text-xs font-bold">' + a.date + '</span>' +
-              '<h3 class="text-lg font-bold text-perisai-navy">' + a.title + '</h3>' +
-              '<p class="text-sm text-slate-600 leading-relaxed">' + a.content + '</p>' +
-            '</div>' +
-          '</div>';
-        }).join('');
-      }
+      // Render Hebahan & Sorotan Atas
+      renderHebahanSection();
 
       refreshIcons();
     }
+
+    // =====================================================================
+    // LOGIK HEBAHAN, ARTIKEL HARIAN, PEMBACA MODAL & KONGSI PAUTAN
+    // =====================================================================
+    let hebahanFilter = 'semua';
+    let hebahanSearch = '';
+    let hebahanVisibleCount = 7; // 1 sorotan utama + 6 kad grid
+    let spotlightIndex = 0;
+    let currentModalArticleIdx = -1;
+    let copyToastTimer = null;
+
+    const MALAY_MONTHS = [
+      'Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun',
+      'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'
+    ];
+    const MALAY_MONTHS_SHORT = [
+      'Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun',
+      'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'
+    ];
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function makeAnnouncementSlug(title, fallbackIndex) {
+      const base = String(title || '')
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 72)
+        .replace(/-+$/, '');
+      return base || ('hebahan-' + (fallbackIndex + 1));
+    }
+
+    function formatAnnouncementDate(dateStr, shortMonth) {
+      const s = String(dateStr || '').trim();
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (!m) return s || 'Terkini';
+      const day = parseInt(m[3], 10);
+      const monthIdx = parseInt(m[2], 10) - 1;
+      const year = m[1];
+      const months = shortMonth ? MALAY_MONTHS_SHORT : MALAY_MONTHS;
+      if (monthIdx >= 0 && monthIdx < 12) {
+        return day + ' ' + months[monthIdx] + ' ' + year;
+      }
+      return s;
+    }
+
+    function getOrderedAnnouncements() {
+      const raw = siteData.announcements || [];
+      const usedSlugs = {};
+      // Paparkan item paling baharu (akhir tatasusunan) terlebih dahulu
+      return raw.map(function(item, origIdx) {
+        const content = String(item.content || '');
+        const dateStr = String(item.date || '');
+        const isArticle = content.length >= 350 ||
+          /^\d{4}-\d{2}-\d{2}$/.test(dateStr.trim()) ||
+          /\n##\s+/.test(content) ||
+          /\nRujukan\n/i.test(content);
+        const words = content.trim() ? content.trim().split(/\s+/).length : 0;
+        const readMin = Math.max(1, Math.round(words / 200));
+        const baseSlug = makeAnnouncementSlug(item.title, origIdx);
+        let slug = baseSlug;
+        if (usedSlugs[slug]) {
+          usedSlugs[slug] += 1;
+          slug = baseSlug + '-' + usedSlugs[baseSlug];
+        } else {
+          usedSlugs[slug] = 1;
+        }
+        return {
+          origIdx: origIdx,
+          date: dateStr,
+          dateFormatted: formatAnnouncementDate(dateStr, false),
+          dateShort: formatAnnouncementDate(dateStr, true),
+          title: String(item.title || 'Hebahan PERISAI UUM'),
+          content: content,
+          type: isArticle ? 'artikel' : 'pengumuman',
+          typeLabel: isArticle ? 'Artikel Harian' : 'Pengumuman',
+          readMin: readMin,
+          slug: slug
+        };
+      }).reverse();
+    }
+
+    function getCleanExcerpt(content, maxLen) {
+      let text = String(content || '');
+      // Singkirkan seksyen Rujukan daripada ringkasan
+      text = text.replace(/\n{1,2}(?:##\s*)?Rujukan\s*\n[\s\S]*$/i, '');
+      text = text
+        .replace(/^#{1,4}\s+/gm, '')
+        .replace(/^[-•]\s+/gm, '')
+        .replace(/\*\*(.*?)\*\*/g, '$1')
+        .replace(/\[\d+\]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      if (text.length <= maxLen) return text;
+      const cut = text.slice(0, maxLen);
+      const lastSpace = cut.lastIndexOf(' ');
+      return (lastSpace > 40 ? cut.slice(0, lastSpace) : cut) + '…';
+    }
+
+    function getArticleShareUrl(item) {
+      const base = window.location.href.split('?')[0].split('#')[0];
+      return base + '?artikel=' + encodeURIComponent(item.slug);
+    }
+
+    function showCopyToast(msg) {
+      const toast = document.getElementById('copy-toast');
+      const textEl = document.getElementById('copy-toast-text');
+      if (!toast || !textEl) return;
+      textEl.textContent = msg || 'Pautan artikel berjaya disalin!';
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(copyToastTimer);
+      copyToastTimer = setTimeout(function() {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    async function copyTextToClipboard(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (e) {}
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function copyArticleLinkBySlug(slug, btnEl) {
+      const list = getOrderedAnnouncements();
+      const item = list.find(function(x) { return x.slug === slug; });
+      if (!item) return;
+      const url = getArticleShareUrl(item);
+      const ok = await copyTextToClipboard(url);
+      showCopyToast(ok ? 'Pautan artikel berjaya disalin!' : 'Pautan sedia untuk disalin.');
+      if (btnEl && ok) {
+        const origHtml = btnEl.innerHTML;
+        const isDarkBtn = btnEl.classList.contains('bg-perisai-navy');
+        const iconColor = isDarkBtn ? 'text-emerald-300' : 'text-emerald-600';
+        const textColor = isDarkBtn ? 'text-emerald-200' : 'text-emerald-700';
+        btnEl.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 ' + iconColor + '"></i>' + (btnEl.textContent.trim() ? '<span class="' + textColor + '">Disalin!</span>' : '');
+        refreshIcons();
+        setTimeout(function() {
+          btnEl.innerHTML = origHtml;
+          refreshIcons();
+        }, 1800);
+      }
+    }
+
+    async function shareArticleBySlug(slug) {
+      const list = getOrderedAnnouncements();
+      const item = list.find(function(x) { return x.slug === slug; });
+      if (!item) return;
+      const url = getArticleShareUrl(item);
+      const shareText = item.title + ' — PERISAI UUM';
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: item.title,
+            text: getCleanExcerpt(item.content, 140),
+            url: url
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      openShareModal(item);
+    }
+
+    function openShareModal(item) {
+      const modal = document.getElementById('share-modal');
+      if (!modal) return;
+      const url = getArticleShareUrl(item);
+      const encodedUrl = encodeURIComponent(url);
+      const waText = encodeURIComponent(item.title + '\n\nBaca penuh di laman PERISAI UUM:\n' + url);
+      const tgText = encodeURIComponent(item.title + ' — PERISAI UUM');
+      const mailSub = encodeURIComponent('[PERISAI UUM] ' + item.title);
+      const mailBody = encodeURIComponent(item.title + '\n\nBaca artikel penuh di sini:\n' + url);
+
+      document.getElementById('share-modal-title').textContent = item.title;
+      document.getElementById('share-modal-url').value = url;
+
+      document.getElementById('share-modal-channels').innerHTML =
+        '<a href="https://wa.me/?text=' + waText + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200/80 text-emerald-800 text-xs font-bold transition">' +
+          '<i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp' +
+        '</a>' +
+        '<a href="https://t.me/share/url?url=' + encodedUrl + '&text=' + tgText + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200/80 text-sky-800 text-xs font-bold transition">' +
+          '<i data-lucide="send" class="w-4 h-4"></i> Telegram' +
+        '</a>' +
+        '<a href="https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl + '" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200/80 text-blue-800 text-xs font-bold transition">' +
+          '<i data-lucide="globe" class="w-4 h-4"></i> Facebook' +
+        '</a>' +
+        '<a href="mailto:?subject=' + mailSub + '&body=' + mailBody + '" class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-slate-700 text-xs font-bold transition">' +
+          '<i data-lucide="mail" class="w-4 h-4"></i> E-mel' +
+        '</a>';
+
+      const copyBtn = document.getElementById('share-modal-copy-btn');
+      copyBtn.onclick = function() { copyArticleLinkBySlug(item.slug, copyBtn); };
+
+      modal.classList.remove('hidden');
+      refreshIcons();
+    }
+
+    function closeShareModal() {
+      const modal = document.getElementById('share-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function linkifyEscapedText(escapedStr) {
+      return escapedStr
+        .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-perisai-navy">$1</strong>')
+        .replace(/(https?:\/\/[^\s<]+)/g, function(url) {
+          const clean = url.replace(/[.,;)]+$/, '');
+          const trail = url.slice(clean.length);
+          return '<a href="' + clean + '" target="_blank" rel="noopener noreferrer">' + clean + '</a>' + trail;
+        });
+    }
+
+    function formatArticleContent(rawContent) {
+      const normalized = String(rawContent || '').replace(/\r\n/g, '\n').trim();
+      let bodyText = normalized;
+      let refsText = '';
+
+      const refMatch = normalized.match(/\n{1,2}(?:##\s*)?Rujukan\s*\n([\s\S]+)$/i);
+      if (refMatch) {
+        bodyText = normalized.slice(0, refMatch.index).trim();
+        refsText = refMatch[1].trim();
+      }
+
+      const lines = bodyText.split('\n');
+      const htmlParts = [];
+      let listItems = [];
+      let paraLines = [];
+
+      function flushPara() {
+        if (paraLines.length) {
+          const joined = paraLines.map(function(l) { return linkifyEscapedText(escapeHtml(l)); }).join('<br/>');
+          htmlParts.push('<p>' + joined + '</p>');
+          paraLines = [];
+        }
+      }
+
+      function flushList() {
+        if (listItems.length) {
+          htmlParts.push('<ul>' + listItems.map(function(li) {
+            return '<li>' + linkifyEscapedText(escapeHtml(li)) + '</li>';
+          }).join('') + '</ul>');
+          listItems = [];
+        }
+      }
+
+      lines.forEach(function(line) {
+        const trimmed = line.trim();
+        if (!trimmed) {
+          flushPara();
+          flushList();
+          return;
+        }
+        if (/^###\s+/.test(trimmed)) {
+          flushPara();
+          flushList();
+          htmlParts.push('<h4>' + escapeHtml(trimmed.replace(/^###\s+/, '')) + '</h4>');
+        } else if (/^##\s+/.test(trimmed)) {
+          flushPara();
+          flushList();
+          htmlParts.push('<h3>' + escapeHtml(trimmed.replace(/^##\s+/, '')) + '</h3>');
+        } else if (/^[-•]\s+/.test(trimmed)) {
+          flushPara();
+          listItems.push(trimmed.replace(/^[-•]\s+/, ''));
+        } else {
+          flushList();
+          paraLines.push(trimmed);
+        }
+      });
+      flushPara();
+      flushList();
+
+      let refsHtml = '';
+      if (refsText) {
+        const refLines = refsText.split('\n').map(function(r) { return r.trim(); }).filter(Boolean);
+        if (refLines.length) {
+          refsHtml =
+            '<div class="flex items-center gap-2 text-xs font-extrabold text-perisai-navy uppercase tracking-wider mb-3">' +
+              '<i data-lucide="book-marked" class="w-4 h-4 text-perisai-teal"></i> Rujukan' +
+            '</div>' +
+            '<ol class="space-y-2 text-xs text-slate-600 leading-relaxed">' +
+              refLines.map(function(r) {
+                return '<li class="break-words">' + linkifyEscapedText(escapeHtml(r)) + '</li>';
+              }).join('') +
+            '</ol>';
+        }
+      }
+
+      return { bodyHtml: htmlParts.join(''), refsHtml: refsHtml };
+    }
+
+    function openArticleModalBySlug(slug, updateUrl) {
+      const list = getOrderedAnnouncements();
+      const idx = list.findIndex(function(x) { return x.slug === slug; });
+      if (idx === -1) return;
+      currentModalArticleIdx = idx;
+      const item = list[idx];
+
+      document.getElementById('article-modal-type').textContent = item.typeLabel;
+      document.getElementById('article-modal-date').textContent = item.dateFormatted;
+      document.getElementById('article-modal-readtime').textContent = item.type === 'artikel' ? ('• ~' + item.readMin + ' min bacaan') : '';
+      document.getElementById('article-modal-title').textContent = item.title;
+
+      const formatted = formatArticleContent(item.content);
+      document.getElementById('article-modal-body').innerHTML = formatted.bodyHtml;
+
+      const refsEl = document.getElementById('article-modal-refs');
+      if (formatted.refsHtml) {
+        refsEl.innerHTML = formatted.refsHtml;
+        refsEl.classList.remove('hidden');
+      } else {
+        refsEl.innerHTML = '';
+        refsEl.classList.add('hidden');
+      }
+
+      const url = getArticleShareUrl(item);
+      const encodedUrl = encodeURIComponent(url);
+      const waText = encodeURIComponent(item.title + '\n\nBaca penuh di laman PERISAI UUM:\n' + url);
+      const tgText = encodeURIComponent(item.title + ' — PERISAI UUM');
+
+      const topCopyBtn = document.getElementById('article-modal-copy-btn');
+      topCopyBtn.onclick = function() { copyArticleLinkBySlug(item.slug, topCopyBtn); };
+
+      const shareBar = document.getElementById('article-modal-share-actions');
+      shareBar.innerHTML =
+        '<button type="button" onclick="copyArticleLinkBySlug(\'' + item.slug + '\', this)" class="px-3 py-2 rounded-xl bg-perisai-navy text-white text-xs font-bold hover:opacity-95 transition inline-flex items-center gap-1.5">' +
+          '<i data-lucide="link-2" class="w-3.5 h-3.5"></i> Salin Pautan' +
+        '</button>' +
+        '<a href="https://wa.me/?text=' + waText + '" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition inline-flex items-center gap-1.5">' +
+          '<i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp' +
+        '</a>' +
+        '<a href="https://t.me/share/url?url=' + encodedUrl + '&text=' + tgText + '" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition inline-flex items-center gap-1.5">' +
+          '<i data-lucide="send" class="w-3.5 h-3.5"></i> Telegram' +
+        '</a>' +
+        '<a href="https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl + '" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition inline-flex items-center gap-1.5">' +
+          '<i data-lucide="globe" class="w-3.5 h-3.5"></i> Facebook' +
+        '</a>' +
+        (navigator.share
+          ? '<button type="button" onclick="shareArticleBySlug(\'' + item.slug + '\')" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:border-perisai-teal hover:text-perisai-teal text-xs font-bold transition inline-flex items-center gap-1.5">' +
+              '<i data-lucide="share-2" class="w-3.5 h-3.5"></i> Lain-lain' +
+            '</button>'
+          : '');
+
+      // Navigasi Artikel Lebih Baharu / Sebelumnya
+      const newerItem = idx > 0 ? list[idx - 1] : null;
+      const olderItem = idx < list.length - 1 ? list[idx + 1] : null;
+      document.getElementById('article-modal-nav').innerHTML =
+        (newerItem
+          ? '<button type="button" onclick="openArticleModalBySlug(\'' + newerItem.slug + '\', true)" class="text-left p-3 rounded-xl bg-white border border-slate-200/80 hover:border-perisai-teal/50 transition group">' +
+              '<span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">← Lebih Baharu</span>' +
+              '<span class="block text-xs font-bold text-perisai-navy group-hover:text-perisai-teal truncate mt-0.5">' + escapeHtml(newerItem.title) + '</span>' +
+            '</button>'
+          : '<div></div>') +
+        (olderItem
+          ? '<button type="button" onclick="openArticleModalBySlug(\'' + olderItem.slug + '\', true)" class="text-right p-3 rounded-xl bg-white border border-slate-200/80 hover:border-perisai-teal/50 transition group">' +
+              '<span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider">Sebelumnya →</span>' +
+              '<span class="block text-xs font-bold text-perisai-navy group-hover:text-perisai-teal truncate mt-0.5">' + escapeHtml(olderItem.title) + '</span>' +
+            '</button>'
+          : '<div></div>');
+
+      const modal = document.getElementById('article-modal');
+      modal.classList.remove('hidden');
+      modal.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+
+      if (updateUrl !== false && window.history && window.history.replaceState) {
+        try {
+          const cleanBase = window.location.pathname + '?artikel=' + encodeURIComponent(item.slug);
+          window.history.replaceState(null, '', cleanBase);
+        } catch (e) {}
+      }
+      refreshIcons();
+    }
+
+    function closeArticleModal() {
+      const modal = document.getElementById('article-modal');
+      if (modal) modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      currentModalArticleIdx = -1;
+      if (window.location.search.indexOf('artikel=') !== -1 && window.history && window.history.replaceState) {
+        try {
+          window.history.replaceState(null, '', window.location.pathname + (window.location.hash || ''));
+        } catch (e) {}
+      }
+    }
+
+    function openArticleFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('artikel');
+      if (!slug) return;
+      const list = getOrderedAnnouncements();
+      const found = list.find(function(x) { return x.slug === slug; });
+      if (found) {
+        const sec = document.getElementById('hebahan');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        openArticleModalBySlug(found.slug, false);
+      }
+    }
+
+    function renderSpotlightBar(allItems) {
+      const bar = document.getElementById('latest-hebahan-bar');
+      if (!bar) return;
+      if (!allItems || !allItems.length) {
+        bar.classList.add('hidden');
+        return;
+      }
+      bar.classList.remove('hidden');
+      const topItems = allItems.slice(0, Math.min(3, allItems.length));
+      if (spotlightIndex >= topItems.length || spotlightIndex < 0) spotlightIndex = 0;
+      const item = topItems[spotlightIndex];
+
+      document.getElementById('spotlight-label').textContent = item.type === 'artikel' ? 'Artikel Terkini' : 'Hebahan Terkini';
+      document.getElementById('spotlight-date').textContent = item.dateShort;
+
+      const openBtn = document.getElementById('spotlight-open-btn');
+      openBtn.textContent = item.title;
+      openBtn.onclick = function() { openArticleModalBySlug(item.slug, true); };
+
+      const copyBtn = document.getElementById('spotlight-copy-btn');
+      copyBtn.onclick = function() { copyArticleLinkBySlug(item.slug, copyBtn); };
+
+      const shareBtn = document.getElementById('spotlight-share-btn');
+      shareBtn.onclick = function() { shareArticleBySlug(item.slug); };
+
+      const navControls = document.getElementById('spotlight-nav-controls');
+      if (topItems.length > 1) {
+        navControls.classList.remove('hidden');
+        navControls.classList.add('sm:flex');
+        document.getElementById('spotlight-counter').textContent = (spotlightIndex + 1) + '/' + topItems.length;
+        document.getElementById('spotlight-prev-btn').onclick = function() {
+          spotlightIndex = (spotlightIndex - 1 + topItems.length) % topItems.length;
+          renderSpotlightBar(allItems);
+          refreshIcons();
+        };
+        document.getElementById('spotlight-next-btn').onclick = function() {
+          spotlightIndex = (spotlightIndex + 1) % topItems.length;
+          renderSpotlightBar(allItems);
+          refreshIcons();
+        };
+      } else {
+        navControls.classList.add('hidden');
+        navControls.classList.remove('sm:flex');
+      }
+    }
+
+    function resetHebahanFilters() {
+      hebahanFilter = 'semua';
+      hebahanSearch = '';
+      hebahanVisibleCount = 7;
+      const searchInput = document.getElementById('hebahan-search-input');
+      if (searchInput) searchInput.value = '';
+      document.querySelectorAll('.hebahan-filter-btn').forEach(function(b) {
+        const active = b.getAttribute('data-filter') === 'semua';
+        b.className = active
+          ? 'hebahan-filter-btn px-3 py-1.5 rounded-lg bg-perisai-navy text-white transition'
+          : 'hebahan-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-perisai-navy transition';
+      });
+      renderHebahanSection();
+      refreshIcons();
+    }
+
+    function renderHebahanSection() {
+      const allItems = getOrderedAnnouncements();
+      renderSpotlightBar(allItems);
+
+      const elFeatured = document.getElementById('announcements-featured');
+      const elContainer = document.getElementById('announcements-container');
+      const elEmpty = document.getElementById('announcements-empty');
+      const elLoadMoreWrap = document.getElementById('announcements-loadmore-wrap');
+      if (!elContainer || !elFeatured) return;
+
+      const q = hebahanSearch.trim().toLowerCase();
+      const filtered = allItems.filter(function(item) {
+        const matchType = hebahanFilter === 'semua' || item.type === hebahanFilter;
+        const matchQuery = !q ||
+          item.title.toLowerCase().indexOf(q) !== -1 ||
+          item.content.toLowerCase().indexOf(q) !== -1 ||
+          item.dateFormatted.toLowerCase().indexOf(q) !== -1;
+        return matchType && matchQuery;
+      });
+
+      if (!filtered.length) {
+        elFeatured.innerHTML = '';
+        elContainer.innerHTML = '';
+        if (elEmpty) elEmpty.classList.remove('hidden');
+        if (elLoadMoreWrap) elLoadMoreWrap.classList.add('hidden');
+        return;
+      }
+
+      if (elEmpty) elEmpty.classList.add('hidden');
+      const visibleItems = filtered.slice(0, hebahanVisibleCount);
+      const featuredItem = visibleItems[0];
+      const gridItems = visibleItems.slice(1);
+
+      // Kad Sorotan Utama (#1)
+      const featExcerpt = getCleanExcerpt(featuredItem.content, 240);
+      const featWaText = encodeURIComponent(featuredItem.title + '\n\nBaca penuh di laman PERISAI UUM:\n' + getArticleShareUrl(featuredItem));
+      elFeatured.innerHTML =
+        '<article class="bg-white rounded-3xl border border-slate-200/80 shadow-soft overflow-hidden hover:border-perisai-teal/40 transition">' +
+          '<div class="h-1.5 perisai-accent-bar"></div>' +
+          '<div class="p-6 sm:p-8 lg:p-9 grid lg:grid-cols-12 gap-6 lg:gap-8 items-center">' +
+            '<div class="lg:col-span-8 space-y-3.5">' +
+              '<div class="flex flex-wrap items-center gap-2">' +
+                '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-perisai-navy text-white text-[11px] font-extrabold uppercase tracking-wider">' +
+                  '<span class="w-1.5 h-1.5 rounded-full bg-perisai-amber animate-pulse"></span> Terkini' +
+                '</span>' +
+                '<span class="px-2.5 py-1 rounded-full bg-perisai-tealSoft text-perisai-teal text-[11px] font-bold">' + escapeHtml(featuredItem.typeLabel) + '</span>' +
+                '<span class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500">' +
+                  '<i data-lucide="calendar" class="w-3.5 h-3.5 text-perisai-amber"></i> ' + escapeHtml(featuredItem.dateFormatted) +
+                '</span>' +
+                (featuredItem.type === 'artikel'
+                  ? '<span class="inline-flex items-center gap-1 text-xs font-medium text-slate-400">• <i data-lucide="clock" class="w-3.5 h-3.5"></i> ~' + featuredItem.readMin + ' min bacaan</span>'
+                  : '') +
+              '</div>' +
+              '<h3 onclick="openArticleModalBySlug(\'' + featuredItem.slug + '\', true)" class="text-xl sm:text-2xl lg:text-[26px] font-extrabold text-perisai-navy hover:text-perisai-teal transition cursor-pointer leading-snug">' +
+                escapeHtml(featuredItem.title) +
+              '</h3>' +
+              '<p class="text-sm sm:text-[15px] text-slate-600 leading-relaxed line-clamp-3">' +
+                escapeHtml(featExcerpt) +
+              '</p>' +
+            '</div>' +
+            '<div class="lg:col-span-4 flex flex-col gap-2.5 lg:border-l lg:border-slate-100 lg:pl-7">' +
+              '<button type="button" onclick="openArticleModalBySlug(\'' + featuredItem.slug + '\', true)" class="w-full px-5 py-3.5 rounded-xl bg-perisai-navy text-white font-bold text-sm hover:opacity-95 transition shadow-md flex items-center justify-center gap-2">' +
+                '<i data-lucide="book-open" class="w-4 h-4 text-perisai-amber"></i> ' + (featuredItem.type === 'artikel' ? 'Baca Artikel Penuh' : 'Lihat Butiran Penuh') +
+              '</button>' +
+              '<div class="grid grid-cols-2 gap-2">' +
+                '<button type="button" onclick="copyArticleLinkBySlug(\'' + featuredItem.slug + '\', this)" class="px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-perisai-tealSoft border border-slate-200/80 text-slate-700 hover:text-perisai-teal text-xs font-bold transition flex items-center justify-center gap-1.5">' +
+                  '<i data-lucide="link-2" class="w-3.5 h-3.5"></i> <span>Salin Pautan</span>' +
+                '</button>' +
+                '<button type="button" onclick="shareArticleBySlug(\'' + featuredItem.slug + '\')" class="px-3 py-2.5 rounded-xl bg-slate-50 hover:bg-perisai-amberSoft border border-slate-200/80 text-slate-700 hover:text-amber-900 text-xs font-bold transition flex items-center justify-center gap-1.5">' +
+                  '<i data-lucide="share-2" class="w-3.5 h-3.5"></i> <span>Kongsi</span>' +
+                '</button>' +
+              '</div>' +
+              '<a href="https://wa.me/?text=' + featWaText + '" target="_blank" rel="noopener noreferrer" class="w-full px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200/70 text-emerald-800 text-xs font-bold transition flex items-center justify-center gap-1.5">' +
+                '<i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Kongsi terus ke WhatsApp' +
+              '</a>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+
+      // Grid Kad Lainnya
+      elContainer.innerHTML = gridItems.map(function(item) {
+        const excerpt = getCleanExcerpt(item.content, 155);
+        const isArticle = item.type === 'artikel';
+        return '<article class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-card hover:shadow-soft hover:border-perisai-teal/40 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between">' +
+          '<div>' +
+            '<div class="flex items-center justify-between gap-2 mb-3.5">' +
+              '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ' + (isArticle ? 'bg-perisai-tealSoft text-perisai-teal' : 'bg-perisai-amberSoft text-amber-900') + '">' +
+                escapeHtml(item.dateFormatted) +
+              '</span>' +
+              '<span class="text-[11px] font-semibold text-slate-400">' +
+                (isArticle ? ('~' + item.readMin + ' min bacaan') : 'Pengumuman') +
+              '</span>' +
+            '</div>' +
+            '<h3 onclick="openArticleModalBySlug(\'' + item.slug + '\', true)" class="text-base sm:text-lg font-extrabold text-perisai-navy hover:text-perisai-teal transition cursor-pointer leading-snug line-clamp-2 mb-2.5">' +
+              escapeHtml(item.title) +
+            '</h3>' +
+            '<p class="text-sm text-slate-600 leading-relaxed line-clamp-3">' +
+              escapeHtml(excerpt) +
+            '</p>' +
+          '</div>' +
+          '<div class="pt-4 mt-5 border-t border-slate-100 flex items-center justify-between gap-2">' +
+            '<button type="button" onclick="openArticleModalBySlug(\'' + item.slug + '\', true)" class="text-xs font-extrabold text-perisai-teal hover:opacity-80 transition inline-flex items-center gap-1">' +
+              (isArticle ? 'Baca Penuh' : 'Lihat Butiran') + ' <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>' +
+            '</button>' +
+            '<div class="flex items-center gap-1">' +
+              '<button type="button" onclick="copyArticleLinkBySlug(\'' + item.slug + '\', this)" class="p-2 rounded-lg bg-slate-50 hover:bg-perisai-tealSoft text-slate-500 hover:text-perisai-teal transition" title="Salin pautan" aria-label="Salin pautan">' +
+                '<i data-lucide="link-2" class="w-3.5 h-3.5"></i>' +
+              '</button>' +
+              '<button type="button" onclick="shareArticleBySlug(\'' + item.slug + '\')" class="p-2 rounded-lg bg-slate-50 hover:bg-perisai-amberSoft text-slate-500 hover:text-amber-900 transition" title="Kongsi hebahan" aria-label="Kongsi hebahan">' +
+                '<i data-lucide="share-2" class="w-3.5 h-3.5"></i>' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+
+      // Butang Muat Lagi jika ada baki item
+      if (elLoadMoreWrap) {
+        const remaining = filtered.length - visibleItems.length;
+        if (remaining > 0) {
+          elLoadMoreWrap.classList.remove('hidden');
+          document.getElementById('announcements-loadmore-text').textContent = 'Lihat ' + remaining + ' Lagi Hebahan & Artikel';
+        } else {
+          elLoadMoreWrap.classList.add('hidden');
+        }
+      }
+    }
+
+    // Pemacu Tapisan, Carian & Muat Lagi Hebahan
+    document.querySelectorAll('.hebahan-filter-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        hebahanFilter = btn.getAttribute('data-filter');
+        hebahanVisibleCount = 7;
+        document.querySelectorAll('.hebahan-filter-btn').forEach(function(b) {
+          b.className = 'hebahan-filter-btn px-3 py-1.5 rounded-lg text-slate-600 hover:text-perisai-navy transition';
+        });
+        btn.className = 'hebahan-filter-btn px-3 py-1.5 rounded-lg bg-perisai-navy text-white transition';
+        renderHebahanSection();
+        refreshIcons();
+      });
+    });
+
+    const elHebahanSearch = document.getElementById('hebahan-search-input');
+    if (elHebahanSearch) {
+      elHebahanSearch.addEventListener('input', function() {
+        hebahanSearch = elHebahanSearch.value;
+        hebahanVisibleCount = 7;
+        renderHebahanSection();
+        refreshIcons();
+      });
+    }
+
+    const elLoadMoreBtn = document.getElementById('announcements-loadmore-btn');
+    if (elLoadMoreBtn) {
+      elLoadMoreBtn.addEventListener('click', function() {
+        hebahanVisibleCount += 6;
+        renderHebahanSection();
+        refreshIcons();
+      });
+    }
+
+    // Tutup modal pembaca / kongsi dengan kekunci Escape
+    window.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        const shareModal = document.getElementById('share-modal');
+        if (shareModal && !shareModal.classList.contains('hidden')) {
+          closeShareModal();
+          return;
+        }
+        const artModal = document.getElementById('article-modal');
+        if (artModal && !artModal.classList.contains('hidden')) {
+          closeArticleModal();
+        }
+      }
+    });
 
     function refreshIcons() {
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
@@ -1482,16 +2423,18 @@ function sediakanSheet() {
       }).join('');
 
       // Render Editor Hebahan
-      document.getElementById('edit-announcements-list').innerHTML = (siteData.announcements || []).map(function(a, idx) {
+      document.getElementById('edit-announcements-list').innerHTML =
+        '<p class="text-[11px] text-slate-500 bg-amber-50/70 border border-amber-200/70 rounded-lg px-3 py-2">Tip: Item paling bawah dalam senarai (paling terkini ditambah) akan dipaparkan secara automatik di bahagian sorotan atas dan teratas seksyen Hebahan.</p>' +
+        (siteData.announcements || []).map(function(a, idx) {
         return '<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">' +
           '<div class="flex gap-2 items-center">' +
-            '<input type="text" data-ann-date="' + idx + '" value="' + a.date + '" placeholder="Label / Tarikh" class="w-36 px-2.5 py-1.5 rounded border text-xs bg-white" />' +
-            '<input type="text" data-ann-title="' + idx + '" value="' + a.title + '" placeholder="Tajuk Hebahan" class="flex-1 px-2.5 py-1.5 rounded border text-xs font-bold bg-white" />' +
+            '<input type="text" data-ann-date="' + idx + '" value="' + escapeHtml(a.date) + '" placeholder="YYYY-MM-DD / Label" class="w-36 px-2.5 py-1.5 rounded border text-xs bg-white" />' +
+            '<input type="text" data-ann-title="' + idx + '" value="' + escapeHtml(a.title) + '" placeholder="Tajuk Hebahan / Artikel" class="flex-1 px-2.5 py-1.5 rounded border text-xs font-bold bg-white" />' +
             '<button type="button" onclick="moveArrayItem(\'announcements\',' + idx + ',-1)" class="px-2 py-1 rounded bg-white border text-xs font-bold">↑</button>' +
             '<button type="button" onclick="moveArrayItem(\'announcements\',' + idx + ',1)" class="px-2 py-1 rounded bg-white border text-xs font-bold">↓</button>' +
             '<button type="button" onclick="removeArrayItem(\'announcements\',' + idx + ')" class="px-2 py-1 rounded bg-red-50 text-red-600 text-xs font-bold">✕</button>' +
           '</div>' +
-          '<textarea data-ann-content="' + idx + '" rows="2" class="w-full px-3 py-1.5 rounded border text-xs bg-white">' + a.content + '</textarea>' +
+          '<textarea data-ann-content="' + idx + '" rows="4" class="w-full px-3 py-1.5 rounded border text-xs bg-white">' + escapeHtml(a.content) + '</textarea>' +
         '</div>';
       }).join('');
     }
