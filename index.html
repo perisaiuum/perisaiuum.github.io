@@ -139,6 +139,15 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+
+    .ajk-drag-over {
+      border-color: var(--color-secondary) !important;
+      box-shadow: 0 0 0 2px var(--color-secondary-soft);
+      background-color: #F0FDFA !important;
+    }
+    .ajk-dragging {
+      opacity: 0.45;
+    }
   </style>
 </head>
 <body class="bg-white text-slate-700 antialiased selection:bg-perisai-teal selection:text-white">
@@ -335,16 +344,24 @@
     </div>
   </section>
 
-  <!-- Jawatankuasa -->
+  <!-- Jawatankuasa (Direktori & Hierarki) -->
   <section id="ajk" class="py-20 bg-white border-t border-slate-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="text-perisai-teal font-bold text-xs uppercase tracking-widest">Kepimpinan</span>
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-perisai-teal font-bold text-xs uppercase tracking-widest">Kepimpinan &amp; Direktori</span>
         <h2 class="text-3xl font-extrabold text-perisai-navy mt-2">Ahli Jawatankuasa PERISAI UUM</h2>
-        <p class="text-slate-600 mt-3 text-sm sm:text-base">Barisan penggerak yang komited menguruskan kebajikan dan program persatuan.</p>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">Struktur kepimpinan dan barisan penggerak biro yang menguruskan kebajikan, intervensi, serta program persatuan.</p>
       </div>
 
-      <div id="committee-container" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Bar Pil Seksyen / Biro (Ala Direktori UUMIT) -->
+      <div class="flex justify-center mb-12">
+        <div id="committee-nav-bar" class="bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-sm p-2.5 inline-flex flex-wrap items-center justify-center gap-2">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+      </div>
+
+      <!-- Carta Hierarki Jawatankuasa -->
+      <div id="committee-container" class="space-y-14">
         <!-- Diisi oleh JavaScript -->
       </div>
     </div>
@@ -870,8 +887,19 @@
 
         <!-- Tab 5: Jawatankuasa -->
         <div id="tab-ajk" class="cms-tab-panel hidden space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <p class="text-[11px] text-slate-600 leading-relaxed">
+              <strong>Tip Susunan Hierarki:</strong> Seret pemegang <strong>⋮⋮</strong> (drag &amp; drop) atau guna butang <strong>↑ / ↓</strong> untuk ubah kedudukan. Pilih <strong>Peringkat 1 / 2 / 3</strong> dan <strong>Seksyen / Biro</strong> untuk menyusun carta organisasi.
+            </p>
+            <div class="flex items-center gap-2 shrink-0">
+              <select id="cms-ajk-group-filter" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs bg-white font-semibold text-slate-700">
+                <option value="semua">Semua Seksyen</option>
+              </select>
+              <button type="button" id="add-committee-btn" class="px-3.5 py-1.5 rounded-lg bg-perisai-navy text-white text-xs font-bold hover:opacity-95 transition whitespace-nowrap">+ Tambah AJK</button>
+            </div>
+          </div>
+          <datalist id="ajk-group-suggestions"></datalist>
           <div id="edit-committee-list" class="space-y-3"></div>
-          <button type="button" id="add-committee-btn" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-bold">+ Tambah AJK</button>
         </div>
 
         <!-- Tab 6: Hebahan -->
@@ -1235,10 +1263,160 @@ function sediakanSheet() {
         }
       ],
       committee: [
-        { role: "Pengerusi", name: "YBhg. Prof. Madya Dr. Ahmad Zaki", dept: "Pusat Pengajian / UUM" },
-        { role: "Timbalan Pengerusi", name: "Pn. Noraini binti Hashim", dept: "Jabatan Pendaftar UUM" },
-        { role: "Setiausaha", name: "En. Mohd Faizal bin Ismail", dept: "UUMIT" },
-        { role: "Bendahari", name: "Pn. Siti Aishah binti Rahman", dept: "Jabatan Bendahari" }
+        {
+          group: "Pimpinan Utama",
+          tier: 1,
+          role: "Pengerusi",
+          name: "YBhg. Prof. Madya Dr. Ahmad Zaki",
+          dept: "Pusat Pengajian / UUM",
+          email: "perisai@uum.edu.my",
+          phone: "Ext. 4100",
+          photo: "",
+          subGroup: ""
+        },
+        {
+          group: "Pimpinan Utama",
+          tier: 2,
+          role: "Timbalan Pengerusi",
+          name: "Pn. Noraini binti Hashim",
+          dept: "Jabatan Pendaftar UUM",
+          email: "noraini@uum.edu.my",
+          phone: "Ext. 4102",
+          photo: "",
+          subGroup: ""
+        },
+        {
+          group: "Pimpinan Utama",
+          tier: 2,
+          role: "Setiausaha",
+          name: "En. Mohd Faizal bin Ismail",
+          dept: "UUMIT",
+          email: "faizal@uum.edu.my",
+          phone: "Ext. 4105",
+          photo: "",
+          subGroup: ""
+        },
+        {
+          group: "Pimpinan Utama",
+          tier: 3,
+          role: "Penolong Setiausaha",
+          name: "Cik Nurul Huda binti Aziz",
+          dept: "Pusat Pengajian Pendidikan",
+          email: "nurulhuda@uum.edu.my",
+          phone: "Ext. 4108",
+          photo: "",
+          subGroup: ""
+        },
+        {
+          group: "Pimpinan Utama",
+          tier: 3,
+          role: "Bendahari",
+          name: "Pn. Siti Aishah binti Rahman",
+          dept: "Jabatan Bendahari",
+          email: "sitiaishah@uum.edu.my",
+          phone: "Ext. 4110",
+          photo: "",
+          subGroup: ""
+        },
+        {
+          group: "Biro Kebajikan & Keahlian",
+          tier: 1,
+          role: "Ketua Biro Kebajikan",
+          name: "En. Hairul Anuar bin Salleh",
+          dept: "Jabatan Hal Ehwal Pelajar",
+          email: "hairul@uum.edu.my",
+          phone: "Ext. 4201",
+          photo: "",
+          subGroup: ""
+        },
+        {
+          group: "Biro Kebajikan & Keahlian",
+          tier: 3,
+          role: "AJK Kebajikan Ahli",
+          name: "Pn. Rohani binti Mat",
+          dept: "Perpustakaan Sultanah Bahiyah",
+          email: "rohani@uum.edu.my",
+          phone: "Ext. 4204",
+          photo: "",
+          subGroup: ""
+        },
+        {
+          group: "Biro Kebajikan & Keahlian",
+          tier: 3,
+          role: "AJK Pendaftaran & Keahlian",
+          name: "En. Syahrul Nizam bin Razak",
+          dept: "Jabatan Bendahari",
+          email: "syahrul@uum.edu.my",
+          phone: "Ext. 4207",
+          photo: "",
+          subGroup: ""
+        },
+        {
+          group: "Biro Intervensi & Pendidikan Khas",
+          tier: 1,
+          role: "Ketua Biro Intervensi",
+          name: "Dr. Farah Nadia binti Othman",
+          dept: "Pusat Pengajian Psikologi Gunaan",
+          email: "farahnadia@uum.edu.my",
+          phone: "Ext. 4301",
+          photo: "",
+          subGroup: ""
+        },
+        {
+          group: "Biro Intervensi & Pendidikan Khas",
+          tier: 3,
+          role: "AJK Terapi & Bengkel",
+          name: "Pn. Mazlina binti Yusof",
+          dept: "Pusat Kesihatan Universiti",
+          email: "mazlina@uum.edu.my",
+          phone: "Ext. 4305",
+          photo: "",
+          subGroup: ""
+        },
+        {
+          group: "Biro Intervensi & Pendidikan Khas",
+          tier: 3,
+          role: "AJK Pendidikan Inklusif",
+          name: "En. Hafizuddin bin Karim",
+          dept: "Pusat Pengajian Pendidikan",
+          email: "hafizuddin@uum.edu.my",
+          phone: "Ext. 4308",
+          photo: "",
+          subGroup: ""
+        },
+        {
+          group: "Biro Media, Hebahan & Komuniti",
+          tier: 1,
+          role: "Ketua Biro Media & Hebahan",
+          name: "En. Amirul Hakim bin Zainal",
+          dept: "UUMIT",
+          email: "amirul@uum.edu.my",
+          phone: "Ext. 4401",
+          photo: "",
+          subGroup: ""
+        },
+        {
+          group: "Biro Media, Hebahan & Komuniti",
+          tier: 3,
+          role: "AJK Penerbitan & Portal",
+          name: "Pn. Nadiah binti Rosli",
+          dept: "Pejabat Komunikasi Korporat",
+          email: "nadiah@uum.edu.my",
+          phone: "Ext. 4404",
+          photo: "",
+          subGroup: ""
+        },
+        {
+          group: "Biro Media, Hebahan & Komuniti",
+          tier: 3,
+          role: "AJK Aktiviti & Hari Keluarga",
+          name: "En. Khairul Azhar bin Musa",
+          dept: "Pusat Sukan UUM",
+          email: "khairul@uum.edu.my",
+          phone: "Ext. 4407",
+          photo: "",
+          subGroup: ""
+        }
       ],
       announcements: [
         {
@@ -1398,25 +1576,248 @@ function sediakanSheet() {
         }).join('');
       }
 
-      // Render AJK
-      const elCommittee = document.getElementById('committee-container');
-      if (elCommittee && siteData.committee) {
-        elCommittee.innerHTML = siteData.committee.map(function(c) {
-          return '<div class="bg-slate-50/80 rounded-2xl p-6 border border-slate-100 text-center hover:bg-white hover:shadow-card transition">' +
-            '<div class="w-14 h-14 rounded-full bg-perisai-navy text-white font-extrabold text-lg flex items-center justify-center mx-auto mb-4 shadow-sm">' +
-              (c.name ? c.name.charAt(0) : 'A') +
-            '</div>' +
-            '<span class="inline-block px-2.5 py-0.5 rounded-md bg-perisai-tealSoft text-perisai-teal text-xs font-bold mb-2">' + c.role + '</span>' +
-            '<h3 class="font-bold text-perisai-navy text-base">' + c.name + '</h3>' +
-            '<p class="text-xs text-slate-500 mt-1">' + c.dept + '</p>' +
-          '</div>';
-        }).join('');
-      }
+      // Render AJK (Hierarki Direktori ala UUMIT)
+      renderCommitteeSection();
 
       // Render Hebahan & Sorotan Atas
       renderHebahanSection();
 
       refreshIcons();
+    }
+
+    // =====================================================================
+    // LOGIK DIREKTORI & HIERARKI JAWATANKUASA (ALA DIREKTORI UUMIT)
+    // =====================================================================
+    let activeCommitteeGroup = 'semua';
+    let cmsAjkGroupFilter = 'semua';
+    let draggedCommitteeIdx = null;
+
+    function getInitials(name) {
+      const cleaned = String(name || 'AJK')
+        .replace(/\b(YBhg\.?|Prof\.?|Madya|Dr\.?|Ir\.?|Ts\.?|Hj\.?|Hjh\.?|En\.?|Pn\.?|Cik|bin|binti|a\/l|a\/p)\b/gi, ' ')
+        .trim();
+      const parts = cleaned.split(/\s+/).filter(Boolean);
+      if (!parts.length) return 'AJ';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+    }
+
+    function normalizeCommitteeList() {
+      const raw = siteData.committee || [];
+      return raw.map(function(c, idx) {
+        const tierNum = parseInt(c.tier, 10);
+        const defaultTier = idx === 0 ? 1 : (idx <= 2 ? 2 : 3);
+        return {
+          origIdx: idx,
+          group: String(c.group || 'Pimpinan Utama').trim() || 'Pimpinan Utama',
+          tier: (tierNum === 1 || tierNum === 2 || tierNum === 3) ? tierNum : defaultTier,
+          role: String(c.role || 'Ahli Jawatankuasa'),
+          name: String(c.name || 'Nama AJK'),
+          dept: String(c.dept || ''),
+          email: String(c.email || '').trim(),
+          phone: String(c.phone || '').trim(),
+          photo: String(c.photo || '').trim(),
+          subGroup: String(c.subGroup || '').trim()
+        };
+      });
+    }
+
+    function renderCommitteeCardHtml(c, isLeadership) {
+      const initials = getInitials(c.name);
+      const hasContact = !!(c.email || c.phone);
+      const photoHtml = c.photo
+        ? '<img src="' + escapeHtml(c.photo) + '" alt="' + escapeHtml(c.name) + '" loading="lazy" class="w-full h-full object-cover object-[center_15%] group-hover:scale-105 transition duration-300" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'flex\';" />' +
+          '<div class="hidden w-full h-full flex-col items-center justify-center bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200/80 relative">' +
+            '<svg viewBox="0 0 80 80" class="w-16 h-16 text-slate-300 mt-3" fill="currentColor" aria-hidden="true"><circle cx="40" cy="28" r="14"/><path d="M16 70c2-15 11-22 24-22s22 7 24 22z"/></svg>' +
+            '<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md bg-perisai-navy/90 text-white text-[10px] font-extrabold tracking-wider">' + escapeHtml(initials) + '</span>' +
+          '</div>'
+        : '<div class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-100 via-slate-50 to-slate-200/80 relative">' +
+            '<svg viewBox="0 0 80 80" class="w-16 h-16 text-slate-300 mt-3" fill="currentColor" aria-hidden="true"><circle cx="40" cy="28" r="14"/><path d="M16 70c2-15 11-22 24-22s22 7 24 22z"/></svg>' +
+            '<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-md ' + (isLeadership ? 'bg-perisai-navy text-white' : 'bg-perisai-teal text-white') + ' text-[10px] font-extrabold tracking-wider shadow-sm">' + escapeHtml(initials) + '</span>' +
+          '</div>';
+
+      const contactHtml = hasContact
+        ? '<div class="border-t border-slate-100 pt-2.5 mt-3 space-y-1">' +
+            (c.email
+              ? '<a href="mailto:' + escapeHtml(c.email) + '" class="flex items-center gap-1.5 text-[11px] text-slate-600 hover:text-perisai-teal transition break-all">' +
+                  '<i data-lucide="mail" class="w-3.5 h-3.5 text-perisai-teal shrink-0"></i>' +
+                  '<span>' + escapeHtml(c.email) + '</span>' +
+                '</a>'
+              : '') +
+            (c.phone
+              ? '<div class="flex items-center gap-1.5 text-xs text-slate-700 font-medium">' +
+                  '<i data-lucide="phone" class="w-3.5 h-3.5 text-perisai-teal shrink-0"></i>' +
+                  '<span>' + escapeHtml(c.phone) + '</span>' +
+                '</div>'
+              : '') +
+          '</div>'
+        : '';
+
+      return '<article class="bg-white rounded-2xl border ' + (isLeadership ? 'border-slate-200 shadow-soft' : 'border-slate-200/90 shadow-card') + ' hover:shadow-soft hover:border-perisai-teal/40 overflow-hidden transition group flex flex-row items-stretch min-h-[10.5rem] text-left">' +
+        '<div class="w-[100px] sm:w-[118px] flex-none bg-slate-100 relative overflow-hidden border-r border-slate-100">' +
+          photoHtml +
+        '</div>' +
+        '<div class="p-3.5 sm:p-4 flex flex-col justify-between flex-1 min-w-0">' +
+          '<div>' +
+            '<h4 class="text-sm sm:text-[15px] font-bold text-perisai-navy leading-snug break-words">' + escapeHtml(c.name) + '</h4>' +
+            '<p class="text-xs font-semibold text-perisai-teal mt-1 leading-snug">' + escapeHtml(c.role) + '</p>' +
+            (c.dept
+              ? '<span class="inline-block text-[11px] font-medium text-perisai-navy bg-perisai-navySoft px-2 py-0.5 rounded-md border border-slate-200/80 mt-2 leading-snug">' + escapeHtml(c.dept) + '</span>'
+              : '') +
+          '</div>' +
+          contactHtml +
+        '</div>' +
+      '</article>';
+    }
+
+    function renderTierGridHtml(items, tier) {
+      if (!items.length) return '';
+      const isLead = tier === 1;
+      if (items.length === 1) {
+        return '<div class="max-w-md mx-auto">' + renderCommitteeCardHtml(items[0], isLead) + '</div>';
+      }
+      if (items.length === 2) {
+        return '<div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">' +
+          items.map(function(c) { return renderCommitteeCardHtml(c, isLead); }).join('') +
+        '</div>';
+      }
+      if (tier === 2 && items.length === 4) {
+        return '<div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">' +
+          items.map(function(c) { return renderCommitteeCardHtml(c, false); }).join('') +
+        '</div>';
+      }
+      return '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">' +
+        items.map(function(c) { return renderCommitteeCardHtml(c, isLead); }).join('') +
+      '</div>';
+    }
+
+    function selectCommitteeGroup(groupName) {
+      activeCommitteeGroup = groupName;
+      renderCommitteeSection();
+      refreshIcons();
+    }
+
+    function renderCommitteeSection() {
+      const elNav = document.getElementById('committee-nav-bar');
+      const elContainer = document.getElementById('committee-container');
+      if (!elContainer) return;
+
+      const list = normalizeCommitteeList();
+      if (!list.length) {
+        if (elNav) elNav.innerHTML = '';
+        elContainer.innerHTML = '<p class="text-center text-sm text-slate-500">Senarai jawatankuasa akan dikemas kini.</p>';
+        return;
+      }
+
+      // Kumpulkan mengikut urutan Seksyen / Biro
+      const groupOrder = [];
+      const groupMap = {};
+      list.forEach(function(c) {
+        if (!groupMap[c.group]) {
+          groupMap[c.group] = [];
+          groupOrder.push(c.group);
+        }
+        groupMap[c.group].push(c);
+      });
+
+      if (activeCommitteeGroup !== 'semua' && !groupMap[activeCommitteeGroup]) {
+        activeCommitteeGroup = 'semua';
+      }
+
+      // Render Bar Pil Seksyen / Biro
+      if (elNav) {
+        const pills = [{ key: 'semua', label: 'Semua', count: list.length }].concat(
+          groupOrder.map(function(g) { return { key: g, label: g, count: groupMap[g].length }; })
+        );
+        elNav.innerHTML = pills.map(function(p) {
+          const isActive = activeCommitteeGroup === p.key;
+          return '<button type="button" data-ajk-pill="' + escapeHtml(p.key) + '" class="px-3.5 py-1.5 rounded-full text-xs font-bold transition inline-flex items-center gap-1.5 border ' +
+            (isActive
+              ? 'bg-perisai-teal text-white border-perisai-teal shadow-sm'
+              : 'bg-perisai-tealSoft text-perisai-navy border-teal-200/70 hover:bg-perisai-teal hover:text-white hover:border-perisai-teal') + '">' +
+            '<span>' + escapeHtml(p.label) + '</span>' +
+            '<span class="px-1.5 py-0.2 rounded-full text-[10px] ' + (isActive ? 'bg-white/20 text-white' : 'bg-white/80 text-perisai-teal') + '">' + p.count + '</span>' +
+          '</button>';
+        }).join('');
+
+        elNav.querySelectorAll('[data-ajk-pill]').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            selectCommitteeGroup(btn.getAttribute('data-ajk-pill'));
+          });
+        });
+      }
+
+      const visibleGroups = activeCommitteeGroup === 'semua' ? groupOrder : [activeCommitteeGroup];
+
+      elContainer.innerHTML = visibleGroups.map(function(groupName) {
+        const members = groupMap[groupName] || [];
+        const tier1 = members.filter(function(m) { return m.tier === 1; });
+        const tier2 = members.filter(function(m) { return m.tier === 2; });
+        const tier3 = members.filter(function(m) { return m.tier === 3; });
+
+        // Semak jika Peringkat 3 mempunyai sub-unit (# SubGroup)
+        let tier3Html = '';
+        if (tier3.length) {
+          const hasSubGroups = tier3.some(function(m) { return !!m.subGroup; });
+          if (hasSubGroups) {
+            const subOrder = [];
+            const subMap = {};
+            tier3.forEach(function(m) {
+              const sk = m.subGroup || 'Ahli Jawatankuasa';
+              if (!subMap[sk]) {
+                subMap[sk] = [];
+                subOrder.push(sk);
+              }
+              subMap[sk].push(m);
+            });
+            tier3Html = '<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">' +
+              subOrder.map(function(sk) {
+                return '<div class="space-y-4">' +
+                  '<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-perisai-tealSoft text-perisai-teal border border-teal-200/70 text-xs font-extrabold">' +
+                    '<span>#</span> ' + escapeHtml(sk) +
+                  '</div>' +
+                  '<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">' +
+                    subMap[sk].map(function(c) { return renderCommitteeCardHtml(c, false); }).join('') +
+                  '</div>' +
+                '</div>';
+              }).join('') +
+            '</div>';
+          } else {
+            tier3Html = renderTierGridHtml(tier3, 3);
+          }
+        }
+
+        return '<div class="space-y-6">' +
+          '<div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-100">' +
+            '<div class="flex items-center gap-3">' +
+              '<span class="w-1.5 h-8 bg-perisai-teal rounded-full shrink-0" aria-hidden="true"></span>' +
+              '<h3 class="text-xl font-extrabold text-perisai-navy">' + escapeHtml(groupName) + '</h3>' +
+            '</div>' +
+            '<span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold">' + members.length + ' orang</span>' +
+          '</div>' +
+          '<div class="space-y-6">' +
+            renderTierGridHtml(tier1, 1) +
+            renderTierGridHtml(tier2, 2) +
+            tier3Html +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+
+    function reorderCommitteeItem(fromIdx, toIdx) {
+      if (fromIdx === null || toIdx === null || fromIdx === toIdx) return;
+      syncFormsToSiteData();
+      const arr = siteData.committee || [];
+      if (fromIdx < 0 || fromIdx >= arr.length || toIdx < 0 || toIdx >= arr.length) return;
+      const moved = arr.splice(fromIdx, 1)[0];
+      arr.splice(toIdx, 0, moved);
+      populateCmsForms();
+      renderSite();
+    }
+
+    function onCommitteeQuickChange() {
+      syncFormsToSiteData();
+      renderSite();
     }
 
     // =====================================================================
@@ -2408,19 +2809,105 @@ function sediakanSheet() {
         '</div>';
       }).join('');
 
-      // Render Editor AJK
-      document.getElementById('edit-committee-list').innerHTML = (siteData.committee || []).map(function(c, idx) {
-        return '<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap sm:flex-nowrap gap-2 items-center">' +
-          '<input type="text" data-ajk-role="' + idx + '" value="' + c.role + '" placeholder="Jawatan" class="w-40 px-2.5 py-1.5 rounded border text-xs font-bold bg-white" />' +
-          '<input type="text" data-ajk-name="' + idx + '" value="' + c.name + '" placeholder="Nama Penuh" class="flex-1 px-2.5 py-1.5 rounded border text-xs bg-white" />' +
-          '<input type="text" data-ajk-dept="' + idx + '" value="' + c.dept + '" placeholder="PTJ / Jabatan" class="w-44 px-2.5 py-1.5 rounded border text-xs bg-white" />' +
-          '<div class="flex gap-1">' +
-            '<button type="button" onclick="moveArrayItem(\'committee\',' + idx + ',-1)" class="px-2 py-1 rounded bg-white border text-xs font-bold">↑</button>' +
-            '<button type="button" onclick="moveArrayItem(\'committee\',' + idx + ',1)" class="px-2 py-1 rounded bg-white border text-xs font-bold">↓</button>' +
-            '<button type="button" onclick="removeArrayItem(\'committee\',' + idx + ')" class="px-2 py-1 rounded bg-red-50 text-red-600 text-xs font-bold">✕</button>' +
+      // Render Editor AJK (Hierarki + Drag & Drop)
+      const ajkList = siteData.committee || [];
+      const uniqueGroups = [];
+      ajkList.forEach(function(c) {
+        const g = String(c.group || 'Pimpinan Utama').trim() || 'Pimpinan Utama';
+        if (uniqueGroups.indexOf(g) === -1) uniqueGroups.push(g);
+      });
+
+      const elGroupDatalist = document.getElementById('ajk-group-suggestions');
+      if (elGroupDatalist) {
+        elGroupDatalist.innerHTML = uniqueGroups.map(function(g) {
+          return '<option value="' + escapeHtml(g) + '"></option>';
+        }).join('');
+      }
+
+      const elGroupFilter = document.getElementById('cms-ajk-group-filter');
+      if (elGroupFilter) {
+        if (cmsAjkGroupFilter !== 'semua' && uniqueGroups.indexOf(cmsAjkGroupFilter) === -1) {
+          cmsAjkGroupFilter = 'semua';
+        }
+        elGroupFilter.innerHTML = '<option value="semua">Semua Seksyen (' + ajkList.length + ')</option>' +
+          uniqueGroups.map(function(g) {
+            const cnt = ajkList.filter(function(x) { return (x.group || 'Pimpinan Utama') === g; }).length;
+            return '<option value="' + escapeHtml(g) + '"' + (cmsAjkGroupFilter === g ? ' selected' : '') + '>' + escapeHtml(g) + ' (' + cnt + ')</option>';
+          }).join('');
+        elGroupFilter.onchange = function() {
+          syncFormsToSiteData();
+          cmsAjkGroupFilter = elGroupFilter.value;
+          populateCmsForms();
+        };
+      }
+
+      const elEditAjk = document.getElementById('edit-committee-list');
+      elEditAjk.innerHTML = ajkList.map(function(c, idx) {
+        const grp = String(c.group || 'Pimpinan Utama').trim() || 'Pimpinan Utama';
+        const tier = parseInt(c.tier, 10) || (idx === 0 ? 1 : (idx <= 2 ? 2 : 3));
+        const hiddenCls = (cmsAjkGroupFilter !== 'semua' && grp !== cmsAjkGroupFilter) ? ' hidden' : '';
+        return '<div class="cms-ajk-item p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 transition' + hiddenCls + '" draggable="true" data-ajk-idx="' + idx + '">' +
+          '<div class="flex flex-wrap items-center gap-2">' +
+            '<span class="cursor-grab active:cursor-grabbing px-1.5 py-1 rounded bg-white border border-slate-200 text-slate-400 hover:text-perisai-navy text-xs font-extrabold select-none" title="Seret untuk susun semula">⋮⋮ #' + (idx + 1) + '</span>' +
+            '<input type="text" data-ajk-group="' + idx + '" list="ajk-group-suggestions" value="' + escapeHtml(grp) + '" onchange="onCommitteeQuickChange()" placeholder="Seksyen / Biro" class="flex-1 min-w-[150px] px-2.5 py-1.5 rounded border text-xs font-bold text-perisai-teal bg-white" />' +
+            '<select data-ajk-tier="' + idx + '" onchange="onCommitteeQuickChange()" class="px-2.5 py-1.5 rounded border text-xs font-bold bg-white text-perisai-navy">' +
+              '<option value="1"' + (tier === 1 ? ' selected' : '') + '>Peringkat 1 (Atas / Ketua)</option>' +
+              '<option value="2"' + (tier === 2 ? ' selected' : '') + '>Peringkat 2 (Baris 2 / Timbalan)</option>' +
+              '<option value="3"' + (tier === 3 ? ' selected' : '') + '>Peringkat 3 (Grid Bawah / AJK)</option>' +
+            '</select>' +
+            '<div class="flex gap-1 ml-auto">' +
+              '<button type="button" onclick="moveArrayItem(\'committee\',' + idx + ',-1)" class="px-2 py-1 rounded bg-white border text-xs font-bold hover:bg-slate-100" title="Naik satu kedudukan">↑</button>' +
+              '<button type="button" onclick="moveArrayItem(\'committee\',' + idx + ',1)" class="px-2 py-1 rounded bg-white border text-xs font-bold hover:bg-slate-100" title="Turun satu kedudukan">↓</button>' +
+              '<button type="button" onclick="removeArrayItem(\'committee\',' + idx + ')" class="px-2 py-1 rounded bg-red-50 text-red-600 text-xs font-bold hover:bg-red-100" title="Padam AJK">✕</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="grid sm:grid-cols-3 gap-2">' +
+            '<input type="text" data-ajk-role="' + idx + '" value="' + escapeHtml(c.role || '') + '" placeholder="Jawatan (cth: Pengerusi)" class="px-2.5 py-1.5 rounded border text-xs font-bold bg-white" />' +
+            '<input type="text" data-ajk-name="' + idx + '" value="' + escapeHtml(c.name || '') + '" placeholder="Nama Penuh" class="px-2.5 py-1.5 rounded border text-xs bg-white" />' +
+            '<input type="text" data-ajk-dept="' + idx + '" value="' + escapeHtml(c.dept || '') + '" placeholder="PTJ / Jabatan" class="px-2.5 py-1.5 rounded border text-xs bg-white" />' +
+          '</div>' +
+          '<div class="grid sm:grid-cols-4 gap-2">' +
+            '<input type="email" data-ajk-email="' + idx + '" value="' + escapeHtml(c.email || '') + '" placeholder="E-mel (pilihan)" class="px-2.5 py-1.5 rounded border text-xs bg-white" />' +
+            '<input type="text" data-ajk-phone="' + idx + '" value="' + escapeHtml(c.phone || '') + '" placeholder="Sambungan / Telefon" class="px-2.5 py-1.5 rounded border text-xs bg-white" />' +
+            '<input type="text" data-ajk-photo="' + idx + '" value="' + escapeHtml(c.photo || '') + '" placeholder="URL / Fail Gambar (pilihan)" class="px-2.5 py-1.5 rounded border text-xs bg-white" />' +
+            '<input type="text" data-ajk-subgroup="' + idx + '" value="' + escapeHtml(c.subGroup || '') + '" placeholder="Sub-unit # (pilihan)" class="px-2.5 py-1.5 rounded border text-xs bg-white" />' +
           '</div>' +
         '</div>';
       }).join('');
+
+      // Ikat peristiwa Drag & Drop untuk susun semula AJK
+      elEditAjk.querySelectorAll('.cms-ajk-item').forEach(function(card) {
+        card.addEventListener('dragstart', function(e) {
+          draggedCommitteeIdx = parseInt(card.getAttribute('data-ajk-idx'), 10);
+          card.classList.add('ajk-dragging');
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', String(draggedCommitteeIdx));
+          }
+        });
+        card.addEventListener('dragend', function() {
+          card.classList.remove('ajk-dragging');
+          elEditAjk.querySelectorAll('.cms-ajk-item').forEach(function(el) {
+            el.classList.remove('ajk-drag-over');
+          });
+          draggedCommitteeIdx = null;
+        });
+        card.addEventListener('dragover', function(e) {
+          e.preventDefault();
+          card.classList.add('ajk-drag-over');
+        });
+        card.addEventListener('dragleave', function() {
+          card.classList.remove('ajk-drag-over');
+        });
+        card.addEventListener('drop', function(e) {
+          e.preventDefault();
+          card.classList.remove('ajk-drag-over');
+          const targetIdx = parseInt(card.getAttribute('data-ajk-idx'), 10);
+          if (draggedCommitteeIdx !== null && draggedCommitteeIdx !== targetIdx) {
+            reorderCommitteeItem(draggedCommitteeIdx, targetIdx);
+          }
+        });
+      });
 
       // Render Editor Hebahan
       document.getElementById('edit-announcements-list').innerHTML =
@@ -2489,9 +2976,21 @@ function sediakanSheet() {
       (siteData.committee || []).forEach(function(c, i) {
         const elN = document.querySelector('[data-ajk-name="' + i + '"]');
         if (elN) {
+          const elGrp = document.querySelector('[data-ajk-group="' + i + '"]');
+          const elTier = document.querySelector('[data-ajk-tier="' + i + '"]');
+          const elEmail = document.querySelector('[data-ajk-email="' + i + '"]');
+          const elPhone = document.querySelector('[data-ajk-phone="' + i + '"]');
+          const elPhoto = document.querySelector('[data-ajk-photo="' + i + '"]');
+          const elSub = document.querySelector('[data-ajk-subgroup="' + i + '"]');
+          c.group = elGrp ? (elGrp.value.trim() || 'Pimpinan Utama') : (c.group || 'Pimpinan Utama');
+          c.tier = elTier ? (parseInt(elTier.value, 10) || 3) : (parseInt(c.tier, 10) || 3);
           c.role = document.querySelector('[data-ajk-role="' + i + '"]').value;
           c.name = elN.value;
           c.dept = document.querySelector('[data-ajk-dept="' + i + '"]').value;
+          c.email = elEmail ? elEmail.value.trim() : (c.email || '');
+          c.phone = elPhone ? elPhone.value.trim() : (c.phone || '');
+          c.photo = elPhoto ? elPhoto.value.trim() : (c.photo || '');
+          c.subGroup = elSub ? elSub.value.trim() : (c.subGroup || '');
         }
       });
 
@@ -2532,8 +3031,20 @@ function sediakanSheet() {
 
     document.getElementById('add-committee-btn').addEventListener('click', function() {
       syncFormsToSiteData();
-      siteData.committee.push({ role: "Ahli Jawatankuasa", name: "Nama AJK Baharu", dept: "PTJ UUM" });
+      const targetGroup = cmsAjkGroupFilter !== 'semua' ? cmsAjkGroupFilter : 'Pimpinan Utama';
+      siteData.committee.push({
+        group: targetGroup,
+        tier: 3,
+        role: "Ahli Jawatankuasa",
+        name: "Nama AJK Baharu",
+        dept: "PTJ UUM",
+        email: "",
+        phone: "",
+        photo: "",
+        subGroup: ""
+      });
       populateCmsForms();
+      renderSite();
     });
 
     document.getElementById('add-announcement-btn').addEventListener('click', function() {

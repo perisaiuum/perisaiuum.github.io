@@ -101,24 +101,158 @@
                  ],
     "committee":  [
                       {
+                          "group":  "Pimpinan Utama",
+                          "tier":  1,
                           "role":  "Pengerusi",
                           "name":  "YBhg. Prof. Madya Dr. Ahmad Zaki",
-                          "dept":  "Pusat Pengajian / UUM"
+                          "dept":  "Pusat Pengajian / UUM",
+                          "email":  "perisai@uum.edu.my",
+                          "phone":  "Ext. 4100",
+                          "photo":  "",
+                          "subGroup":  ""
                       },
                       {
+                          "group":  "Pimpinan Utama",
+                          "tier":  2,
                           "role":  "Timbalan Pengerusi",
                           "name":  "Pn. Noraini binti Hashim",
-                          "dept":  "Jabatan Pendaftar UUM"
+                          "dept":  "Jabatan Pendaftar UUM",
+                          "email":  "noraini@uum.edu.my",
+                          "phone":  "Ext. 4102",
+                          "photo":  "",
+                          "subGroup":  ""
                       },
                       {
+                          "group":  "Pimpinan Utama",
+                          "tier":  2,
                           "role":  "Setiausaha",
                           "name":  "En. Mohd Faizal bin Ismail",
-                          "dept":  "UUMIT"
+                          "dept":  "UUMIT",
+                          "email":  "faizal@uum.edu.my",
+                          "phone":  "Ext. 4105",
+                          "photo":  "",
+                          "subGroup":  ""
                       },
                       {
+                          "group":  "Pimpinan Utama",
+                          "tier":  3,
+                          "role":  "Penolong Setiausaha",
+                          "name":  "Cik Nurul Huda binti Aziz",
+                          "dept":  "Pusat Pengajian Pendidikan",
+                          "email":  "nurulhuda@uum.edu.my",
+                          "phone":  "Ext. 4108",
+                          "photo":  "",
+                          "subGroup":  ""
+                      },
+                      {
+                          "group":  "Pimpinan Utama",
+                          "tier":  3,
                           "role":  "Bendahari",
                           "name":  "Pn. Siti Aishah binti Rahman",
-                          "dept":  "Jabatan Bendahari"
+                          "dept":  "Jabatan Bendahari",
+                          "email":  "sitiaishah@uum.edu.my",
+                          "phone":  "Ext. 4110",
+                          "photo":  "",
+                          "subGroup":  ""
+                      },
+                      {
+                          "group":  "Biro Kebajikan & Keahlian",
+                          "tier":  1,
+                          "role":  "Ketua Biro Kebajikan",
+                          "name":  "En. Hairul Anuar bin Salleh",
+                          "dept":  "Jabatan Hal Ehwal Pelajar",
+                          "email":  "hairul@uum.edu.my",
+                          "phone":  "Ext. 4201",
+                          "photo":  "",
+                          "subGroup":  ""
+                      },
+                      {
+                          "group":  "Biro Kebajikan & Keahlian",
+                          "tier":  3,
+                          "role":  "AJK Kebajikan Ahli",
+                          "name":  "Pn. Rohani binti Mat",
+                          "dept":  "Perpustakaan Sultanah Bahiyah",
+                          "email":  "rohani@uum.edu.my",
+                          "phone":  "Ext. 4204",
+                          "photo":  "",
+                          "subGroup":  ""
+                      },
+                      {
+                          "group":  "Biro Kebajikan & Keahlian",
+                          "tier":  3,
+                          "role":  "AJK Pendaftaran & Keahlian",
+                          "name":  "En. Syahrul Nizam bin Razak",
+                          "dept":  "Jabatan Bendahari",
+                          "email":  "syahrul@uum.edu.my",
+                          "phone":  "Ext. 4207",
+                          "photo":  "",
+                          "subGroup":  ""
+                      },
+                      {
+                          "group":  "Biro Intervensi & Pendidikan Khas",
+                          "tier":  1,
+                          "role":  "Ketua Biro Intervensi",
+                          "name":  "Dr. Farah Nadia binti Othman",
+                          "dept":  "Pusat Pengajian Psikologi Gunaan",
+                          "email":  "farahnadia@uum.edu.my",
+                          "phone":  "Ext. 4301",
+                          "photo":  "",
+                          "subGroup":  ""
+                      },
+                      {
+                          "group":  "Biro Intervensi & Pendidikan Khas",
+                          "tier":  3,
+                          "role":  "AJK Terapi & Bengkel",
+                          "name":  "Pn. Mazlina binti Yusof",
+                          "dept":  "Pusat Kesihatan Universiti",
+                          "email":  "mazlina@uum.edu.my",
+                          "phone":  "Ext. 4305",
+                          "photo":  "",
+                          "subGroup":  ""
+                      },
+                      {
+                          "group":  "Biro Intervensi & Pendidikan Khas",
+                          "tier":  3,
+                          "role":  "AJK Pendidikan Inklusif",
+                          "name":  "En. Hafizuddin bin Karim",
+                          "dept":  "Pusat Pengajian Pendidikan",
+                          "email":  "hafizuddin@uum.edu.my",
+                          "phone":  "Ext. 4308",
+                          "photo":  "",
+                          "subGroup":  ""
+                      },
+                      {
+                          "group":  "Biro Media, Hebahan & Komuniti",
+                          "tier":  1,
+                          "role":  "Ketua Biro Media & Hebahan",
+                          "name":  "En. Amirul Hakim bin Zainal",
+                          "dept":  "UUMIT",
+                          "email":  "amirul@uum.edu.my",
+                          "phone":  "Ext. 4401",
+                          "photo":  "",
+                          "subGroup":  ""
+                      },
+                      {
+                          "group":  "Biro Media, Hebahan & Komuniti",
+                          "tier":  3,
+                          "role":  "AJK Penerbitan & Portal",
+                          "name":  "Pn. Nadiah binti Rosli",
+                          "dept":  "Pejabat Komunikasi Korporat",
+                          "email":  "nadiah@uum.edu.my",
+                          "phone":  "Ext. 4404",
+                          "photo":  "",
+                          "subGroup":  ""
+                      },
+                      {
+                          "group":  "Biro Media, Hebahan & Komuniti",
+                          "tier":  3,
+                          "role":  "AJK Aktiviti & Hari Keluarga",
+                          "name":  "En. Khairul Azhar bin Musa",
+                          "dept":  "Pusat Sukan UUM",
+                          "email":  "khairul@uum.edu.my",
+                          "phone":  "Ext. 4407",
+                          "photo":  "",
+                          "subGroup":  ""
                       }
                   ],
     "announcements":  [
