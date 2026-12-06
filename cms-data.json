@@ -59,6 +59,30 @@
       "label": "Rakan Kerjasama & Terapi"
     }
   ],
+  "vision": "Menjadi wadah kebajikan dan jaringan sokongan unggul yang memperkasa kesejahteraan keluarga staf serta potensi anak-anak istimewa ke arah ekosistem Universiti Utara Malaysia yang inklusif dan penyayang.",
+  "mission": "Menyatukan staf UUM yang mempunyai anak-anak istimewa melalui sokongan emosi, perkongsian ilmu intervensi dan terapi, pengurusan kebajikan ahli, serta advokasi kemudahan mesra OKU secara berterusan di peringkat kampus dan komuniti.",
+  "objectives": [
+    {
+      "title": "Jaringan Sokongan & Silaturahim",
+      "desc": "Mewujudkan ruang selamat dan kumpulan sokongan rakan sebaya bagi ibu bapa staf UUM untuk berkongsi pengalaman, cabaran, serta panduan penjagaan anak-anak istimewa."
+    },
+    {
+      "title": "Kebajikan & Bantuan Ahli",
+      "desc": "Menyelaras dan menyalurkan bantuan kebajikan, ziarah kasih, serta sokongan keperluan pembelajaran khas kepada ahli yang memerlukan."
+    },
+    {
+      "title": "Ilmu Intervensi & Terapi",
+      "desc": "Menganjurkan bengkel, seminar, dan sesi bimbingan bersama pakar terapi pertuturan, cara kerja, psikologi, serta pendidikan khas bagi memperkasa kemahiran ibu bapa dan anak."
+    },
+    {
+      "title": "Advokasi Kemudahan Inklusif",
+      "desc": "Menyuarakan keperluan fasiliti mesra OKU, kemudahan cuti serta maklumat pendaftaran Kad OKU JKM kepada pihak pengurusan universiti dan agensi berkaitan."
+    },
+    {
+      "title": "Kerjasama Strategik Komuniti",
+      "desc": "Menjalin kerjasama penandaarasan dan jaringan pintar bersama pusat sokongan OKU, NGO, IPT lain (seperti A-Heart UniMAP & PDK USM), dan agensi kerajaan."
+    }
+  ],
   "pillars": [
     {
       "icon": "heart-handshake",
