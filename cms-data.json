@@ -1,141 +1,146 @@
 {
-  "theme": {
-    "primary": "#0F2347",
-    "secondary": "#148F77",
-    "accent": "#F59E0B"
-  },
-  "gsheetUrl": "https://script.google.com/macros/s/AKfycbwAT-zTyakCy0-ucKxrjoqrDHM4YthnXtTR3NH6CEt0YmTBLw0Pv_amd3ILBTGGQWg7-g/exec",
-  "contactAddress": "Universiti Utara Malaysia, 06010 UUM Sintok, Kedah Darul Aman",
-  "contactEmail": "perisai@uum.edu.my",
-  "heroBadge": "WADAH KEBAJIKAN STAF • UNIVERSITI UTARA MALAYSIA",
-  "heroTitleHtml": "Menyantuni Amanah,<br/>Memperkasa Potensi <span class=\"text-perisai-teal\">Anak-Anak Syurga</span> Warga UUM",
-  "heroSubtitle": "PERISAI UUM ialah persatuan kebajikan dan jaringan sokongan rasmi bagi staf Universiti Utara Malaysia yang dikurniakan anak-anak istimewa (OKU / keperluan khas). Kami berdiri bersama ibu bapa melalui sokongan moral, perkongsian ilmu terapi, dan advokasi inklusif di kampus.",
-  "cardBadge": "Setiap Anak Istimewa Punya Cahaya Tersendiri",
-  "cardTitle": "Anda Tidak Bersendirian Dalam Perjalanan Ini",
-  "cardDesc": "Membesarkan anak-anak syurga memerlukan kekuatan jiwa, kesabaran, dan sokongan persekitaran yang memahami. Di PERISAI UUM, setiap keluarga staf adalah sebahagian daripada keluarga besar yang saling menguatkan.",
-  "heroHighlights": [
-    {
-      "icon": "home",
-      "color": "teal",
-      "title": "Ruang Selamat Ibu Bapa Staf",
-      "desc": "Berkongsi pengalaman, emosi, dan panduan penjagaan."
-    },
-    {
-      "icon": "puzzle",
-      "color": "amber",
-      "title": "Intervensi Awal & Terapi",
-      "desc": "Akses bengkel pakar terapi pertuturan, cara kerja & tingkah laku."
-    },
-    {
-      "icon": "heart-handshake",
-      "color": "navy",
-      "title": "Kebajikan & Advokasi Kampus",
-      "desc": "Menyuarakan keperluan kemudahan mesra OKU warga UUM."
-    }
-  ],
-  "stats": [
-    {
-      "icon": "users",
-      "color": "navy",
-      "value": "120+",
-      "label": "Ahli Staf Berdaftar"
-    },
-    {
-      "icon": "smile",
-      "color": "teal",
-      "value": "145+",
-      "label": "Anak-Anak Istimewa Disantuni"
-    },
-    {
-      "icon": "calendar",
-      "color": "amber",
-      "value": "24",
-      "label": "Bengkel & Sesi Sokongan"
-    },
-    {
-      "icon": "handshake",
-      "color": "teal",
-      "value": "12",
-      "label": "Rakan Kerjasama & Terapi"
-    }
-  ],
-  "pillars": [
-    {
-      "icon": "heart-handshake",
-      "color": "teal",
-      "title": "Kebajikan & Sokongan Emosi",
-      "desc": "Menjadi kumpulan sokongan rakan sebaya bagi ibu bapa berkongsi pengalaman, cabaran, serta menyalurkan bantuan kebajikan ahli."
-    },
-    {
-      "icon": "sparkles",
-      "color": "amber",
-      "title": "Intervensi & Pendidikan Khas",
-      "desc": "Menganjurkan bengkel terapi cara kerja, terapi pertuturan, pengurusan tingkah laku, dan bimbingan pendidikan bersama pakar jemputan."
-    },
-    {
-      "icon": "shield-check",
-      "color": "navy",
-      "title": "Advokasi & Kemudahan Staf",
-      "desc": "Memudah cara maklumat berkaitan pendaftaran Kad OKU JKM, kemudahan cuti menjaga anak istimewa, serta fasiliti mesra OKU di sekitar Sintok."
-    }
-  ],
-  "programs": [
-    {
-      "tag": "Bengkel & Terapi",
-      "title": "Bengkel Intervensi Awal & Terapi Pertuturan",
-      "date": "Berkala / Semester",
-      "desc": "Sesi bimbingan praktikal bersama pakar terapi bagi membantu ibu bapa melatih kemahiran komunikasi dan motor halus anak di rumah."
-    },
-    {
-      "tag": "Komuniti & Keluarga",
-      "title": "Hari Keluarga Inklusif PERISAI UUM",
-      "date": "Tahunan",
-      "desc": "Aktiviti riadah santai dan sukaneka mesra sensori untuk mengeratkan silaturahim sesama keluarga staf UUM dalam suasana penuh kasih sayang."
-    },
-    {
-      "tag": "Kebajikan",
-      "title": "Ziarah Kasih & Bantuan Persekolahan PPKI",
-      "date": "Sepanjang Tahun",
-      "desc": "Penyaluran sumbangan kebajikan, alat bantuan pembelajaran khas serta sokongan moral kepada ahli yang memerlukan."
-    }
-  ],
-  "committee": [
-    {
-      "role": "Pengerusi",
-      "name": "YBhg. Prof. Madya Dr. Ahmad Zaki",
-      "dept": "Pusat Pengajian / UUM"
-    },
-    {
-      "role": "Timbalan Pengerusi",
-      "name": "Pn. Noraini binti Hashim",
-      "dept": "Jabatan Pendaftar UUM"
-    },
-    {
-      "role": "Setiausaha",
-      "name": "En. Mohd Faizal bin Ismail",
-      "dept": "UUMIT"
-    },
-    {
-      "role": "Bendahari",
-      "name": "Pn. Siti Aishah binti Rahman",
-      "dept": "Jabatan Bendahari"
-    }
-  ],
-  "announcements": [
-    {
-      "date": "Terkini",
-      "title": "Pendaftaran Keahlian Baharu Staf UUM Dibuka",
-      "content": "Warga staf UUM yang mempunyai anak-anak istimewa dialu-alukan mendaftar sebagai ahli PERISAI UUM bagi memudahkan penyaluran info kebajikan dan jemputan bengkel."
-    },
-    {
-      "date": "Info Kebajikan",
-      "title": "Panduan Kemudahan Cuti & Pendaftaran Kad OKU JKM",
-      "content": "Sekretariat sedia membantu ahli baharu dalam urusan rujukan pendaftaran Kad OKU serta maklumat kemudahan berkaitan di peringkat universiti."
-    },
-    {
-      "date": "Baharu",
-      "title": "Hari OKU Antarabangsa 2026: Memperkukuh Hak, Membina Ekosistem Inklusif Buat Anak Istimewa",
-      "content": "Setiap 3 Disember, masyarakat dunia memperingati Hari Orang Kurang Upaya (OKU) Antarabangsa. Bagi tahun 2026, sambutan ini membawa tema rasmi Pertubuhan Bangsa-Bangsa Bersatu (PBB), “20 Tahun Konvensyen Mengenai Hak OKU (CRPD): Memperkukuh Kemajuan, Melakar Masa Depan” (The CRPD at 20: Building on Progress, Advancing the Future).\n\nTema tahun ini amat bermakna kerana menandakan dua dekad sejak Perhimpunan Agung PBB menerima pakai Convention on the Rights of Persons with Disabilities (CRPD) pada 13 Disember 2006, yang turut diratifikasi oleh Malaysia pada 19 Julai 2010. Sambutan ini bukan sekadar acara tahunan, sebaliknya ruang untuk kita menilai semula sejauh mana prinsip kesaksamaan, kebolehcapaian, dan penghormatan terhadap hak OKU diterjemahkan dalam kehidupan seharian—beralih daripada budaya simpati kepada pengiktirafan hak dan potensi sebenar mereka.\n\nDi peringkat nasional, sokongan terhadap pendidikan dan kebajikan anak-anak berkeperluan khas terus diperkasa melalui Belanjawan 2027 yang memperuntukkan RM1.5 bilion bagi manfaat lebih 300,000 OKU. Ini termasuk kenaikan Elaun Murid Berkeperluan Pendidikan Khas daripada RM150 kepada RM200 sebulan untuk 150,000 murid (termasuk kanak-kanak autistik), kenaikan insentif guru pendidikan khas kepada RM300 sebulan, serta perluasan lebih 130 kelas Tabika Tunas Istimewa dan Pusat Permata Kurnia baharu.\n\nBagi warga Persatuan Staf UUM yang Mempunyai Anak Istimewa (PERISAI) di bawah naungan Majlis Kebudayaan, Sukan dan Kebajikan (MKSK) UUM, aspirasi inklusiviti ini bermula daripada komuniti terdekat kita di Sintok. Usaha berterusan PERISAI dalam menjalin kerjasama penandaarasan bersama pusat sokongan seperti A-Heart UniMAP dan PDK USM mencerminkan komitmen untuk membina ekosistem sokongan serta pusat setempat yang lebih mesra keluarga staf dan anak istimewa di kampus.\n\nSelamat Hari OKU Antarabangsa 2026. Terus melangkah bersama membina persekitaran kampus dan masyarakat yang lebih cakna, inklusif, dan menyantuni setiap potensi anak istimewa.\n\nRujukan\n1. International Day of Persons with Disabilities – United Nations\n2. Media Statement No. 82-2026: SUHAKAM Commemorates International Day of Persons With Disabilities 2026 – SUHAKAM\n3. Hari OKU 2026 medan memperkukuh hak dan membina masa depan inklusif – DagangNews\n4. Belanjawan 2027: Elaun murid khas naik kepada RM200, bantuan OKU cecah RM1.5 bilion – Astro Awani\n5. PERISAI UUM jalin kerjasama dengan A-Heart UniMAP demi kebajikan Anak Istimewa – UUM Today"
-    }
-  ]
+    "theme":  {
+                  "primary":  "#0F2347",
+                  "secondary":  "#148F77",
+                  "accent":  "#F59E0B"
+              },
+    "gsheetUrl":  "https://script.google.com/macros/s/AKfycbwAT-zTyakCy0-ucKxrjoqrDHM4YthnXtTR3NH6CEt0YmTBLw0Pv_amd3ILBTGGQWg7-g/exec",
+    "contactAddress":  "Universiti Utara Malaysia, 06010 UUM Sintok, Kedah Darul Aman",
+    "contactEmail":  "perisai@uum.edu.my",
+    "heroBadge":  "WADAH KEBAJIKAN STAF • UNIVERSITI UTARA MALAYSIA",
+    "heroTitleHtml":  "Menyantuni Amanah,\u003cbr/\u003eMemperkasa Potensi \u003cspan class=\"text-perisai-teal\"\u003eAnak-Anak Syurga\u003c/span\u003e Warga UUM",
+    "heroSubtitle":  "PERISAI UUM ialah persatuan kebajikan dan jaringan sokongan rasmi bagi staf Universiti Utara Malaysia yang dikurniakan anak-anak istimewa (OKU / keperluan khas). Kami berdiri bersama ibu bapa melalui sokongan moral, perkongsian ilmu terapi, dan advokasi inklusif di kampus.",
+    "cardBadge":  "Setiap Anak Istimewa Punya Cahaya Tersendiri",
+    "cardTitle":  "Anda Tidak Bersendirian Dalam Perjalanan Ini",
+    "cardDesc":  "Membesarkan anak-anak syurga memerlukan kekuatan jiwa, kesabaran, dan sokongan persekitaran yang memahami. Di PERISAI UUM, setiap keluarga staf adalah sebahagian daripada keluarga besar yang saling menguatkan.",
+    "heroHighlights":  [
+                           {
+                               "icon":  "home",
+                               "color":  "teal",
+                               "title":  "Ruang Selamat Ibu Bapa Staf",
+                               "desc":  "Berkongsi pengalaman, emosi, dan panduan penjagaan."
+                           },
+                           {
+                               "icon":  "puzzle",
+                               "color":  "amber",
+                               "title":  "Intervensi Awal \u0026 Terapi",
+                               "desc":  "Akses bengkel pakar terapi pertuturan, cara kerja \u0026 tingkah laku."
+                           },
+                           {
+                               "icon":  "heart-handshake",
+                               "color":  "navy",
+                               "title":  "Kebajikan \u0026 Advokasi Kampus",
+                               "desc":  "Menyuarakan keperluan kemudahan mesra OKU warga UUM."
+                           }
+                       ],
+    "stats":  [
+                  {
+                      "icon":  "users",
+                      "color":  "navy",
+                      "value":  "120+",
+                      "label":  "Ahli Staf Berdaftar"
+                  },
+                  {
+                      "icon":  "smile",
+                      "color":  "teal",
+                      "value":  "145+",
+                      "label":  "Anak-Anak Istimewa Disantuni"
+                  },
+                  {
+                      "icon":  "calendar",
+                      "color":  "amber",
+                      "value":  "24",
+                      "label":  "Bengkel \u0026 Sesi Sokongan"
+                  },
+                  {
+                      "icon":  "handshake",
+                      "color":  "teal",
+                      "value":  "12",
+                      "label":  "Rakan Kerjasama \u0026 Terapi"
+                  }
+              ],
+    "pillars":  [
+                    {
+                        "icon":  "heart-handshake",
+                        "color":  "teal",
+                        "title":  "Kebajikan \u0026 Sokongan Emosi",
+                        "desc":  "Menjadi kumpulan sokongan rakan sebaya bagi ibu bapa berkongsi pengalaman, cabaran, serta menyalurkan bantuan kebajikan ahli."
+                    },
+                    {
+                        "icon":  "sparkles",
+                        "color":  "amber",
+                        "title":  "Intervensi \u0026 Pendidikan Khas",
+                        "desc":  "Menganjurkan bengkel terapi cara kerja, terapi pertuturan, pengurusan tingkah laku, dan bimbingan pendidikan bersama pakar jemputan."
+                    },
+                    {
+                        "icon":  "shield-check",
+                        "color":  "navy",
+                        "title":  "Advokasi \u0026 Kemudahan Staf",
+                        "desc":  "Memudah cara maklumat berkaitan pendaftaran Kad OKU JKM, kemudahan cuti menjaga anak istimewa, serta fasiliti mesra OKU di sekitar Sintok."
+                    }
+                ],
+    "programs":  [
+                     {
+                         "tag":  "Bengkel \u0026 Terapi",
+                         "title":  "Bengkel Intervensi Awal \u0026 Terapi Pertuturan",
+                         "date":  "Berkala / Semester",
+                         "desc":  "Sesi bimbingan praktikal bersama pakar terapi bagi membantu ibu bapa melatih kemahiran komunikasi dan motor halus anak di rumah."
+                     },
+                     {
+                         "tag":  "Komuniti \u0026 Keluarga",
+                         "title":  "Hari Keluarga Inklusif PERISAI UUM",
+                         "date":  "Tahunan",
+                         "desc":  "Aktiviti riadah santai dan sukaneka mesra sensori untuk mengeratkan silaturahim sesama keluarga staf UUM dalam suasana penuh kasih sayang."
+                     },
+                     {
+                         "tag":  "Kebajikan",
+                         "title":  "Ziarah Kasih \u0026 Bantuan Persekolahan PPKI",
+                         "date":  "Sepanjang Tahun",
+                         "desc":  "Penyaluran sumbangan kebajikan, alat bantuan pembelajaran khas serta sokongan moral kepada ahli yang memerlukan."
+                     }
+                 ],
+    "committee":  [
+                      {
+                          "role":  "Pengerusi",
+                          "name":  "YBhg. Prof. Madya Dr. Ahmad Zaki",
+                          "dept":  "Pusat Pengajian / UUM"
+                      },
+                      {
+                          "role":  "Timbalan Pengerusi",
+                          "name":  "Pn. Noraini binti Hashim",
+                          "dept":  "Jabatan Pendaftar UUM"
+                      },
+                      {
+                          "role":  "Setiausaha",
+                          "name":  "En. Mohd Faizal bin Ismail",
+                          "dept":  "UUMIT"
+                      },
+                      {
+                          "role":  "Bendahari",
+                          "name":  "Pn. Siti Aishah binti Rahman",
+                          "dept":  "Jabatan Bendahari"
+                      }
+                  ],
+    "announcements":  [
+                          {
+                              "date":  "Terkini",
+                              "title":  "Pendaftaran Keahlian Baharu Staf UUM Dibuka",
+                              "content":  "Warga staf UUM yang mempunyai anak-anak istimewa dialu-alukan mendaftar sebagai ahli PERISAI UUM bagi memudahkan penyaluran info kebajikan dan jemputan bengkel."
+                          },
+                          {
+                              "date":  "Info Kebajikan",
+                              "title":  "Panduan Kemudahan Cuti \u0026 Pendaftaran Kad OKU JKM",
+                              "content":  "Sekretariat sedia membantu ahli baharu dalam urusan rujukan pendaftaran Kad OKU serta maklumat kemudahan berkaitan di peringkat universiti."
+                          },
+                          {
+                              "date":  "Baharu",
+                              "title":  "Hari OKU Antarabangsa 2026: Memperkukuh Hak, Membina Ekosistem Inklusif Buat Anak Istimewa",
+                              "content":  "Setiap 3 Disember, masyarakat dunia memperingati Hari Orang Kurang Upaya (OKU) Antarabangsa. Bagi tahun 2026, sambutan ini membawa tema rasmi Pertubuhan Bangsa-Bangsa Bersatu (PBB), “20 Tahun Konvensyen Mengenai Hak OKU (CRPD): Memperkukuh Kemajuan, Melakar Masa Depan” (The CRPD at 20: Building on Progress, Advancing the Future).\n\nTema tahun ini amat bermakna kerana menandakan dua dekad sejak Perhimpunan Agung PBB menerima pakai Convention on the Rights of Persons with Disabilities (CRPD) pada 13 Disember 2006, yang turut diratifikasi oleh Malaysia pada 19 Julai 2010. Sambutan ini bukan sekadar acara tahunan, sebaliknya ruang untuk kita menilai semula sejauh mana prinsip kesaksamaan, kebolehcapaian, dan penghormatan terhadap hak OKU diterjemahkan dalam kehidupan seharian—beralih daripada budaya simpati kepada pengiktirafan hak dan potensi sebenar mereka.\n\nDi peringkat nasional, sokongan terhadap pendidikan dan kebajikan anak-anak berkeperluan khas terus diperkasa melalui Belanjawan 2027 yang memperuntukkan RM1.5 bilion bagi manfaat lebih 300,000 OKU. Ini termasuk kenaikan Elaun Murid Berkeperluan Pendidikan Khas daripada RM150 kepada RM200 sebulan untuk 150,000 murid (termasuk kanak-kanak autistik), kenaikan insentif guru pendidikan khas kepada RM300 sebulan, serta perluasan lebih 130 kelas Tabika Tunas Istimewa dan Pusat Permata Kurnia baharu.\n\nBagi warga Persatuan Staf UUM yang Mempunyai Anak Istimewa (PERISAI) di bawah naungan Majlis Kebudayaan, Sukan dan Kebajikan (MKSK) UUM, aspirasi inklusiviti ini bermula daripada komuniti terdekat kita di Sintok. Usaha berterusan PERISAI dalam menjalin kerjasama penandaarasan bersama pusat sokongan seperti A-Heart UniMAP dan PDK USM mencerminkan komitmen untuk membina ekosistem sokongan serta pusat setempat yang lebih mesra keluarga staf dan anak istimewa di kampus.\n\nSelamat Hari OKU Antarabangsa 2026. Terus melangkah bersama membina persekitaran kampus dan masyarakat yang lebih cakna, inklusif, dan menyantuni setiap potensi anak istimewa.\n\nRujukan\n1. International Day of Persons with Disabilities – United Nations\n2. Media Statement No. 82-2026: SUHAKAM Commemorates International Day of Persons With Disabilities 2026 – SUHAKAM\n3. Hari OKU 2026 medan memperkukuh hak dan membina masa depan inklusif – DagangNews\n4. Belanjawan 2027: Elaun murid khas naik kepada RM200, bantuan OKU cecah RM1.5 bilion – Astro Awani\n5. PERISAI UUM jalin kerjasama dengan A-Heart UniMAP demi kebajikan Anak Istimewa – UUM Today"
+                          },
+                          {
+                              "date":  "2026-12-06",
+                              "title":  "Dari Klinik Kesihatan ke 3PK dan PPKI: Panduan Laluan Awal Anak Istimewa",
+                              "content":  "Bayangkan satu pagi sebelum anda memulakan tugas di kampus UUM Sintok. Ketika membantu anak kecil bersiap, anda terperasan si kecil yang kini berusia tiga tahun masih belum menyebut perkataan bermakna, kurang memberi respons apabila dipanggil, atau mudah resah di ruang yang bising. Persoalan pertama yang sering terlintas di fikiran ialah di mana hendak bermula dan pintu mana yang patut diketuk terlebih dahulu.\n\n## Langkah pertama di klinik kesihatan\n\nApabila timbul keraguan terhadap perkembangan anak, langkah paling praktikal ialah membawa anak ke klinik kesihatan berhampiran untuk pemeriksaan awal [1]. Menurut Portal Rasmi Kerajaan Malaysia, Kementerian Kesihatan Malaysia (KKM) melalui rangkaian klinik primer dan pakar memberikan tumpuan terhadap usaha mengesan lebih awal, melaksanakan intervensi segera serta memberi sokongan berterusan [1].\n\nKanak-kanak berkeperluan khas merangkumi mereka yang mempunyai perbezaan dalam aspek emosi, tingkah laku, pembelajaran, intelektual, deria mahupun fizikal dan memerlukan bantuan khusus agar perkembangan mereka dapat digilap secara optimum [1]. Melalui penilaian di klinik, pegawai perubatan dapat merujuk anak kepada pakar perubatan keluarga, pakar pediatrik, ahli terapi cara kerja, ahli fisioterapi atau ahli terapi pertuturan mengikut keperluan masing-masing [1].\n\nSelain rawatan dan terapi anak, perkhidmatan kesihatan ini turut merangkumi kaunseling, bimbingan serta latihan keibubapaan untuk membantu penjaga menguruskan keperluan harian di rumah [1]. Ibu bapa juga digalakkan membawa rekod kesihatan anak dan mencatat pemerhatian ringkas tentang tingkah laku atau pertuturan anak sebelum berjumpa doktor.\n\n## Perkhidmatan sokongan di Pusat Perkhidmatan Pendidikan Khas (3PK)\n\nApabila anak menghampiri usia prasekolah, ibu bapa di Malaysia boleh mendapatkan sokongan tambahan di Pusat Perkhidmatan Pendidikan Khas (3PK) di bawah seliaan Jabatan Pendidikan Negeri [2]. Menurut Kementerian Pendidikan Malaysia (KPM), 3PK membantu kanak-kanak seawal usia empat tahun, murid berkeperluan pendidikan khas (MBPK), ibu bapa, guru serta komuniti setempat [2].\n\nBermula tahun 2026, KPM memaklumkan bahawa sekurang-kurangnya sebuah 3PK beroperasi di setiap negeri di seluruh negara, dengan 16 pusat disenaraikan merangkumi kesemua negeri dan Wilayah Persekutuan [2]. Bagi warga kerja di sekitar UUM Sintok, pilihan terdekat ialah 3PK Kedah yang terletak di Sekolah Kebangsaan Pendidikan Khas Sungai Petani di Merbok, serta 3PK Perlis di Sekolah Kebangsaan Pendidikan Khas Perlis di Kangar [2].\n\nPerkhidmatan di 3PK dikendalikan oleh pasukan pelbagai disiplin yang terdiri daripada pegawai perkhidmatan pendidikan berkelayakan khusus dalam bidang psikologi klinikal dan pendidikan, terapi cara kerja, terapi pertuturan-bahasa, fisioterapi, audiologi serta intervensi [2]. Berdasarkan Garis Panduan Pengoperasian 3PK melalui Surat Pekeliling Ikhtisas KPM Bilangan 2 Tahun 2025 bertarikh 5 Mac 2025, antara peranan utamanya ialah [3]:\n\n- Menjalankan program saringan, penilaian serta pengesanan bagi mengenal pasti keperluan murid [3].\n- Melaksanakan intervensi awal serta habilitasi dan rehabilitasi pendidikan khas untuk membina kemahiran sebelum dan semasa persekolahan [3].\n- Menyediakan khidmat konsultasi, perkongsian ilmu dan program kesediaan ke sekolah serta kebolehan berdikari [3].\n\n## Laluan persekolahan melalui Program Pendidikan Khas Integrasi (PPKI)\n\nMenjelang usia persekolahan rendah dan menengah, salah satu pilihan utama di sekolah harian ialah Program Pendidikan Khas Integrasi (PPKI) [4]. Di Malaysia, program ini mempunyai sejarah panjang sejak 1962 bagi murid kurang upaya penglihatan, diikuti murid kurang upaya pendengaran pada 1963, serta kelas perintis bagi murid masalah pembelajaran pada 1988 [4].\n\nKPM menetapkan beberapa matlamat jelas di bawah PPKI untuk menyokong perkembangan menyeluruh anak istimewa [4]:\n\n- Memastikan setiap murid berkeperluan pendidikan khas menerima akses pendidikan yang relevan dan bersesuaian dengan keupayaan mereka [4].\n- Membuka peluang penyertaan dalam program intervensi awal bagi mengoptimumkan keupayaan sedia ada [4].\n- Memperkembangkan bakat melalui pendidikan vokasional agar murid memperoleh kemahiran hidup yang bermakna [4].\n- Menempatkan murid yang berpotensi secara inklusif di kelas arus perdana apabila bersesuaian [4].\n\nDi peringkat dasar, Bahagian Pendidikan Khas (BPKhas) mengawal selia pembangunan program ini di peringkat kementerian, manakala Jabatan Pendidikan Negeri menguruskan pelaksanaannya di sekolah-sekolah negeri [4].\n\n## Persediaan ringkas untuk ibu bapa sebelum memohon\n\nBagi memudahkan urusan di klinik kesihatan, 3PK dan sekolah, ibu bapa boleh menyediakan satu fail khas keluarga sejak awal. Simpan salinan surat rujukan doktor, laporan penilaian terapi dan rekod perkembangan anak secara teratur supaya mudah dirujuk apabila bertukar pusat perkhidmatan.\n\nSemasa berhubung dengan pihak sekolah atau pejabat pendidikan daerah, tanyakan keperluan dokumen pendaftaran dan pilihan penempatan sama ada kelas PPKI atau program pendidikan inklusif yang paling sesuai dengan tahap kesediaan anak.\n\n## Sokongan komuniti PERISAI UUM\n\nPerjalanan memahami keperluan anak istimewa memerlukan kesabaran, maklumat yang sahih dan sokongan orang sekeliling. Jika anda merupakan staf UUM yang sedang mencari panduan awal atau sekadar mahu bertukar pandangan dengan rakan sekerja yang melalui fasa serupa, Persatuan Staf Universiti Utara Malaysia yang Mempunyai Anak Istimewa (PERISAI UUM) sedia menjadi ruang sokongan komuniti anda. Bersama warga kampus yang prihatin, langkah kecil yang dimulakan hari ini mampu membuka laluan yang lebih yakin untuk masa depan anak.\n\nRujukan\n1. Portal Rasmi Kerajaan Malaysia. (2025, Disember 10). Kesihatan Kanak-kanak Berkeperluan Khas (OKU). Kerajaan Malaysia. https://www.malaysia.gov.my/my/categories/kesihatan/kesihatan-bayi-dan-kanak-kanak/kesihatan-kanak-kanak-berkeperluan-khas-oku\n2. Kementerian Pendidikan Malaysia. (2026). Pengenalan Pusat Perkhidmatan Pendidikan Khas (3PK). Kementerian Pendidikan Malaysia. https://www.moe.gov.my/pengenalan-3pk\n3. Kementerian Pendidikan Malaysia. (2025, Mac 5). Peranan dan Fungsi Pusat Perkhidmatan Pendidikan Khas (3PK). Kementerian Pendidikan Malaysia. https://www.moe.gov.my/peranan-dan-fungsi-pusat-perkhidmatan-pendidikan-khas-3pk\n4. Kementerian Pendidikan Malaysia. (2026). Program Pendidikan Khas Integrasi (PPKI). Kementerian Pendidikan Malaysia. https://www.moe.gov.my/program-pendidikan-khas-integrasi-ppki"
+                          }
+                      ]
 }
