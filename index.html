@@ -155,41 +155,48 @@
   <!-- Navigasi Utama -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-20">
+      <div class="flex justify-between items-center h-[74px] gap-4">
         <!-- Logo & Nama -->
-        <a href="#utama" class="flex items-center gap-3.5 group">
-          <div class="relative w-11 h-11 flex items-center justify-center rounded-xl bg-perisai-navy text-white shadow-sm overflow-hidden p-1.5">
+        <a href="#utama" class="flex items-center gap-3 group shrink-0">
+          <div class="relative w-11 h-11 flex items-center justify-center rounded-xl bg-white border border-slate-200/90 shadow-sm overflow-hidden p-1 shrink-0">
             <img src="Logo Perisai.png" alt="Logo PERISAI UUM" class="w-full h-full object-contain"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="hidden w-full h-full items-center justify-center">
-              <svg viewBox="0 0 100 100" class="w-7 h-7">
+            <div class="hidden w-full h-full items-center justify-center bg-perisai-navy rounded-lg">
+              <svg viewBox="0 0 100 100" class="w-6 h-6">
                 <path d="M20 22 C40 16, 60 16, 80 22 C80 58, 65 78, 50 90 C35 78, 20 58, 20 22 Z" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round"/>
                 <circle cx="50" cy="48" r="14" fill="#F59E0B"/>
               </svg>
             </div>
           </div>
-          <div>
-            <span class="block text-lg sm:text-xl font-extrabold tracking-tight text-perisai-navy leading-none">PERISAI UUM</span>
-            <span class="block text-[11px] sm:text-xs font-medium text-slate-500 mt-1">Persatuan Staf Mempunyai Anak-Anak Istimewa</span>
+          <div class="min-w-0">
+            <span class="block text-lg font-extrabold tracking-tight text-perisai-navy leading-none whitespace-nowrap">PERISAI UUM</span>
+            <span class="hidden xl:block text-[11px] font-medium text-slate-500 mt-1 whitespace-nowrap">Persatuan Staf Mempunyai Anak Istimewa</span>
           </div>
         </a>
 
-        <!-- Menu Desktop -->
-        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
-          <a href="#tentang" class="hover:text-perisai-teal transition">Tentang Kami</a>
-          <a href="#program" class="hover:text-perisai-teal transition">Program &amp; Sokongan</a>
-          <a href="#ajk" class="hover:text-perisai-teal transition">Jawatankuasa</a>
-          <a href="#hebahan" class="hover:text-perisai-teal transition inline-flex items-center gap-1.5">
+        <!-- Menu Desktop (1 Baris Kemas) -->
+        <nav class="hidden lg:flex items-center gap-4 xl:gap-5 text-[13px] xl:text-sm font-semibold text-slate-600 shrink-0">
+          <a href="#tentang" class="hover:text-perisai-teal transition whitespace-nowrap">Tentang</a>
+          <a href="#program" class="hover:text-perisai-teal transition whitespace-nowrap">Program</a>
+          <a href="#ajk" class="hover:text-perisai-teal transition whitespace-nowrap">Jawatankuasa</a>
+          <a href="#hebahan" class="hover:text-perisai-teal transition inline-flex items-center gap-1.5 whitespace-nowrap">
             <span>Hebahan</span>
             <span class="w-1.5 h-1.5 rounded-full bg-perisai-amber animate-pulse" aria-hidden="true"></span>
           </a>
-          <a href="#hubungi" class="hover:text-perisai-teal transition">Hubungi</a>
-          <a href="semakan.html" class="hover:text-perisai-teal transition inline-flex items-center gap-1.5 text-perisai-navy font-bold">
-            <i data-lucide="badge-check" class="w-4 h-4 text-perisai-teal"></i> Semak Keahlian
-          </a>
-          <button type="button" onclick="openMemberModal()" class="px-5 py-2.5 rounded-xl bg-perisai-teal text-white font-bold hover:opacity-95 transition shadow-sm flex items-center gap-2">
-            <i data-lucide="user-plus" class="w-4 h-4"></i> Sertai Komuniti
-          </button>
+          <a href="#hubungi" class="hover:text-perisai-teal transition whitespace-nowrap">Hubungi</a>
+
+          <span class="h-5 w-px bg-slate-200 mx-0.5" aria-hidden="true"></span>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="semakan.html" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/80 hover:border-perisai-teal/50 hover:bg-perisai-tealSoft text-perisai-navy hover:text-perisai-teal text-xs xl:text-[13px] font-bold transition inline-flex items-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="badge-check" class="w-4 h-4 text-perisai-teal shrink-0"></i>
+              <span>Semak Keahlian</span>
+            </a>
+            <button type="button" onclick="openMemberModal()" class="px-4 py-2 rounded-xl bg-perisai-teal text-white text-xs xl:text-[13px] font-bold hover:opacity-95 transition shadow-sm inline-flex items-center gap-1.5 whitespace-nowrap">
+              <i data-lucide="user-plus" class="w-4 h-4 shrink-0"></i>
+              <span>Sertai Komuniti</span>
+            </button>
+          </div>
         </nav>
 
         <!-- Butang Menu Mudah Alih -->
