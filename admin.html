@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel Admin - PERISAI UUM</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; background: #f4f6f8; }
+    .card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+    input, textarea, button { width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box; }
+    button { background: #0056b3; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    button:hover { background: #004494; }
+    .btn-logout { background: #dc3545; width: auto; float: right; padding: 6px 12px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- BAHAGIAN LOGIN -->
+  <div id="login-section" class="card">
+    <h2>Log Masuk Admin PERISAI UUM</h2>
+    <input type="email" id="email" placeholder="Emel Admin" required>
+    <input type="password" id="password" placeholder="Kata Laluan" required>
+    <button onclick="login()">Log Masuk</button>
+    <p id="login-error" style="color: red;"></p>
+  </div>
+
+  <!-- BAHAGIAN PANEL ADMIN -->
+  <div id="admin-section" class="card hidden">
+    <button class="btn-logout" onclick="logout()">Log Keluar</button>
+    <h2>Panel Kawalan Kandungan</h2>
+    <p>Sunting kandungan JSON di bawah dan klik Simpan untuk kemas kini laman web serta-merta.</p>
+    
+    <label><strong>Data Kandungan (Format JSON dari cms-data.json):</strong></label>
+    <textarea id="cms-editor" rows="18" placeholder="Memuatkan data..."></textarea>
+    
+    <button onclick="saveData()">Simpan Perubahan</button>
+    <p id="save-status" style="color: green; font-weight: bold;"></p>
+  </div>
+
+  <!-- FIREBASE SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    // GANTIKAN DENGAN KONFIGURASI FIREBASE ANDA
+    const firebaseConfig = {
+      apiKey: "API_KEY_ANDA",
+      authDomain: "PROJEK_ANDA.firebaseapp.com",
+      projectId: "PROJEK_ANDA",
+      storageBucket: "PROJEK_ANDA.appspot.com",
+      messagingSenderId: "NOMBOR_ANDA",
+      appId: "APP_ID_ANDA"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const docRef = doc(db, "tetapan", "cms_data");
+
+    // Pantau status log masuk
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        document.getElementById("login-section").classList.add("hidden");
+        document.getElementById("admin-section").classList.remove("hidden");
+        loadData();
+      } else {
+        document.getElementById("login-section").classList.remove("hidden");
+        document.getElementById("admin-section").classList.add("hidden");
+      }
+    });
+
+    // Fungsi Log Masuk
+    window.login = async () => {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        document.getElementById("login-error").innerText = "";
+      } catch (error) {
+        document.getElementById("login-error").innerText = "Gagal log masuk: Emel atau kata laluan salah.";
+      }
+    };
+
+    // Fungsi Log Keluar
+    window.logout = () => signOut(auth);
+
+    // Muat turun data sedia ada dari Firestore
+    async function loadData() {
+      const docSnap = await getDoc(docRef);
+      if (docSnap.exists()) {
+        document.getElementById("cms-editor").value = JSON.stringify(docSnap.data(), null, 2);
+      } else {
+        document.getElementById("cms-editor").value = "{\n  \"tajuk\": \"Laman Web Rasmi PERISAI UUM\"\n}";
+      }
+    }
+
+    // Simpan perubahan ke Firestore
+    window.saveData = async () => {
+      try {
+        const rawText = document.getElementById("cms-editor").value;
+        const parsedData = JSON.parse(rawText); // Pastikan format JSON sah
+        await setDoc(docRef, parsedData);
+        document.getElementById("save-status").innerText = "Berjaya disimpan! Laman web telah dikemas kini.";
+        setTimeout(() => document.getElementById("save-status").innerText = "", 4000);
+      } catch (e) {
+        alert("Ralat: Format JSON tidak sah atau gagal menyimpan. Sila semak tanda koma dan kurungan.");
+      }
+    };
+  </script>
+</body>
+</html>
