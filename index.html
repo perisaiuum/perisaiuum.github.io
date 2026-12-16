@@ -1081,7 +1081,10 @@ const CONFIG = {
   // Kosongkan ('') jika tidak mahu notifikasi.
   EMEL_NOTIFIKASI: 'perisai@gw.uum.edu.my',
   MAX_PANJANG: 1000,              // had aksara setiap medan (elak spam / data pelik)
-  TAHUN_PENUBUHAN: 2024,          // lajur "Yuran &lt;tahun&gt;" bermula dari tahun ini hingga tahun semasa
+  // Tahun pertama lajur "Yuran &lt;tahun&gt;". Belum dipastikan: 2024 = rekod ahli terawal diketahui.
+  // Boleh ditukar bila-bila masa (cth. 2019), kemudian Run sediakanSheet: lajur tahun lebih
+  // awal ditambah pada kedudukan yang betul tanpa menjejaskan data sedia ada.
+  TAHUN_PENUBUHAN: 2024,
   AWALAN_NO_AHLI: 'PERISAI-',     // contoh: PERISAI-001
   DIGIT_NO_AHLI: 3,
   NAMA_FOLDER_BORANG: 'PERISAI UUM - Borang Keahlian', // folder Google Drive (peribadi) untuk fail borang
@@ -1422,13 +1425,27 @@ function pastikanStruktur_(sheet) {
   const tahunBaharu = [];
   SHEETS.Pendaftaran_Ahli.concat(lajurYuran_()).forEach(function (tajuk) {
     if (p[tajuk]) return;
-    const lajur = sheet.getLastColumn() + 1;
-    if (lajur &gt; sheet.getMaxColumns()) sheet.insertColumnAfter(sheet.getMaxColumns());
+    // Lajur yuran tahun lebih awal (jika TAHUN_PENUBUHAN diubah ke belakang)
+    // dimasukkan sebelum lajur yuran sedia ada supaya tahun kekal tersusun.
+    let lajur = 0;
+    const m = tajuk.match(/^Yuran (\d{4})$/);
+    if (m) {
+      Object.keys(p).forEach(function (k) {
+        const mk = k.match(/^Yuran (\d{4})$/);
+        if (mk &amp;&amp; Number(mk[1]) &gt; Number(m[1]) &amp;&amp; (!lajur || p[k] &lt; lajur)) lajur = p[k];
+      });
+    }
+    if (lajur) {
+      sheet.insertColumnBefore(lajur);
+    } else {
+      lajur = sheet.getLastColumn() + 1;
+      if (lajur &gt; sheet.getMaxColumns()) sheet.insertColumnAfter(sheet.getMaxColumns());
+    }
     sheet.getRange(1, lajur).setValue(tajuk);
     sheet.getRange(2, lajur, Math.max(sheet.getMaxRows() - 1, 1), 1).setNumberFormat('@');
-    p[tajuk] = lajur;
+    p = peta_(sheet);
     berubah = true;
-    if (/^Yuran \d{4}$/.test(tajuk)) tahunBaharu.push(tajuk);
+    if (m) tahunBaharu.push(tajuk);
   });
 
   if (berubah) {
@@ -1440,6 +1457,9 @@ function pastikanStruktur_(sheet) {
       tahunBaharu.forEach(function (tajuk) {
         const julat = sheet.getRange(2, p[tajuk], akhir - 1, 1);
         const sedia = julat.getValues();
+        // Tahun semasa: "Belum Bayar" untuk ahli Aktif. Tahun lampau yang baru
+        // ditambah dibiarkan kosong untuk diisi AJK ikut rekod sebenar.
+        if (tajuk !== 'Yuran ' + new Date().getFullYear()) return;
         julat.setValues(sedia.map(function (x, i) {
           if (String(x[0]).trim()) return x;
           return [String(status[i][0]).trim() === 'Tidak Aktif' ? '' : 'Belum Bayar'];
