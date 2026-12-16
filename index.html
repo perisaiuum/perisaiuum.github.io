@@ -1059,7 +1059,7 @@
               <li>Salin <strong>Web app URL</strong> yang diberikan dan tampal pada ruangan di atas, kemudian klik <strong>Terbit Terus ke GitHub</strong>.</li>
             </ol>
             <p class="text-[11px] text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-2.5 leading-relaxed">
-              <strong>Kemas kini skrip sedia ada:</strong> tampal kod baharu, Run <code>sediakanSheet</code> sekali (beri kebenaran Google Drive untuk muat naik borang), kemudian <strong>Deploy &gt; Manage deployments &gt; Edit &gt; Version: New version &gt; Deploy</strong> (URL kekal sama). Sheet lama akan ditambah lajur <em>No Keahlian</em>, <em>Status Keahlian</em>, <em>Borang Keahlian (Fail)</em> dan <em>Yuran &lt;tahun&gt;</em>. Menu <strong>PERISAI UUM</strong> dalam Sheets untuk susun ikut tarikh daftar dan ringkasan yuran.
+              <strong>Kemas kini skrip sedia ada:</strong> tampal kod baharu, Run <code>sediakanSheet</code> sekali (beri kebenaran Google Drive untuk muat naik borang), kemudian <strong>Deploy &gt; Manage deployments &gt; Edit &gt; Version: New version &gt; Deploy</strong> (URL kekal sama). Sheet lama akan ditambah lajur <em>No Keahlian</em>, <em>Status Keahlian</em>, <em>Borang Keahlian (Fail)</em> dan <em>Yuran &lt;tahun&gt;</em>. Menu <strong>PERISAI UUM</strong> dalam Sheets untuk susun ikut tarikh daftar, ringkasan yuran, dan <em>Senarai Susulan Yuran</em> untuk Bendahari. <strong>Status Keahlian kini automatik</strong>: Ahli Seumur Hidup = Ya &rarr; <em>Ahli Seumur Hidup</em>; Belum Bayar 3 tahun berturut-turut (termasuk tahun semasa) &rarr; <em>Tidak Aktif</em>; selain itu <em>Aktif</em>. Hanya <em>Bersara</em> dan <em>Meninggal Dunia</em> perlu ditetapkan sendiri.
             </p>
             <textarea id="apps-script-sample" readonly rows="10" class="w-full p-3 rounded-lg bg-slate-900 text-emerald-300 font-mono text-[11px] mt-2">/**
  * PERISAI UUM - Penerima borang laman web -&gt; Google Sheets
@@ -1089,7 +1089,14 @@ const CONFIG = {
   DIGIT_NO_AHLI: 3,
   NAMA_FOLDER_BORANG: 'PERISAI UUM - Borang Keahlian', // folder Google Drive (peribadi) untuk fail borang
   MAX_SAIZ_FAIL_MB: 5,
-  STATUS_KEAHLIAN: ['Aktif', 'Tidak Aktif', 'Bersara', 'Meninggal Dunia'],
+  // Status Keahlian dikira AUTOMATIK daripada lajur Yuran (lihat kiraStatus_):
+  //   Ahli Seumur Hidup = Ya              -&gt; "Ahli Seumur Hidup"
+  //   Belum Bayar 3 tahun berturut-turut  -&gt; "Tidak Aktif" (termasuk tahun semasa)
+  //   selain itu                          -&gt; "Aktif"
+  // "Bersara" dan "Meninggal Dunia" ditetapkan sendiri oleh AJK dan tidak ditukar skrip.
+  TAHUN_TERTUNGGAK_TIDAK_AKTIF: 3,
+  STATUS_KEAHLIAN: ['Aktif', 'Tidak Aktif', 'Ahli Seumur Hidup', 'Bersara', 'Meninggal Dunia'],
+  STATUS_MANUAL: ['Bersara', 'Meninggal Dunia'],
   SEUMUR_HIDUP: ['Ya', 'Tidak'],
   STATUS_YURAN: ['Dibayar', 'Belum Bayar', 'Dikecualikan', 'Tidak Berkaitan']
 };
@@ -1211,7 +1218,7 @@ function semakAhli_(noStafInput) {
         noStaf: String(ambil(r, H.NO_STAF) || '').replace(/^'/, '').trim(),
         ptj: ptj,
         tarikhDaftar: tarikhStr || (catatan.indexOf('2024') !== -1 ? 'Ahli PERISAI 2024' : 'Rekod Rasmi'),
-        status: String(ambil(r, H.STATUS) || '').trim() || 'Aktif',
+        status: kiraStatusBaris_(r, p).status,
         profilLengkap: Boolean(emel &amp;&amp; telefon &amp;&amp; ptj)
       }
     });
@@ -1472,7 +1479,8 @@ function pastikanStruktur_(sheet) {
           if (String(x[0]).trim()) return x;
           const st = String(status[i][0]).trim();
           if (seumurNilai[i] === 'Ya') return ['Dikecualikan'];
-          return [(st === 'Tidak Aktif' || st === 'Meninggal Dunia') ? '' : 'Belum Bayar'];
+          // Ahli Tidak Aktif tetap "Belum Bayar" supaya tunggakan terus dikira.
+          return [CONFIG.STATUS_MANUAL.indexOf(st) !== -1 ? 'Tidak Berkaitan' : 'Belum Bayar'];
         }));
       });
     }
@@ -1503,6 +1511,7 @@ function pasangPengesahan_(sheet, p) {
       .requireValueInList(CONFIG.STATUS_KEAHLIAN, true).setAllowInvalid(false).build());
     warna(julat, 'Aktif', '#D1FAE5', '#065F46');
     warna(julat, 'Tidak Aktif', '#E5E7EB', '#374151');
+    warna(julat, 'Ahli Seumur Hidup', '#EDE9FE', '#5B21B6');
     warna(julat, 'Bersara', '#FEF3C7', '#92400E');
     warna(julat, 'Meninggal Dunia', '#E5E7EB', '#374151');
   }
@@ -1596,8 +1605,140 @@ function onOpen() {
     .addSeparator()
     .addItem('Tambah lajur Yuran tahun semasa / naik taraf sheet', 'sediakanSheet')
     .addItem('Ringkasan Yuran &amp; Status', 'ringkasanYuran')
+    .addSeparator()
+    .addItem('Kemas kini Status Keahlian ikut yuran', 'kemasKiniStatus')
+    .addItem('Senarai Susulan Yuran (Bendahari)', 'senaraiSusulanYuran')
     .addToUi();
-  try { pastikanStruktur_(dapatkanSheet_('Pendaftaran_Ahli')); } catch (err) { console.warn(err); }
+  try {
+    const sheet = dapatkanSheet_('Pendaftaran_Ahli');
+    kemasKiniStatus_(sheet, pastikanStruktur_(sheet));
+  } catch (err) { console.warn(err); }
+}
+
+// Simple trigger: kira semula status baris yang diubah (lajur Yuran / Seumur Hidup / Status).
+function onEdit(e) {
+  try {
+    if (!e || !e.range) return;
+    const sheet = e.range.getSheet();
+    if (sheet.getName() !== 'Pendaftaran_Ahli' || e.range.getLastRow() &lt; 2) return;
+    const p = peta_(sheet);
+    if (!p[H.STATUS]) return;
+    const lajurBerkaitan = [H.SEUMUR, H.STATUS].concat(lajurYuran_())
+      .map(function (h) { return p[h]; }).filter(Boolean);
+    const c1 = e.range.getColumn(), c2 = e.range.getLastColumn();
+    if (!lajurBerkaitan.some(function (c) { return c &gt;= c1 &amp;&amp; c &lt;= c2; })) return;
+    const r1 = Math.max(2, e.range.getRow());
+    kemasKiniStatus_(sheet, p, r1, e.range.getLastRow() - r1 + 1);
+  } catch (err) { console.warn(err); }
+}
+
+/* ------------------- Status Keahlian automatik (yuran) ----------------- */
+
+// Peraturan status. yuran = { 2024: 'Dibayar', 2025: 'Belum Bayar', ... }
+function kiraStatus_(statusSemasa, seumurHidup, yuran, tahunIni) {
+  const st = String(statusSemasa || '').trim();
+  if (st === 'Meninggal Dunia') return { status: st, tertunggak: [] };
+  if (String(seumurHidup || '').trim() === 'Ya') return { status: 'Ahli Seumur Hidup', tertunggak: [] };
+
+  // Tahun "Belum Bayar" berturut-turut, dikira ke belakang dari tahun semasa.
+  // Dibayar / Dikecualikan / Tidak Berkaitan / kosong memutuskan kiraan.
+  const tertunggak = [];
+  for (let t = tahunIni; t &gt;= CONFIG.TAHUN_PENUBUHAN; t--) {
+    if (String(yuran[t] || '').trim() !== 'Belum Bayar') break;
+    tertunggak.unshift(t);
+  }
+  if (st === 'Bersara') return { status: st, tertunggak: tertunggak };
+  return {
+    status: tertunggak.length &gt;= CONFIG.TAHUN_TERTUNGGAK_TIDAK_AKTIF ? 'Tidak Aktif' : 'Aktif',
+    tertunggak: tertunggak
+  };
+}
+
+function kiraStatusBaris_(r, p) {
+  const ambil = function (h) { return p[h] ? r[p[h] - 1] : ''; };
+  const yuran = {};
+  lajurYuran_().forEach(function (tajuk) { yuran[Number(tajuk.slice(6))] = ambil(tajuk); });
+  return kiraStatus_(ambil(H.STATUS), ambil(H.SEUMUR), yuran, new Date().getFullYear());
+}
+
+// Tulis status dikira ke lajur Status Keahlian. Pulang bilangan baris yang berubah.
+function kemasKiniStatus_(sheet, p, barisMula, bil) {
+  const akhir = sheet.getLastRow();
+  if (akhir &lt; 2 || !p[H.STATUS]) return 0;
+  barisMula = barisMula || 2;
+  bil = Math.min(bil || (akhir - 1), akhir - barisMula + 1);
+  if (bil &lt; 1) return 0;
+  const rows = sheet.getRange(barisMula, 1, bil, sheet.getLastColumn()).getValues();
+  const julatStatus = sheet.getRange(barisMula, p[H.STATUS], bil, 1);
+  const lama = julatStatus.getValues();
+  let berubah = 0;
+  const baharu = rows.map(function (r, i) {
+    const kosong = !String(r[p[H.NAMA] - 1]).trim() &amp;&amp; !String(r[p[H.NO_STAF] - 1]).trim();
+    if (kosong) return lama[i];
+    const st = kiraStatusBaris_(r, p).status;
+    if (st !== String(lama[i][0]).trim()) berubah++;
+    return [st];
+  });
+  if (berubah) julatStatus.setValues(baharu);
+  return berubah;
+}
+
+function kemasKiniStatus() {
+  const sheet = dapatkanSheet_('Pendaftaran_Ahli');
+  const n = kemasKiniStatus_(sheet, pastikanStruktur_(sheet));
+  SpreadsheetApp.getActiveSpreadsheet().toast(n + ' status keahlian dikemas kini.', 'PERISAI UUM');
+}
+
+// Sheet "Susulan_Yuran": semua ahli yang ada yuran "Belum Bayar" (mana-mana tahun),
+// paling banyak tunggakan di atas, untuk tindakan Bendahari.
+function senaraiSusulanYuran() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = dapatkanSheet_('Pendaftaran_Ahli');
+  const p = pastikanStruktur_(sheet);
+  kemasKiniStatus_(sheet, p);
+  const julat = julatData_(sheet);
+  const tahunIni = new Date().getFullYear();
+  const tajuk = ['No Keahlian', 'Nama Staf', 'No Staf', 'PTJ', 'E-mel', 'No Telefon',
+    'Tahun Belum Bayar', 'Bil. Tahun Tertunggak', 'Status Keahlian', 'Tindakan / Catatan Bendahari'];
+  const senarai = [];
+  if (julat) {
+    julat.getValues().forEach(function (r) {
+      const ambil = function (h) { return p[h] ? r[p[h] - 1] : ''; };
+      if (!String(ambil(H.NAMA)).trim() &amp;&amp; !String(ambil(H.NO_STAF)).trim()) return;
+      const k = kiraStatusBaris_(r, p);
+      if (k.status === 'Meninggal Dunia' || k.status === 'Ahli Seumur Hidup') return;
+      const belum = lajurYuran_().filter(function (t) { return String(ambil(t)).trim() === 'Belum Bayar'; })
+        .map(function (t) { return t.slice(6); });
+      if (!belum.length) return;
+      senarai.push([ambil(H.NO_AHLI), ambil(H.NAMA), String(ambil(H.NO_STAF)).replace(/^'/, ''),
+        ambil(H.PTJ), ambil(H.EMEL), ambil(H.TELEFON), belum.join(', '),
+        belum.length, k.status, '']);
+    });
+  }
+  senarai.sort(function (a, b) { return b[7] - a[7] || String(a[0]).localeCompare(String(b[0])); });
+
+  // Kekalkan catatan Bendahari sedia ada (ikut No Staf) bila senarai dijana semula.
+  let susulan = ss.getSheetByName('Susulan_Yuran');
+  const catatanLama = {};
+  if (susulan &amp;&amp; susulan.getLastRow() &gt; 1) {
+    susulan.getRange(2, 1, susulan.getLastRow() - 1, tajuk.length).getValues().forEach(function (r) {
+      if (String(r[9]).trim()) catatanLama[normal_(r[2])] = r[9];
+    });
+  }
+  if (!susulan) susulan = ss.insertSheet('Susulan_Yuran');
+  susulan.clear();
+  susulan.getRange(1, 1, 1, tajuk.length).setValues([tajuk])
+    .setFontWeight('bold').setBackground('#0F2347').setFontColor('#FFFFFF');
+  susulan.setFrozenRows(1);
+  if (senarai.length) {
+    senarai.forEach(function (r) { r[9] = catatanLama[normal_(r[2])] || ''; });
+    susulan.getRange(2, 1, senarai.length, tajuk.length).setNumberFormat('@').setValues(senarai);
+    susulan.getRange(2, 8, senarai.length, 1).setNumberFormat('0').setHorizontalAlignment('center');
+  }
+  susulan.autoResizeColumns(1, tajuk.length);
+  ss.setActiveSheet(susulan);
+  ss.toast(senarai.length + ' ahli ada tunggakan yuran (sehingga ' + tahunIni + '). Dijana ' +
+    Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'dd/MM/yyyy HH:mm') + '.', 'Susulan Yuran');
 }
 
 function susun_(tajuk, menaik) {
@@ -1660,6 +1801,7 @@ function nomborSemulaIkutTarikh() {
 function ringkasanYuran() {
   const sheet = dapatkanSheet_('Pendaftaran_Ahli');
   const p = pastikanStruktur_(sheet);
+  kemasKiniStatus_(sheet, p);
   const julat = julatData_(sheet);
   if (!julat) { SpreadsheetApp.getUi().alert('Tiada rekod ahli.'); return; }
   const rows = julat.getValues();
@@ -1795,6 +1937,7 @@ function sediakanSheet() {
   const p = pastikanStruktur_(sheet);
   pasangPengesahan_(sheet, p);
   isiNoKeahlianKosong_(sheet, p);
+  kemasKiniStatus_(sheet, p);
   folderBorang_(); // cetus kebenaran Drive &amp; cipta folder borang
   if (CONFIG.EMEL_NOTIFIKASI) MailApp.getRemainingDailyQuota(); // cetus kebenaran e-mel
 }</textarea>
