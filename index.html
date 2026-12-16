@@ -1089,7 +1089,8 @@ const CONFIG = {
   DIGIT_NO_AHLI: 3,
   NAMA_FOLDER_BORANG: 'PERISAI UUM - Borang Keahlian', // folder Google Drive (peribadi) untuk fail borang
   MAX_SAIZ_FAIL_MB: 5,
-  STATUS_KEAHLIAN: ['Aktif', 'Tidak Aktif'],
+  STATUS_KEAHLIAN: ['Aktif', 'Tidak Aktif', 'Bersara', 'Meninggal Dunia'],
+  SEUMUR_HIDUP: ['Ya', 'Tidak'],
   STATUS_YURAN: ['Dibayar', 'Belum Bayar', 'Dikecualikan', 'Tidak Berkaitan']
 };
 
@@ -1107,13 +1108,16 @@ const H = {
   PDPA: 'Persetujuan PDPA',
   SEMAKAN: 'Status Semakan AJK',
   STATUS: 'Status Keahlian',
-  BORANG: 'Borang Keahlian (Fail)'
+  BORANG: 'Borang Keahlian (Fail)',
+  SEUMUR: 'Ahli Seumur Hidup',
+  JAWATAN: 'Jawatan AJK'
 };
 
 const SHEETS = {
   Pendaftaran_Ahli: [
     H.NO_AHLI, H.TARIKH, H.NAMA, H.NO_STAF, H.EMEL, H.TELEFON, H.PTJ,
-    H.KATEGORI, H.OKU, H.CATATAN, H.PDPA, H.SEMAKAN, H.STATUS, H.BORANG
+    H.KATEGORI, H.OKU, H.CATATAN, H.PDPA, H.SEMAKAN, H.STATUS, H.BORANG,
+    H.SEUMUR, H.JAWATAN
   ],
   Pertanyaan_Pelawat: [
     'Tarikh/Masa', 'Nama', 'No Telefon', 'PTJ', 'Soalan / Perkara', 'Status Jawapan'
@@ -1293,6 +1297,7 @@ function simpanAhli_(d) {
   nilai[H.PDPA] = 'Ya';
   nilai[H.SEMAKAN] = 'Baharu';
   nilai[H.STATUS] = 'Aktif';
+  nilai[H.SEUMUR] = 'Tidak';
   for (let t = CONFIG.TAHUN_PENUBUHAN; t &lt;= tahunIni; t++) {
     nilai['Yuran ' + t] = t &lt; tahunIni ? 'Tidak Berkaitan' : 'Belum Bayar';
   }
@@ -1454,6 +1459,9 @@ function pastikanStruktur_(sheet) {
     const akhir = sheet.getLastRow();
     if (akhir &gt; 1 &amp;&amp; tahunBaharu.length &amp;&amp; p[H.STATUS]) {
       const status = sheet.getRange(2, p[H.STATUS], akhir - 1, 1).getValues();
+      const seumurNilai = p[H.SEUMUR]
+        ? sheet.getRange(2, p[H.SEUMUR], akhir - 1, 1).getValues().map(function (x) { return String(x[0]).trim(); })
+        : [];
       tahunBaharu.forEach(function (tajuk) {
         const julat = sheet.getRange(2, p[tajuk], akhir - 1, 1);
         const sedia = julat.getValues();
@@ -1462,7 +1470,9 @@ function pastikanStruktur_(sheet) {
         if (tajuk !== 'Yuran ' + new Date().getFullYear()) return;
         julat.setValues(sedia.map(function (x, i) {
           if (String(x[0]).trim()) return x;
-          return [String(status[i][0]).trim() === 'Tidak Aktif' ? '' : 'Belum Bayar'];
+          const st = String(status[i][0]).trim();
+          if (seumurNilai[i] === 'Ya') return ['Dikecualikan'];
+          return [(st === 'Tidak Aktif' || st === 'Meninggal Dunia') ? '' : 'Belum Bayar'];
         }));
       });
     }
@@ -1493,6 +1503,14 @@ function pasangPengesahan_(sheet, p) {
       .requireValueInList(CONFIG.STATUS_KEAHLIAN, true).setAllowInvalid(false).build());
     warna(julat, 'Aktif', '#D1FAE5', '#065F46');
     warna(julat, 'Tidak Aktif', '#E5E7EB', '#374151');
+    warna(julat, 'Bersara', '#FEF3C7', '#92400E');
+    warna(julat, 'Meninggal Dunia', '#E5E7EB', '#374151');
+  }
+  if (p[H.SEUMUR]) {
+    const julat = sheet.getRange(2, p[H.SEUMUR], n, 1);
+    julat.setDataValidation(SpreadsheetApp.newDataValidation()
+      .requireValueInList(CONFIG.SEUMUR_HIDUP, true).setAllowInvalid(false).build());
+    warna(julat, 'Ya', '#EDE9FE', '#5B21B6');
   }
   lajurYuran_().forEach(function (tajuk) {
     if (!p[tajuk]) return;
@@ -1645,12 +1663,16 @@ function ringkasanYuran() {
   const julat = julatData_(sheet);
   if (!julat) { SpreadsheetApp.getUi().alert('Tiada rekod ahli.'); return; }
   const rows = julat.getValues();
-  let aktif = 0, tidakAktif = 0;
+  const kiraStatus = {};
+  let seumur = 0;
   rows.forEach(function (r) {
     if (!String(r[p[H.NAMA] - 1]).trim() &amp;&amp; !String(r[p[H.NO_STAF] - 1]).trim()) return;
-    if (String(r[p[H.STATUS] - 1]).trim() === 'Tidak Aktif') tidakAktif++; else aktif++;
+    const st = String(r[p[H.STATUS] - 1]).trim() || 'Aktif';
+    kiraStatus[st] = (kiraStatus[st] || 0) + 1;
+    if (p[H.SEUMUR] &amp;&amp; String(r[p[H.SEUMUR] - 1]).trim() === 'Ya') seumur++;
   });
-  const baris = ['Ahli Aktif: ' + aktif, 'Ahli Tidak Aktif: ' + tidakAktif, ''];
+  const baris = Object.keys(kiraStatus).map(function (k) { return k + ': ' + kiraStatus[k]; });
+  baris.push('Ahli Seumur Hidup: ' + seumur, '');
   lajurYuran_().forEach(function (tajuk) {
     const kira = {};
     rows.forEach(function (r) {

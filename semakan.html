@@ -255,7 +255,7 @@
       const noStaf = String(ahli.noStaf || '');
       const ptjText = ahli.ptj ? ahli.ptj : 'Universiti Utara Malaysia';
       const statusLabel = ahli.status || 'Aktif';
-      const tidakAktif = /tidak\s*aktif/i.test(statusLabel);
+      const tidakAktif = /tidak\s*aktif|meninggal/i.test(statusLabel);
       const tarikhLabel = ahli.tarikhDaftar || 'Rekod Rasmi PERISAI';
       const profilHint = !ahli.profilLengkap
         ? '<div class="rounded-xl border border-amber-200 bg-amber-50/80 p-4 flex items-start gap-3">' +
