@@ -588,6 +588,12 @@
         <img src="Logo Perisai.png" alt="Logo PERISAI" class="w-8 h-8 object-contain bg-white rounded-lg p-1" onerror="this.style.display='none'" />
         <span class="text-sm font-bold text-white">PERISAI UUM</span>
       </div>
+      <p id="visitor-counter" class="hidden text-xs flex items-center gap-1.5" aria-live="polite">
+        <i data-lucide="eye" class="w-3.5 h-3.5 text-slate-500"></i>
+        <span><strong id="visitor-total" class="text-white font-bold">0</strong> pelawat</span>
+        <span class="text-slate-600">&bull;</span>
+        <span><strong id="visitor-today" class="text-white font-bold">0</strong> hari ini</span>
+      </p>
       <p class="text-xs text-center sm:text-right">
         &copy; <span id="year"></span> Persatuan Staf UUM Yang Mempunyai Anak-Anak Istimewa, Universiti Utara Malaysia. Hak Cipta Terpelihara.
       </p>
@@ -1131,6 +1137,10 @@ const SHEETS = {
   ],
   Statistik_Laman: [
     'Kunci', 'Label Paparan', 'Nilai', 'Sumber / Catatan'
+  ],
+  // Satu baris sehari: bilangan pelawat (satu pelayar dikira sekali sehari).
+  Statistik_Pelawat: [
+    'Tarikh', 'Pelawat'
   ]
 };
 
@@ -1174,10 +1184,70 @@ function doGet(e) {
   if (params.aksi === 'semak') {
     return semakAhli_(params.no_staf || params.check_no || '');
   }
+  if (params.aksi === 'pelawat') {
+    return balas_(true, 'Statistik pelawat.', { pelawat: bacaPelawat_(30) });
+  }
+  // Laman utama memanggil ?aksi=statistik&amp;lawat=1 sekali sehari bagi setiap pelayar.
+  if (params.lawat === '1') catatLawatan_();
   return balas_(true, 'Pelayan borang PERISAI UUM aktif.', {
     jumlahAhli: kiraAhli_(),
-    statistik: bacaStatistik_()
+    statistik: bacaStatistik_(),
+    pelawat: bacaPelawat_(0)
   });
+}
+
+/* --------------------------- Kaunter pelawat --------------------------- */
+
+function tarikhHariIni_() {
+  return Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'yyyy-MM-dd');
+}
+
+function teksTarikh_(v) {
+  return v instanceof Date ? Utilities.formatDate(v, 'Asia/Kuala_Lumpur', 'yyyy-MM-dd') : String(v || '').trim();
+}
+
+// Tambah 1 pada baris hari ini dalam sheet Statistik_Pelawat.
+function catatLawatan_() {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return; // sibuk: langkau, jangan lambatkan laman
+  try {
+    const sheet = dapatkanSheet_('Statistik_Pelawat');
+    const hariIni = tarikhHariIni_();
+    const akhir = sheet.getLastRow();
+    if (akhir &gt; 1 &amp;&amp; teksTarikh_(sheet.getRange(akhir, 1).getValue()) === hariIni) {
+      const sel = sheet.getRange(akhir, 2);
+      sel.setValue((Number(sel.getValue()) || 0) + 1);
+    } else {
+      sheet.getRange(akhir + 1, 1, 1, 2).setNumberFormats([['@', '0']]).setValues([[hariIni, 1]]);
+    }
+  } catch (err) {
+    console.warn(err);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// { jumlah, hariIni, harian: [{ tarikh, pelawat }] } untuk `hari` hari terakhir (0 = tiada senarai).
+function bacaPelawat_(hari) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName('Statistik_Pelawat');
+  const hasil = { jumlah: 0, hariIni: 0, harian: [] };
+  if (!sheet || sheet.getLastRow() &lt; 2) return hasil;
+  const hariIni = tarikhHariIni_();
+  const peta = {};
+  sheet.getRange(2, 1, sheet.getLastRow() - 1, 2).getValues().forEach(function (r) {
+    const t = teksTarikh_(r[0]);
+    const n = Number(r[1]) || 0;
+    if (!t) return;
+    hasil.jumlah += n;
+    peta[t] = (peta[t] || 0) + n;
+  });
+  hasil.hariIni = peta[hariIni] || 0;
+  for (let i = hari - 1; i &gt;= 0; i--) {
+    const t = Utilities.formatDate(new Date(Date.now() - i * 86400000), 'Asia/Kuala_Lumpur', 'yyyy-MM-dd');
+    hasil.harian.push({ tarikh: t, pelawat: peta[t] || 0 });
+  }
+  return hasil;
 }
 
 // Semakan status keahlian mengikut No. Staf (hanya pulang maklumat asas patuh PDPA).
@@ -2463,18 +2533,44 @@ function sediakanSheet() {
       applyLiveStatsToDom({ ahli_staf: { value: String(Math.floor(count)), label: '' } });
     }
 
+    // Kaunter pelawat: setiap pelayar dikira sekali sehari (waktu Malaysia).
+    // Pentadbir yang log masuk dan pelayar automatik tidak dikira.
+    function tarikhLawatanHariIni() {
+      try { return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kuala_Lumpur' }); }
+      catch (e) { return new Date().toISOString().slice(0, 10); }
+    }
+    function perluKiraLawatan() {
+      try {
+        if (navigator.webdriver) return false;
+        if (sessionStorage.getItem('perisai_admin_session')) return false;
+        return localStorage.getItem('perisai_lawat') !== tarikhLawatanHariIni();
+      } catch (e) { return false; }
+    }
+    function renderVisitorCounter(p) {
+      if (!p || typeof p.jumlah !== 'number' || p.jumlah < 1) return;
+      const fmt = function(n) { return Number(n || 0).toLocaleString('ms-MY'); };
+      document.getElementById('visitor-total').textContent = fmt(p.jumlah);
+      document.getElementById('visitor-today').textContent = fmt(p.hariIni);
+      document.getElementById('visitor-counter').classList.remove('hidden');
+    }
+
     async function syncMemberCountFromSheet() {
       const url = siteData.gsheetUrl;
       if (!url) return;
       try {
         const sep = url.indexOf('?') === -1 ? '?' : '&';
-        const res = await fetch(url + sep + 'aksi=statistik&t=' + Date.now(), {
+        const kira = perluKiraLawatan();
+        const res = await fetch(url + sep + 'aksi=statistik' + (kira ? '&lawat=1' : '') + '&t=' + Date.now(), {
           method: 'GET',
           redirect: 'follow'
         });
         if (!res.ok) return;
         const data = await res.json();
         if (data && data.ok) {
+          if (data.pelawat) {
+            if (kira) { try { localStorage.setItem('perisai_lawat', tarikhLawatanHariIni()); } catch (e) {} }
+            renderVisitorCounter(data.pelawat);
+          }
           if (data.statistik && typeof data.statistik === 'object') {
             applyLiveStatsToDom(data.statistik);
           } else if (typeof data.jumlahAhli === 'number') {

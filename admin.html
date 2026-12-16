@@ -132,6 +132,17 @@
         </div>
       </section>
 
+      <!-- Pelawat Laman -->
+      <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-extrabold text-sm text-perisai-navy flex items-center gap-2"><i data-lucide="eye" class="w-4 h-4 text-perisai-teal"></i> Pelawat Laman</h3>
+          <span class="text-[11px] text-slate-400">Satu pelayar dikira sekali sehari · waktu Malaysia</span>
+        </div>
+        <div id="visitor-body" class="p-5">
+          <p class="text-xs text-slate-400">Memuatkan…</p>
+        </div>
+      </section>
+
       <!-- Tindakan Pantas -->
       <section class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <a href="./#admin" class="group bg-perisai-navy text-white rounded-2xl p-4 hover:opacity-95 transition">
@@ -374,6 +385,7 @@
           if (data.theme.secondary) r.setProperty('--color-secondary', data.theme.secondary);
           if (data.theme.accent) r.setProperty('--color-accent', data.theme.accent);
         }
+        loadVisitors(data.gsheetUrl);
         const ann = data.announcements || [];
         const used = {};
         const items = ann.map(function(item, i) {
@@ -411,6 +423,55 @@
         }).join('');
       } catch (err) {
         $('commit-list').innerHTML = '<li class="px-5 py-4 text-xs text-slate-400">Aktiviti GitHub tidak dapat dimuatkan (' + escapeHtml(err.message) + ').</li>';
+      }
+    }
+
+    // =================================================================
+    // PELAWAT LAMAN (Apps Script ?aksi=pelawat)
+    // =================================================================
+    function fmtNum(n) { return Number(n || 0).toLocaleString('ms-MY'); }
+
+    async function loadVisitors(gsheetUrl) {
+      const box = $('visitor-body');
+      if (!gsheetUrl) { box.innerHTML = '<p class="text-xs text-slate-400">URL Google Apps Script belum ditetapkan.</p>'; return; }
+      try {
+        const sep = gsheetUrl.indexOf('?') === -1 ? '?' : '&';
+        const res = await fetch(gsheetUrl + sep + 'aksi=pelawat&t=' + Date.now(), { redirect: 'follow' });
+        const data = await res.json();
+        const p = data && data.pelawat;
+        if (!p || !Array.isArray(p.harian)) {
+          box.innerHTML = '<p class="text-xs text-amber-700">Kaunter pelawat belum aktif: kemas kini kod Apps Script dan Deploy &gt; Manage deployments &gt; New version.</p>';
+          return;
+        }
+        const harian = p.harian;
+        const jumlah30 = harian.reduce(function(a, d) { return a + d.pelawat; }, 0);
+        const maks = Math.max(1, Math.max.apply(null, harian.map(function(d) { return d.pelawat; })));
+        const bars = harian.map(function(d) {
+          const h = d.pelawat ? Math.max(3, Math.round(d.pelawat / maks * 100)) : 0;
+          const label = fmtDate(d.tarikh) + ': ' + fmtNum(d.pelawat) + ' pelawat';
+          return '<div class="vbar group relative flex-1 h-full flex items-end" tabindex="0" aria-label="' + escapeHtml(label) + '">' +
+            '<div class="w-full rounded-t bg-perisai-teal opacity-80 group-hover:opacity-100 group-focus:opacity-100" style="height:' + h + '%"></div>' +
+            '<div class="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 hidden group-hover:block group-focus:block whitespace-nowrap rounded-lg bg-slate-900 text-white text-[11px] font-semibold px-2 py-1 shadow z-10">' + escapeHtml(label) + '</div>' +
+          '</div>';
+        }).join('');
+        const rows = harian.slice().reverse().map(function(d) {
+          return '<tr><td class="py-1 pr-4">' + escapeHtml(fmtDate(d.tarikh)) + '</td><td class="py-1 text-right font-semibold tabular-nums">' + fmtNum(d.pelawat) + '</td></tr>';
+        }).join('');
+        box.innerHTML =
+          '<div class="grid grid-cols-3 gap-3 mb-5">' +
+            '<div><p class="text-[11px] font-bold text-slate-500">Jumlah keseluruhan</p><p class="text-2xl font-extrabold text-perisai-navy tabular-nums">' + fmtNum(p.jumlah) + '</p></div>' +
+            '<div><p class="text-[11px] font-bold text-slate-500">Hari ini</p><p class="text-2xl font-extrabold text-perisai-navy tabular-nums">' + fmtNum(p.hariIni) + '</p></div>' +
+            '<div><p class="text-[11px] font-bold text-slate-500">30 hari terakhir</p><p class="text-2xl font-extrabold text-perisai-navy tabular-nums">' + fmtNum(jumlah30) + '</p></div>' +
+          '</div>' +
+          '<div class="relative">' +
+            '<div class="flex items-end gap-[2px] h-28 border-b border-slate-200" role="img" aria-label="Pelawat harian 30 hari terakhir, maksimum ' + fmtNum(maks) + ' sehari">' + bars + '</div>' +
+            '<div class="flex justify-between text-[10px] text-slate-400 mt-1"><span>' + escapeHtml(fmtDate(harian[0].tarikh)) + '</span><span>Hari ini</span></div>' +
+          '</div>' +
+          '<details class="mt-3 text-xs text-slate-600"><summary class="cursor-pointer font-bold text-perisai-teal">Lihat jadual harian</summary>' +
+            '<table class="mt-2 w-full max-w-xs"><thead><tr class="text-slate-400"><th class="text-left font-semibold py-1">Tarikh</th><th class="text-right font-semibold py-1">Pelawat</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+          '</details>';
+      } catch (err) {
+        box.innerHTML = '<p class="text-xs text-slate-400">Statistik pelawat tidak dapat dimuatkan (' + escapeHtml(err.message) + ').</p>';
       }
     }
 
