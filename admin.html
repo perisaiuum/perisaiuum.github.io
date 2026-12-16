@@ -1,113 +1,518 @@
 <!DOCTYPE html>
 <html lang="ms">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel Admin - PERISAI UUM</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Panel Admin | PERISAI UUM</title>
+  <link rel="icon" type="image/png" href="Logo Perisai.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    body { font-family: sans-serif; max-width: 700px; margin: 40px auto; padding: 0 20px; background: #f4f6f8; }
-    .card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
-    input, textarea, button { width: 100%; padding: 10px; margin: 8px 0; box-sizing: border-box; }
-    button { background: #0056b3; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
-    button:hover { background: #004494; }
-    .btn-logout { background: #dc3545; width: auto; float: right; padding: 6px 12px; }
-    .hidden { display: none; }
+    :root {
+      --color-primary: #0F2347;
+      --color-secondary: #148F77;
+      --color-accent: #F59E0B;
+    }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .bg-perisai-navy { background-color: var(--color-primary); }
+    .text-perisai-navy { color: var(--color-primary); }
+    .bg-perisai-teal { background-color: var(--color-secondary); }
+    .text-perisai-teal { color: var(--color-secondary); }
+    .text-perisai-amber { color: var(--color-accent); }
+    .focus-teal:focus { outline: none; border-color: var(--color-secondary); box-shadow: 0 0 0 3px rgba(20,143,119,.15); }
+    .accent-bar { background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-accent)); }
   </style>
 </head>
-<body>
+<body class="bg-slate-100 min-h-screen text-slate-800">
 
-  <!-- BAHAGIAN LOGIN -->
-  <div id="login-section" class="card">
-    <h2>Log Masuk Admin PERISAI UUM</h2>
-    <input type="email" id="email" placeholder="Emel Admin" required>
-    <input type="password" id="password" placeholder="Kata Laluan" required>
-    <button onclick="login()">Log Masuk</button>
-    <p id="login-error" style="color: red;"></p>
+  <!-- ================================================================
+       SKRIN LOG MASUK
+       ================================================================ -->
+  <main id="login-view" class="hidden min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+      <div class="h-1.5 accent-bar"></div>
+      <form id="login-form" class="p-8 space-y-5" autocomplete="on">
+        <div class="text-center space-y-2">
+          <img src="Logo Perisai.png" alt="Logo PERISAI UUM" class="w-16 h-16 mx-auto object-contain" />
+          <h1 class="text-xl font-extrabold text-perisai-navy">Log Masuk Pentadbir</h1>
+          <p class="text-xs text-slate-500">Panel Admin Laman Web Rasmi PERISAI UUM</p>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="login-email" class="block text-xs font-bold text-slate-700">Emel</label>
+          <div class="relative">
+            <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="email" id="login-email" name="username" autocomplete="username" required placeholder="perisai@uum.edu.my"
+              class="focus-teal w-full pl-9 pr-3 py-2.5 rounded-xl border border-slate-300 text-sm" />
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="login-password" class="block text-xs font-bold text-slate-700">Kata Laluan</label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input type="password" id="login-password" name="password" autocomplete="current-password" required
+              class="focus-teal w-full pl-9 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm" />
+            <button type="button" id="toggle-password" class="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-700" aria-label="Tunjuk kata laluan">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <p id="login-error" class="hidden text-xs text-red-600 font-semibold bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+
+        <button type="submit" id="login-submit" class="w-full py-2.5 rounded-xl bg-perisai-navy text-white font-bold text-sm hover:opacity-95 transition flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-4 h-4"></i> <span>Log Masuk</span>
+        </button>
+
+        <p class="text-center text-[11px] text-slate-400">
+          <a href="./" class="hover:underline">← Kembali ke laman utama</a>
+        </p>
+      </form>
+    </div>
+  </main>
+
+  <!-- ================================================================
+       DASHBOARD ADMIN
+       ================================================================ -->
+  <div id="dash-view" class="hidden min-h-screen">
+    <header class="bg-perisai-navy text-white">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <img src="Logo Perisai.png" alt="" class="w-9 h-9 object-contain bg-white rounded-full p-0.5" />
+          <div class="min-w-0">
+            <p class="font-extrabold text-sm sm:text-base leading-tight">Dashboard Admin</p>
+            <p class="text-[11px] text-slate-300 truncate">PERISAI UUM</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <span class="hidden sm:flex items-center gap-1.5 text-xs text-slate-200">
+            <i data-lucide="user-round" class="w-4 h-4 text-perisai-amber"></i>
+            <span id="dash-user-email"></span>
+          </span>
+          <button id="logout-btn" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i> Log Keluar
+          </button>
+        </div>
+      </div>
+      <div class="h-1 accent-bar"></div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+      <section>
+        <h2 class="text-lg font-extrabold text-perisai-navy">Selamat datang, <span id="dash-user-name">Pentadbir</span></h2>
+        <p class="text-xs text-slate-500 mt-0.5">Sesi tamat secara automatik selepas 8 jam atau apabila tab pelayar ditutup.</p>
+      </section>
+
+      <!-- Statistik -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="flex items-center justify-between"><span class="text-xs font-bold text-slate-500">Artikel Harian</span><i data-lucide="newspaper" class="w-4 h-4 text-perisai-teal"></i></div>
+          <p id="stat-artikel" class="text-3xl font-extrabold text-perisai-navy mt-2">–</p>
+          <p id="stat-artikel-sub" class="text-[11px] text-slate-400 mt-0.5"></p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="flex items-center justify-between"><span class="text-xs font-bold text-slate-500">Pengumuman</span><i data-lucide="megaphone" class="w-4 h-4 text-perisai-teal"></i></div>
+          <p id="stat-pengumuman" class="text-3xl font-extrabold text-perisai-navy mt-2">–</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">hebahan bukan artikel</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="flex items-center justify-between"><span class="text-xs font-bold text-slate-500">Jawatankuasa</span><i data-lucide="users" class="w-4 h-4 text-perisai-teal"></i></div>
+          <p id="stat-ajk" class="text-3xl font-extrabold text-perisai-navy mt-2">–</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">ahli AJK dipaparkan</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="flex items-center justify-between"><span class="text-xs font-bold text-slate-500">Program</span><i data-lucide="calendar-days" class="w-4 h-4 text-perisai-teal"></i></div>
+          <p id="stat-program" class="text-3xl font-extrabold text-perisai-navy mt-2">–</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">program disenaraikan</p>
+        </div>
+      </section>
+
+      <!-- Tindakan Pantas -->
+      <section class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <a href="./#admin" class="group bg-perisai-navy text-white rounded-2xl p-4 hover:opacity-95 transition">
+          <i data-lucide="sliders" class="w-5 h-5 text-perisai-amber"></i>
+          <p class="font-bold text-sm mt-2">Urus Kandungan &amp; Tema</p>
+          <p class="text-[11px] text-slate-300 mt-0.5">Hero, program, AJK, hebahan, warna, terbit ke GitHub</p>
+        </a>
+        <a href="./" target="_blank" rel="noopener" class="bg-white rounded-2xl border border-slate-200 p-4 hover:border-slate-400 transition">
+          <i data-lucide="globe" class="w-5 h-5 text-perisai-teal"></i>
+          <p class="font-bold text-sm mt-2 text-perisai-navy">Lihat Laman Web</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Buka laman awam dalam tab baharu</p>
+        </a>
+        <a href="semakan.html" target="_blank" rel="noopener" class="bg-white rounded-2xl border border-slate-200 p-4 hover:border-slate-400 transition">
+          <i data-lucide="badge-check" class="w-5 h-5 text-perisai-teal"></i>
+          <p class="font-bold text-sm mt-2 text-perisai-navy">Semakan Keahlian</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Halaman semakan status ahli</p>
+        </a>
+        <button type="button" id="goto-security" class="text-left bg-white rounded-2xl border border-slate-200 p-4 hover:border-slate-400 transition">
+          <i data-lucide="shield-check" class="w-5 h-5 text-perisai-teal"></i>
+          <p class="font-bold text-sm mt-2 text-perisai-navy">Tukar Kata Laluan</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Keselamatan akaun pentadbir</p>
+        </button>
+      </section>
+
+      <div class="grid lg:grid-cols-2 gap-4 sm:gap-6">
+        <!-- Artikel Terkini -->
+        <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="font-extrabold text-sm text-perisai-navy flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 text-perisai-teal"></i> Terbitan Terkini</h3>
+            <span id="last-published" class="text-[11px] text-slate-400"></span>
+          </div>
+          <ul id="latest-list" class="divide-y divide-slate-100 text-sm">
+            <li class="px-5 py-4 text-xs text-slate-400">Memuatkan…</li>
+          </ul>
+        </section>
+
+        <!-- Aktiviti GitHub -->
+        <section class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+            <h3 class="font-extrabold text-sm text-perisai-navy flex items-center gap-2"><i data-lucide="git-commit-horizontal" class="w-4 h-4 text-perisai-teal"></i> Perubahan Terkini pada Laman</h3>
+            <a href="https://github.com/perisaiuum/perisaiuum.github.io/commits/main" target="_blank" rel="noopener" class="text-[11px] font-bold text-perisai-teal hover:underline">Semua →</a>
+          </div>
+          <ul id="commit-list" class="divide-y divide-slate-100 text-sm">
+            <li class="px-5 py-4 text-xs text-slate-400">Memuatkan…</li>
+          </ul>
+        </section>
+      </div>
+
+      <!-- Keselamatan -->
+      <section id="security-section" class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-slate-100">
+          <h3 class="font-extrabold text-sm text-perisai-navy flex items-center gap-2"><i data-lucide="key-round" class="w-4 h-4 text-perisai-teal"></i> Keselamatan: Tukar Kata Laluan</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">Hanya hash kata laluan (PBKDF2) disimpan dalam <code class="bg-slate-100 px-1 rounded">admin-auth.json</code>. Perubahan diterbitkan ke GitHub dan berkuat kuasa untuk semua peranti dalam 1–2 minit.</p>
+        </div>
+        <form id="pass-form" class="p-5 grid sm:grid-cols-2 gap-4" autocomplete="off">
+          <input type="text" name="username" autocomplete="username" class="hidden" id="pass-username" />
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="pass-current">Kata laluan semasa</label>
+            <input type="password" id="pass-current" autocomplete="current-password" required class="focus-teal w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="pass-token">GitHub Personal Access Token</label>
+            <input type="password" id="pass-token" placeholder="ghp_… (guna token yang tersimpan jika ada)" class="focus-teal w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <p id="pass-token-note" class="text-[10px] text-slate-400 mt-1"></p>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="pass-new">Kata laluan baharu</label>
+            <input type="password" id="pass-new" autocomplete="new-password" required minlength="10" class="focus-teal w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+            <p class="text-[10px] text-slate-400 mt-1">Sekurang-kurangnya 10 aksara. Frasa panjang lebih selamat.</p>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1" for="pass-confirm">Sahkan kata laluan baharu</label>
+            <input type="password" id="pass-confirm" autocomplete="new-password" required class="focus-teal w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" />
+          </div>
+          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+            <p id="pass-status" class="text-xs font-semibold"></p>
+            <button type="submit" id="pass-submit" class="px-5 py-2.5 rounded-xl bg-perisai-teal text-white text-xs font-bold hover:opacity-95 transition flex items-center gap-2">
+              <i data-lucide="save" class="w-4 h-4"></i> Simpan Kata Laluan Baharu
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
   </div>
 
-  <!-- BAHAGIAN PANEL ADMIN -->
-  <div id="admin-section" class="card hidden">
-    <button class="btn-logout" onclick="logout()">Log Keluar</button>
-    <h2>Panel Kawalan Kandungan</h2>
-    <p>Sunting kandungan JSON di bawah dan klik Simpan untuk kemas kini laman web serta-merta.</p>
-    
-    <label><strong>Data Kandungan (Format JSON dari cms-data.json):</strong></label>
-    <textarea id="cms-editor" rows="18" placeholder="Memuatkan data..."></textarea>
-    
-    <button onclick="saveData()">Simpan Perubahan</button>
-    <p id="save-status" style="color: green; font-weight: bold;"></p>
-  </div>
+  <script>
+    // =================================================================
+    // KONFIGURASI
+    // =================================================================
+    const GH_OWNER = 'perisaiuum';
+    const GH_REPO = 'perisaiuum.github.io';
+    const AUTH_FILE = 'admin-auth.json';
+    const SESSION_KEY = 'perisai_admin_session';
+    const SESSION_HOURS = 8;
+    const MALAY_MONTHS_SHORT = ['Jan', 'Feb', 'Mac', 'Apr', 'Mei', 'Jun', 'Jul', 'Ogo', 'Sep', 'Okt', 'Nov', 'Dis'];
 
-  <!-- FIREBASE SDK -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    const $ = function(id) { return document.getElementById(id); };
+    function refreshIcons() { if (window.lucide) lucide.createIcons(); }
+    function escapeHtml(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
 
-    // GANTIKAN DENGAN KONFIGURASI FIREBASE ANDA
-    const firebaseConfig = {
-      apiKey: "API_KEY_ANDA",
-      authDomain: "PROJEK_ANDA.firebaseapp.com",
-      projectId: "PROJEK_ANDA",
-      storageBucket: "PROJEK_ANDA.appspot.com",
-      messagingSenderId: "NOMBOR_ANDA",
-      appId: "APP_ID_ANDA"
-    };
+    // =================================================================
+    // KRIPTO: PBKDF2-SHA256 (Web Crypto API)
+    // =================================================================
+    function b64ToBytes(b64) { return Uint8Array.from(atob(b64), function(c) { return c.charCodeAt(0); }); }
+    function bytesToB64(bytes) { let s = ''; bytes.forEach(function(b) { s += String.fromCharCode(b); }); return btoa(s); }
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const docRef = doc(db, "tetapan", "cms_data");
+    async function pbkdf2(password, saltBytes, iterations) {
+      const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: saltBytes, iterations: iterations }, key, 256);
+      return new Uint8Array(bits);
+    }
 
-    // Pantau status log masuk
-    onAuthStateChanged(auth, async (user) => {
-      if (user) {
-        document.getElementById("login-section").classList.add("hidden");
-        document.getElementById("admin-section").classList.remove("hidden");
-        loadData();
-      } else {
-        document.getElementById("login-section").classList.remove("hidden");
-        document.getElementById("admin-section").classList.add("hidden");
+    function timingSafeEqual(a, b) {
+      if (a.length !== b.length) return false;
+      let diff = 0;
+      for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+      return diff === 0;
+    }
+
+    async function loadAuthFile() {
+      const res = await fetch(AUTH_FILE + '?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('Fail ' + AUTH_FILE + ' tidak dapat dibaca (' + res.status + ').');
+      return res.json();
+    }
+
+    async function verifyCredentials(email, password) {
+      const auth = await loadAuthFile();
+      const wanted = String(email || '').trim().toLowerCase();
+      const admin = (auth.admins || []).find(function(a) { return String(a.email).toLowerCase() === wanted; });
+      // Kira hash walaupun emel tiada, supaya masa respons sama
+      const ref = admin || { salt: 'AAAAAAAAAAAAAAAAAAAAAA==', iterations: 310000, hash: '' };
+      const derived = await pbkdf2(password, b64ToBytes(ref.salt), ref.iterations);
+      if (!admin) return null;
+      return timingSafeEqual(derived, b64ToBytes(admin.hash)) ? admin : null;
+    }
+
+    // =================================================================
+    // SESI
+    // =================================================================
+    function getSession() {
+      try {
+        const s = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+        if (s && s.email && s.exp > Date.now()) return s;
+      } catch (e) {}
+      sessionStorage.removeItem(SESSION_KEY);
+      return null;
+    }
+    function startSession(admin) {
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify({
+        email: admin.email, name: admin.name || 'Pentadbir', exp: Date.now() + SESSION_HOURS * 3600 * 1000
+      }));
+    }
+    function endSession() { sessionStorage.removeItem(SESSION_KEY); }
+
+    // =================================================================
+    // LOG MASUK
+    // =================================================================
+    let failedAttempts = 0;
+
+    $('toggle-password').addEventListener('click', function() {
+      const input = $('login-password');
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      this.innerHTML = '<i data-lucide="' + (show ? 'eye-off' : 'eye') + '" class="w-4 h-4"></i>';
+      refreshIcons();
+    });
+
+    $('login-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const btn = $('login-submit');
+      const errEl = $('login-error');
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.querySelector('span').textContent = 'Mengesahkan…';
+      try {
+        // Kelewatan bertambah selepas cubaan gagal
+        if (failedAttempts > 2) await new Promise(function(r) { setTimeout(r, Math.min(failedAttempts * 1000, 10000)); });
+        const admin = await verifyCredentials($('login-email').value, $('login-password').value);
+        if (admin) {
+          failedAttempts = 0;
+          startSession(admin);
+          $('login-password').value = '';
+          showDashboard();
+          return;
+        }
+        failedAttempts++;
+        errEl.textContent = 'Emel atau kata laluan tidak sah.';
+        errEl.classList.remove('hidden');
+      } catch (err) {
+        errEl.textContent = 'Ralat: ' + err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.querySelector('span').textContent = 'Log Masuk';
       }
     });
 
-    // Fungsi Log Masuk
-    window.login = async () => {
-      const email = document.getElementById("email").value;
-      const password = document.getElementById("password").value;
+    $('logout-btn').addEventListener('click', function() {
+      endSession();
+      showLogin();
+    });
+
+    // =================================================================
+    // DASHBOARD
+    // =================================================================
+    function makeSlug(title, idx) {
+      const base = String(title || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 72).replace(/-+$/, '');
+      return base || ('hebahan-' + (idx + 1));
+    }
+    function isArticle(item) {
+      const content = String(item.content || '');
+      return content.length >= 350 || /^\d{4}-\d{2}-\d{2}$/.test(String(item.date || '').trim()) ||
+        /\n##\s+/.test(content) || /\nRujukan\n/i.test(content);
+    }
+    function fmtDate(s) {
+      const m = String(s || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return String(s || '');
+      return parseInt(m[3], 10) + ' ' + MALAY_MONTHS_SHORT[parseInt(m[2], 10) - 1] + ' ' + m[1];
+    }
+    function timeAgo(iso) {
+      const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+      if (mins < 60) return mins + ' min lalu';
+      const hrs = Math.round(mins / 60);
+      if (hrs < 24) return hrs + ' jam lalu';
+      return Math.round(hrs / 24) + ' hari lalu';
+    }
+
+    async function loadDashboardData() {
       try {
-        await signInWithEmailAndPassword(auth, email, password);
-        document.getElementById("login-error").innerText = "";
-      } catch (error) {
-        document.getElementById("login-error").innerText = "Gagal log masuk: Emel atau kata laluan salah.";
+        const res = await fetch('cms-data.json?t=' + Date.now(), { cache: 'no-store' });
+        const data = await res.json();
+        if (data.theme) {
+          const r = document.documentElement.style;
+          if (data.theme.primary) r.setProperty('--color-primary', data.theme.primary);
+          if (data.theme.secondary) r.setProperty('--color-secondary', data.theme.secondary);
+          if (data.theme.accent) r.setProperty('--color-accent', data.theme.accent);
+        }
+        const ann = data.announcements || [];
+        const used = {};
+        const items = ann.map(function(item, i) {
+          const base = makeSlug(item.title, i);
+          let slug = base;
+          if (used[slug]) { used[slug]++; slug = base + '-' + used[base]; } else { used[slug] = 1; }
+          return { title: item.title, date: item.date, article: isArticle(item), slug: slug };
+        }).reverse();
+        const articles = items.filter(function(x) { return x.article; });
+        $('stat-artikel').textContent = articles.length;
+        $('stat-artikel-sub').textContent = articles.length ? ('terkini: ' + fmtDate(articles[0].date)) : '';
+        $('stat-pengumuman').textContent = items.length - articles.length;
+        $('stat-ajk').textContent = (data.committee || []).length;
+        $('stat-program').textContent = (data.programs || []).length;
+        $('last-published').textContent = items.length + ' item';
+        $('latest-list').innerHTML = items.slice(0, 6).map(function(x) {
+          return '<li class="px-5 py-3 flex items-start justify-between gap-3">' +
+            '<div class="min-w-0"><a href="./?artikel=' + encodeURIComponent(x.slug) + '" target="_blank" rel="noopener" class="font-semibold text-slate-800 hover:text-perisai-teal line-clamp-2">' + escapeHtml(x.title) + '</a>' +
+            '<p class="text-[11px] text-slate-400 mt-0.5">' + (x.article ? 'Artikel Harian' : 'Pengumuman') + '</p></div>' +
+            '<span class="shrink-0 text-[11px] font-bold text-slate-500 bg-slate-100 rounded-full px-2 py-0.5">' + escapeHtml(fmtDate(x.date)) + '</span></li>';
+        }).join('') || '<li class="px-5 py-4 text-xs text-slate-400">Tiada hebahan.</li>';
+      } catch (err) {
+        $('latest-list').innerHTML = '<li class="px-5 py-4 text-xs text-red-600">Gagal memuatkan cms-data.json: ' + escapeHtml(err.message) + '</li>';
       }
-    };
 
-    // Fungsi Log Keluar
-    window.logout = () => signOut(auth);
-
-    // Muat turun data sedia ada dari Firestore
-    async function loadData() {
-      const docSnap = await getDoc(docRef);
-      if (docSnap.exists()) {
-        document.getElementById("cms-editor").value = JSON.stringify(docSnap.data(), null, 2);
-      } else {
-        document.getElementById("cms-editor").value = "{\n  \"tajuk\": \"Laman Web Rasmi PERISAI UUM\"\n}";
+      try {
+        const res = await fetch('https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/commits?per_page=6');
+        if (!res.ok) throw new Error('GitHub API ' + res.status);
+        const commits = await res.json();
+        $('commit-list').innerHTML = commits.map(function(c) {
+          const msg = String(c.commit.message || '').split('\n')[0];
+          return '<li class="px-5 py-3">' +
+            '<a href="' + escapeHtml(c.html_url) + '" target="_blank" rel="noopener" class="font-semibold text-slate-800 hover:text-perisai-teal line-clamp-2">' + escapeHtml(msg) + '</a>' +
+            '<p class="text-[11px] text-slate-400 mt-0.5">' + escapeHtml(c.commit.author.name) + ' · ' + timeAgo(c.commit.author.date) + '</p></li>';
+        }).join('');
+      } catch (err) {
+        $('commit-list').innerHTML = '<li class="px-5 py-4 text-xs text-slate-400">Aktiviti GitHub tidak dapat dimuatkan (' + escapeHtml(err.message) + ').</li>';
       }
     }
 
-    // Simpan perubahan ke Firestore
-    window.saveData = async () => {
+    // =================================================================
+    // TUKAR KATA LALUAN (terbit admin-auth.json ke GitHub)
+    // =================================================================
+    $('goto-security').addEventListener('click', function() {
+      $('security-section').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(function() { $('pass-current').focus(); }, 400);
+    });
+
+    function setPassStatus(msg, ok) {
+      const el = $('pass-status');
+      el.textContent = msg;
+      el.className = 'text-xs font-semibold ' + (ok ? 'text-emerald-700' : 'text-red-600');
+    }
+
+    $('pass-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const session = getSession();
+      if (!session) { showLogin(); return; }
+      const current = $('pass-current').value;
+      const next = $('pass-new').value;
+      const token = $('pass-token').value.trim() || localStorage.getItem('perisai_gh_token') || '';
+
+      if (next.length < 10) return setPassStatus('Kata laluan baharu mesti sekurang-kurangnya 10 aksara.', false);
+      if (next !== $('pass-confirm').value) return setPassStatus('Pengesahan kata laluan tidak sepadan.', false);
+      if (next === current) return setPassStatus('Kata laluan baharu sama dengan yang semasa.', false);
+      if (!token) return setPassStatus('Sila masukkan GitHub Personal Access Token.', false);
+
+      const btn = $('pass-submit');
+      btn.disabled = true;
+      setPassStatus('Mengesahkan kata laluan semasa…', true);
       try {
-        const rawText = document.getElementById("cms-editor").value;
-        const parsedData = JSON.parse(rawText); // Pastikan format JSON sah
-        await setDoc(docRef, parsedData);
-        document.getElementById("save-status").innerText = "Berjaya disimpan! Laman web telah dikemas kini.";
-        setTimeout(() => document.getElementById("save-status").innerText = "", 4000);
-      } catch (e) {
-        alert("Ralat: Format JSON tidak sah atau gagal menyimpan. Sila semak tanda koma dan kurungan.");
+        const admin = await verifyCredentials(session.email, current);
+        if (!admin) throw new Error('Kata laluan semasa tidak sah.');
+
+        setPassStatus('Menjana hash & menerbitkan ke GitHub…', true);
+        const apiUrl = 'https://api.github.com/repos/' + GH_OWNER + '/' + GH_REPO + '/contents/' + AUTH_FILE;
+        const headers = { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' };
+        const getRes = await fetch(apiUrl + '?ref=main&t=' + Date.now(), { headers: headers, cache: 'no-store' });
+        if (!getRes.ok) throw new Error('Gagal membaca ' + AUTH_FILE + ' dari GitHub (' + getRes.status + '). Semak token.');
+        const fileInfo = await getRes.json();
+        const remote = JSON.parse(decodeURIComponent(escape(atob(fileInfo.content.replace(/\n/g, '')))));
+
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iterations = 310000;
+        const hash = await pbkdf2(next, salt, iterations);
+        const target = (remote.admins || []).find(function(a) { return String(a.email).toLowerCase() === session.email.toLowerCase(); });
+        if (!target) throw new Error('Akaun ' + session.email + ' tiada dalam ' + AUTH_FILE + '.');
+        target.salt = bytesToB64(salt);
+        target.iterations = iterations;
+        target.hash = bytesToB64(hash);
+
+        const body = JSON.stringify(remote, null, 2) + '\n';
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
+          body: JSON.stringify({
+            message: 'Tukar kata laluan Panel Admin (' + session.email + ')',
+            content: btoa(unescape(encodeURIComponent(body))),
+            sha: fileInfo.sha,
+            branch: 'main'
+          })
+        });
+        if (!putRes.ok) throw new Error('GitHub menolak kemas kini (' + putRes.status + ').');
+
+        $('pass-form').reset();
+        setPassStatus('✓ Kata laluan ditukar. Berkuat kuasa di semua peranti dalam 1–2 minit.', true);
+      } catch (err) {
+        setPassStatus(err.message, false);
+      } finally {
+        btn.disabled = false;
       }
-    };
+    });
+
+    // =================================================================
+    // PAPARAN
+    // =================================================================
+    function showLogin() {
+      $('dash-view').classList.add('hidden');
+      $('login-view').classList.remove('hidden');
+      refreshIcons();
+      setTimeout(function() { $('login-email').focus(); }, 50);
+    }
+
+    function showDashboard() {
+      const s = getSession();
+      if (!s) return showLogin();
+      $('login-view').classList.add('hidden');
+      $('dash-view').classList.remove('hidden');
+      $('dash-user-email').textContent = s.email;
+      $('dash-user-name').textContent = s.name;
+      $('pass-username').value = s.email;
+      $('pass-token-note').textContent = localStorage.getItem('perisai_gh_token')
+        ? 'Token tersimpan pada pelayar ini akan digunakan jika medan ini kosong.'
+        : 'Token perlu skop Contents: Read and write untuk repo perisaiuum.github.io.';
+      refreshIcons();
+      loadDashboardData();
+    }
+
+    if (getSession()) showDashboard(); else showLogin();
   </script>
 </body>
 </html>

@@ -1,0 +1,12 @@
+{
+  "_nota": "Jangan edit tangan. Tukar kata laluan melalui admin.html > Keselamatan. Hanya hash PBKDF2 disimpan, bukan kata laluan.",
+  "admins": [
+    {
+      "email": "perisai@uum.edu.my",
+      "name": "Pentadbir PERISAI UUM",
+      "salt": "qxOZu3TES7kYnVXTteaPtg==",
+      "iterations": 310000,
+      "hash": "LJwCKS9m+LUxgnKDMjSdjjnsOgddJXe1vzQYzARkQRk="
+    }
+  ]
+}
