@@ -2383,7 +2383,6 @@ function sediakanSheet() {
       stats: [
         { icon: "users", color: "navy", value: "42", label: "Ahli Staf Berdaftar" },
         { icon: "smile", color: "teal", value: "42+", label: "Anak-Anak Istimewa Disantuni" },
-        { icon: "calendar", color: "amber", value: "3", label: "Bengkel & Sesi Sokongan" },
         { icon: "handshake", color: "teal", value: "2", label: "Rakan Kerjasama & Terapi" }
       ],
       vision: "Menjadi wadah kebajikan dan jaringan sokongan unggul yang memperkasa kesejahteraan keluarga staf serta potensi anak-anak istimewa ke arah ekosistem Universiti Utara Malaysia yang inklusif dan penyayang.",
@@ -2817,6 +2816,10 @@ function sediakanSheet() {
       // Render Statistik
       const elStats = document.getElementById('stats-container');
       if (elStats && siteData.stats) {
+        // Bilangan lajur ikut bilangan statistik (elak ruang kosong)
+        const nStat = siteData.stats.length;
+        elStats.classList.remove('lg:grid-cols-2', 'lg:grid-cols-3', 'lg:grid-cols-4');
+        elStats.classList.add(nStat >= 4 ? 'lg:grid-cols-4' : (nStat === 3 ? 'lg:grid-cols-3' : 'lg:grid-cols-2'));
         elStats.innerHTML = siteData.stats.map(function(s, idx) {
           const st = getHighlightStyle(s.color);
           const statKey = getStatKey(s, idx);
