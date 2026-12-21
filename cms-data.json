@@ -161,6 +161,78 @@
       "source": "Perpustakaan Sultanah Bahiyah UUM"
     }
   ],
+  "faq": [
+    {
+      "q": "Apakah PERISAI UUM?",
+      "keywords": "apakah perisai, apa itu perisai, perisai uum, persatuan, tentang, latar belakang",
+      "a": "PERISAI UUM ialah Persatuan Staf Universiti Utara Malaysia Yang Mempunyai Anak-Anak Istimewa, iaitu persatuan kebajikan dan jaringan sokongan bagi staf UUM yang dikurniakan anak-anak istimewa. Persatuan ini menyokong ibu bapa melalui sokongan moral, perkongsian ilmu intervensi dan terapi, serta advokasi kemudahan inklusif di kampus.",
+      "actionLabel": "Baca tentang kami",
+      "actionHref": "#tentang"
+    },
+    {
+      "q": "Siapa yang layak menjadi ahli?",
+      "keywords": "layak, syarat, kelayakan, siapa boleh, boleh sertai, ahli, keahlian",
+      "a": "Keahlian PERISAI UUM terbuka kepada semua staf Universiti Utara Malaysia yang mempunyai anak-anak istimewa.",
+      "actionLabel": "Daftar sebagai ahli",
+      "actionHref": "daftar"
+    },
+    {
+      "q": "Bagaimana cara mendaftar sebagai ahli?",
+      "keywords": "daftar, pendaftaran, borang, mohon, permohonan, register, sertai, join",
+      "a": "Pendaftaran dibuat secara dalam talian melalui Borang Pendaftaran Ahli Baharu. Maklumat yang diperlukan ialah nama penuh, No. Staf UUM, e-mel rasmi UUM, nombor telefon, PTJ, kategori anak istimewa dan status Kad OKU JKM. Imbasan borang keahlian yang ditandatangani boleh dimuat naik (JPEG atau PDF, pilihan).",
+      "actionLabel": "Buka borang pendaftaran",
+      "actionHref": "daftar"
+    },
+    {
+      "q": "Bagaimana menyemak status keahlian?",
+      "keywords": "semak, status, aktif, tidak aktif, no ahli, nombor keahlian, semakan",
+      "a": "Status keahlian boleh disemak di halaman Semakan Keahlian dengan memasukkan No. Staf UUM.",
+      "actionLabel": "Semak status keahlian",
+      "actionHref": "semakan.html"
+    },
+    {
+      "q": "Berapakah yuran keahlian?",
+      "keywords": "yuran, bayar, bayaran, fee, harga, kos, berapa",
+      "a": "Untuk maklumat kadar dan cara bayaran yuran keahlian, sila hubungi sekretariat PERISAI UUM di {email}.",
+      "actionLabel": "Hubungi sekretariat",
+      "actionHref": "#hubungi"
+    },
+    {
+      "q": "Bagaimana mendaftar Kad OKU JKM?",
+      "keywords": "kad oku, oku, jkm, mydaftaroku, kebajikan masyarakat, daftar anak",
+      "a": "Pendaftaran Kad OKU dibuat dengan Jabatan Kebajikan Masyarakat (JKM), sama ada di kaunter JKM atau secara dalam talian melalui MyDaftarOKU. Sekretariat PERISAI UUM sedia membantu ahli dalam urusan rujukan pendaftaran ini.",
+      "actionLabel": "",
+      "actionHref": ""
+    },
+    {
+      "q": "Apakah program yang dianjurkan?",
+      "keywords": "program, aktiviti, bengkel, terapi, hari keluarga, ziarah, acara, majlis",
+      "a": "Antara program PERISAI UUM ialah {program}. Senarai aktiviti yang telah dilaksanakan juga boleh dilihat di bahagian Program.",
+      "actionLabel": "Lihat program",
+      "actionHref": "#program"
+    },
+    {
+      "q": "Di mana boleh membaca panduan dan artikel?",
+      "keywords": "artikel, panduan, hebahan, berita, info, maklumat, bacaan",
+      "a": "Panduan dan artikel berkaitan hak, kemudahan, pendidikan dan kesejahteraan keluarga anak istimewa diterbitkan di bahagian Hebahan & Artikel. Taip topik yang dicari (contohnya “cukai” atau “terapi”) dan artikel berkaitan akan dicadangkan.",
+      "actionLabel": "Buka Hebahan",
+      "actionHref": "#hebahan"
+    },
+    {
+      "q": "Bagaimana menghubungi PERISAI UUM?",
+      "keywords": "hubungi, emel, email, e-mel, alamat, telefon, contact, sekretariat, pejabat",
+      "a": "Sekretariat PERISAI UUM boleh dihubungi melalui e-mel {email}. Alamat: {alamat}. Pertanyaan juga boleh dihantar melalui borang Tanya Soalan.",
+      "actionLabel": "Borang Tanya Soalan",
+      "actionHref": "#hubungi"
+    },
+    {
+      "q": "Bolehkah saya memberi komen atau cadangan?",
+      "keywords": "komen, cadangan, maklum balas, feedback, pandangan, aduan",
+      "a": "Boleh. Komen dan cadangan boleh dihantar melalui ruangan Komen & Maklum Balas. Setiap komen disemak oleh sekretariat sebelum dipaparkan.",
+      "actionLabel": "Tulis komen",
+      "actionHref": "#komen"
+    }
+  ],
   "committee": [
     {
       "group": "Pimpinan Utama",

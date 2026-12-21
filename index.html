@@ -795,6 +795,24 @@
   </div>
 
   <!-- Notifikasi Toast Salin Pautan -->
+  <!-- Bot FAQ PERISAI (jawapan tetap daripada siteData.faq + carian artikel; tiada AI) -->
+  <button type="button" id="faqbot-toggle" aria-controls="faqbot-panel" aria-expanded="false" class="fixed bottom-5 right-5 z-[55] inline-flex items-center gap-2 pl-3.5 pr-4 py-3 rounded-full bg-perisai-navy text-white text-sm font-bold shadow-soft hover:opacity-95 transition">
+    <i data-lucide="message-circle-question" class="w-5 h-5 text-perisai-amber"></i><span>Soalan Lazim</span>
+  </button>
+  <section id="faqbot-panel" role="dialog" aria-label="Bot Soalan Lazim PERISAI UUM" class="hidden fixed z-[56] bottom-20 right-3 left-3 sm:left-auto sm:right-5 sm:w-[24rem] max-h-[75vh] flex-col bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
+    <header class="flex items-center gap-3 px-4 py-3 bg-perisai-navy text-white">
+      <span class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center shrink-0"><i data-lucide="bot" class="w-5 h-5 text-perisai-amber"></i></span>
+      <span class="flex-1 min-w-0"><span class="block text-sm font-extrabold">Pembantu Soalan Lazim</span><span class="block text-[11px] text-slate-300">PERISAI UUM · jawapan automatik</span></span>
+      <button type="button" id="faqbot-close" class="p-1.5 rounded-lg hover:bg-white/10" aria-label="Tutup"><i data-lucide="x" class="w-4 h-4"></i></button>
+    </header>
+    <div id="faqbot-log" class="flex-1 overflow-y-auto px-4 py-4 space-y-3 bg-slate-50 text-sm" aria-live="polite"></div>
+    <form id="faqbot-form" class="flex items-center gap-2 p-3 border-t border-slate-200 bg-white">
+      <label for="faqbot-input" class="sr-only">Taip soalan</label>
+      <input id="faqbot-input" type="text" maxlength="200" autocomplete="off" placeholder="Taip soalan anda..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-perisai-teal" />
+      <button type="submit" class="p-2.5 rounded-xl bg-perisai-teal text-white hover:opacity-95" aria-label="Hantar"><i data-lucide="send" class="w-4 h-4"></i></button>
+    </form>
+  </section>
+
   <div id="copy-toast" class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] opacity-0 translate-y-3 transition-all duration-200">
     <div class="px-4 py-2.5 rounded-full bg-perisai-navy text-white text-xs font-bold shadow-xl flex items-center gap-2 border border-white/10">
       <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
@@ -942,6 +960,7 @@
           <button class="cms-tab-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700" data-tab="tab-program">📅 Program</button>
           <button class="cms-tab-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700" data-tab="tab-ajk">👥 Jawatankuasa</button>
           <button class="cms-tab-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700" data-tab="tab-hebahan">📢 Hebahan</button>
+          <button class="cms-tab-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700" data-tab="tab-faq">🤖 Bot FAQ</button>
           <button class="cms-tab-btn px-3 py-2 rounded-lg bg-emerald-100 text-emerald-800" data-tab="tab-sheets">📊 Google Sheets / Excel</button>
           <button class="cms-tab-btn px-3 py-2 rounded-lg bg-amber-100 text-amber-800" data-tab="tab-github">⚙️ GitHub &amp; Keselamatan</button>
         </div>
@@ -1104,6 +1123,13 @@
             <div id="edit-past-list" class="space-y-3"></div>
             <button type="button" id="add-past-btn" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-bold">+ Tambah Aktiviti Lepas</button>
           </div>
+        </div>
+
+        <!-- Tab: Bot FAQ -->
+        <div id="tab-faq" class="cms-tab-panel hidden space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+          <p class="text-[11px] text-slate-500 leading-relaxed">Soalan dan jawapan untuk bot <strong>Soalan Lazim</strong>. Kata kunci dipisahkan dengan koma (cth. <em>yuran, bayar, fee</em>). Dalam jawapan, <code>{email}</code>, <code>{alamat}</code> dan <code>{program}</code> diganti secara automatik. Pautan butang: <code>#hubungi</code>, <code>#program</code>, <code>#hebahan</code>, <code>#komen</code>, <code>semakan.html</code>, <code>daftar</code> (buka borang ahli) atau URL penuh.</p>
+          <div id="edit-faq-list" class="space-y-3"></div>
+          <button type="button" id="add-faq-btn" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-bold">+ Tambah Soalan</button>
         </div>
 
         <!-- Tab 5: Jawatankuasa -->
@@ -2593,6 +2619,7 @@ function sediakanSheet() {
         }
       ],
       pastActivities: [{"date": "2026-03-18", "dateLabel": "18 Mac 2026", "tag": "Ceramah Ramadan", "title": "Program Khas Ramadan: Mengejar Istiqomah Kesabaran melalui Insan Istimewa", "venue": "Dalam talian (Webex)", "desc": "Anjuran bersama Jawatankuasa Kebajikan dan Sukan, Pusat Pengajian Pengurusan Teknologi dan Logistik (STML). Ceramah oleh Dr. Mohamad Rushdan Azizan (Institut Aminuddin Baki Cawangan Utara) dengan moderator Dr. Mazri Yaakob, disertai hampir 100 peserta dalam kalangan staf, pelajar dan orang awam.", "image": "aktiviti/program-ramadan-cakna-insan-istimewa-2026.jpg", "imageFit": "contain", "link": "https://uumtoday.com/campus-news/perisai-dan-stml-anjur-program-khas-cakna-insan-istimewa/", "source": "UUM Today"}, {"date": "2025-11-04", "dateLabel": "November 2025", "tag": "Jaringan & Penanda Aras", "title": "Lawatan Penanda Aras ke A-Heart UniMAP", "venue": "Universiti Malaysia Perlis (UniMAP)", "desc": "Kunjungan ke Hub Sumber Pendidikan dan Latihan Autisme (A-Heart) UniMAP, susulan lawatan ke Pusat Pemulihan Dalam Komuniti (PDK) USM. Lawatan ini merupakan langkah PERISAI ke arah mewujudkan pusat sokongan setempat di UUM bagi staf dan anak-anak istimewa mereka.", "image": "aktiviti/lawatan-a-heart-unimap-2025.jpg", "imageFit": "cover", "link": "https://uumtoday.com/general-news/perisai-uum-jalin-kerjasama-dengan-a-heart-unimap-demi-kebajikan-anak-istimewa/", "source": "UUM Today"}, {"date": "2022-12-20", "dateLabel": "20 Disember 2022", "tag": "Sambutan", "title": "Sambutan Hari OKU Peringkat UUM 2022", "venue": "Auditorium 2, Perpustakaan Sultanah Bahiyah", "desc": "Sambutan julung kali anjuran PERISAI dengan kerjasama Persatuan Kerja Sosial SAPSP dan Unit Latihan Pendaftar UUM, dirasmikan oleh Timbalan Pengarah Jabatan Kebajikan Masyarakat. Program tiga jam ini merangkumi sesi perkongsian bersama JKM, Slot Bicara Anak Syurga, bengkel pengenalan asas terapi dan Bengkel Job Coach.", "image": "aktiviti/sambutan-hari-oku-uum-2022-kumpulan.jpg", "imageFit": "cover", "link": "https://library.uum.edu.my/perisai-anjur-sambutan-hari-oku-buat-kali-pertama/", "source": "Perpustakaan Sultanah Bahiyah UUM"}],
+      faq: [{"q": "Apakah PERISAI UUM?", "keywords": "apakah perisai, apa itu perisai, perisai uum, persatuan, tentang, latar belakang", "a": "PERISAI UUM ialah Persatuan Staf Universiti Utara Malaysia Yang Mempunyai Anak-Anak Istimewa, iaitu persatuan kebajikan dan jaringan sokongan bagi staf UUM yang dikurniakan anak-anak istimewa. Persatuan ini menyokong ibu bapa melalui sokongan moral, perkongsian ilmu intervensi dan terapi, serta advokasi kemudahan inklusif di kampus.", "actionLabel": "Baca tentang kami", "actionHref": "#tentang"}, {"q": "Siapa yang layak menjadi ahli?", "keywords": "layak, syarat, kelayakan, siapa boleh, boleh sertai, ahli, keahlian", "a": "Keahlian PERISAI UUM terbuka kepada semua staf Universiti Utara Malaysia yang mempunyai anak-anak istimewa.", "actionLabel": "Daftar sebagai ahli", "actionHref": "daftar"}, {"q": "Bagaimana cara mendaftar sebagai ahli?", "keywords": "daftar, pendaftaran, borang, mohon, permohonan, register, sertai, join", "a": "Pendaftaran dibuat secara dalam talian melalui Borang Pendaftaran Ahli Baharu. Maklumat yang diperlukan ialah nama penuh, No. Staf UUM, e-mel rasmi UUM, nombor telefon, PTJ, kategori anak istimewa dan status Kad OKU JKM. Imbasan borang keahlian yang ditandatangani boleh dimuat naik (JPEG atau PDF, pilihan).", "actionLabel": "Buka borang pendaftaran", "actionHref": "daftar"}, {"q": "Bagaimana menyemak status keahlian?", "keywords": "semak, status, aktif, tidak aktif, no ahli, nombor keahlian, semakan", "a": "Status keahlian boleh disemak di halaman Semakan Keahlian dengan memasukkan No. Staf UUM.", "actionLabel": "Semak status keahlian", "actionHref": "semakan.html"}, {"q": "Berapakah yuran keahlian?", "keywords": "yuran, bayar, bayaran, fee, harga, kos, berapa", "a": "Untuk maklumat kadar dan cara bayaran yuran keahlian, sila hubungi sekretariat PERISAI UUM di {email}.", "actionLabel": "Hubungi sekretariat", "actionHref": "#hubungi"}, {"q": "Bagaimana mendaftar Kad OKU JKM?", "keywords": "kad oku, oku, jkm, mydaftaroku, kebajikan masyarakat, daftar anak", "a": "Pendaftaran Kad OKU dibuat dengan Jabatan Kebajikan Masyarakat (JKM), sama ada di kaunter JKM atau secara dalam talian melalui MyDaftarOKU. Sekretariat PERISAI UUM sedia membantu ahli dalam urusan rujukan pendaftaran ini.", "actionLabel": "", "actionHref": ""}, {"q": "Apakah program yang dianjurkan?", "keywords": "program, aktiviti, bengkel, terapi, hari keluarga, ziarah, acara, majlis", "a": "Antara program PERISAI UUM ialah {program}. Senarai aktiviti yang telah dilaksanakan juga boleh dilihat di bahagian Program.", "actionLabel": "Lihat program", "actionHref": "#program"}, {"q": "Di mana boleh membaca panduan dan artikel?", "keywords": "artikel, panduan, hebahan, berita, info, maklumat, bacaan", "a": "Panduan dan artikel berkaitan hak, kemudahan, pendidikan dan kesejahteraan keluarga anak istimewa diterbitkan di bahagian Hebahan & Artikel. Taip topik yang dicari (contohnya “cukai” atau “terapi”) dan artikel berkaitan akan dicadangkan.", "actionLabel": "Buka Hebahan", "actionHref": "#hebahan"}, {"q": "Bagaimana menghubungi PERISAI UUM?", "keywords": "hubungi, emel, email, e-mel, alamat, telefon, contact, sekretariat, pejabat", "a": "Sekretariat PERISAI UUM boleh dihubungi melalui e-mel {email}. Alamat: {alamat}. Pertanyaan juga boleh dihantar melalui borang Tanya Soalan.", "actionLabel": "Borang Tanya Soalan", "actionHref": "#hubungi"}, {"q": "Bolehkah saya memberi komen atau cadangan?", "keywords": "komen, cadangan, maklum balas, feedback, pandangan, aduan", "a": "Boleh. Komen dan cadangan boleh dihantar melalui ruangan Komen & Maklum Balas. Setiap komen disemak oleh sekretariat sebelum dipaparkan.", "actionLabel": "Tulis komen", "actionHref": "#komen"}],
       announcements: [
         {
           date: "Terkini",
@@ -3994,6 +4021,148 @@ function sediakanSheet() {
         : 'text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl p-3 font-semibold text-center';
     }
 
+    // ===== Bot Soalan Lazim (FAQ) =====
+    (function faqBot() {
+      const toggle = document.getElementById('faqbot-toggle');
+      const panel = document.getElementById('faqbot-panel');
+      const log = document.getElementById('faqbot-log');
+      const input = document.getElementById('faqbot-input');
+      let dimulakan = false;
+      const HENTI = ['apa','apakah','bagaimana','macam','mana','mane','cara','saya','aku','nak','hendak','mahu','boleh','ke','kah','tak','tidak','ada','yang','dan','atau','untuk','di','dalam','ini','itu','dengan','perlu','tolong','sila','berapa','siapa','bila','kenapa','mengapa','is','the','how','what','to','a','of','perisai','uum'];
+      const norm = function(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim(); };
+      const kata = function(t) { return norm(t).split(' ').filter(function(w) { return w.length > 2 && HENTI.indexOf(w) === -1; }); };
+      const isi = function(t) {
+        const prog = (siteData.programs || []).map(function(p) { return p.title; }).filter(Boolean);
+        return String(t || '')
+          .replace(/\{email\}/g, siteData.contactEmail || 'perisai@uum.edu.my')
+          .replace(/\{alamat\}/g, siteData.contactAddress || 'Universiti Utara Malaysia, Sintok, Kedah')
+          .replace(/\{program\}/g, prog.length ? prog.join(', ') : 'bengkel, aktiviti keluarga dan program kebajikan');
+      };
+      const tatal = function() { log.scrollTop = log.scrollHeight; };
+      function gelembung(siapa, nodeAtauTeks) {
+        const row = document.createElement('div');
+        row.className = siapa === 'user' ? 'flex justify-end' : 'flex justify-start';
+        const b = document.createElement('div');
+        b.className = siapa === 'user'
+          ? 'max-w-[85%] rounded-2xl rounded-br-sm bg-perisai-teal text-white px-3.5 py-2 leading-relaxed'
+          : 'max-w-[90%] rounded-2xl rounded-bl-sm bg-white border border-slate-200 text-slate-700 px-3.5 py-2.5 leading-relaxed space-y-2';
+        if (typeof nodeAtauTeks === 'string') b.textContent = nodeAtauTeks; else b.appendChild(nodeAtauTeks);
+        row.appendChild(b); log.appendChild(row); tatal();
+        return b;
+      }
+      function pergi(href) {
+        if (!href) return;
+        if (href === 'daftar') { tutup(); openMemberModal(); return; }
+        if (href.charAt(0) === '#') {
+          let el = document.getElementById(href.slice(1));
+          if (!el || el.classList.contains('hidden')) el = document.getElementById('hubungi');
+          tutup(); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        if (/^(https?:\/\/|[a-z0-9_-]+\.html)/i.test(href)) window.location.href = href;
+      }
+      function butang(label, fn, utama) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = label;
+        b.className = utama
+          ? 'inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-perisai-navy text-white text-xs font-bold hover:opacity-95'
+          : 'text-left px-3 py-1.5 rounded-xl border border-perisai-teal/30 bg-perisai-tealSoft text-perisai-teal text-xs font-bold hover:border-perisai-teal';
+        b.addEventListener('click', fn);
+        return b;
+      }
+      function cadanganSoalan(senarai, tajuk) {
+        const wrap = document.createElement('div');
+        if (tajuk) { const p = document.createElement('p'); p.className = 'text-xs text-slate-500'; p.textContent = tajuk; wrap.appendChild(p); }
+        const box = document.createElement('div'); box.className = 'flex flex-wrap gap-1.5 mt-1.5';
+        senarai.forEach(function(f) { box.appendChild(butang(f.q, function() { tanya(f.q, f); })); });
+        wrap.appendChild(box);
+        gelembung('bot', wrap);
+      }
+      function cariArtikel(teks) {
+        const k = kata(teks);
+        if (!k.length || typeof getOrderedAnnouncements !== 'function') return [];
+        return getOrderedAnnouncements().map(function(a) {
+          const t = norm(a.title), c = norm(String(a.content || '').split('\nRujukan')[0]);
+          let skor = 0;
+          let tajuk = false;
+          k.forEach(function(w) { if (t.indexOf(w) !== -1) { skor += 3; tajuk = true; } else if (c.indexOf(' ' + w) !== -1) skor += 1; });
+          return { a: a, skor: skor, tajuk: tajuk };
+        }).filter(function(x) { return x.skor >= 3 && x.tajuk; })
+          .sort(function(x, y) { return y.skor - x.skor; }).slice(0, 3).map(function(x) { return x.a; });
+      }
+      function padanFaq(teks) {
+        const n = ' ' + norm(teks) + ' ';
+        const k = kata(teks);
+        let terbaik = null, skorTerbaik = 0;
+        (siteData.faq || []).forEach(function(f) {
+          let skor = 0;
+          String(f.keywords || '').split(',').map(function(x) { return norm(x); }).filter(Boolean).forEach(function(kw) {
+            if (n.indexOf(' ' + kw + ' ') !== -1 || (kw.length > 4 && n.indexOf(kw) !== -1)) skor += kw.indexOf(' ') !== -1 ? 3 : 2;
+          });
+          const kq = kata(f.q);
+          k.forEach(function(w) { if (kq.indexOf(w) !== -1) skor += 1; });
+          if (skor > skorTerbaik) { skorTerbaik = skor; terbaik = f; }
+        });
+        return skorTerbaik >= 2 ? terbaik : null;
+      }
+      function jawab(f, teks) {
+        const wrap = document.createElement('div');
+        const p = document.createElement('p'); p.className = 'whitespace-pre-line'; p.textContent = isi(f.a); wrap.appendChild(p);
+        if (f.actionLabel && f.actionHref) {
+          const d = document.createElement('div'); d.className = 'mt-2.5';
+          d.appendChild(butang(f.actionLabel + ' →', function() { pergi(f.actionHref); }, true)); wrap.appendChild(d);
+        }
+        gelembung('bot', wrap);
+        const art = cariArtikel(teks);
+        if (art.length) senaraiArtikel(art, 'Artikel berkaitan:');
+      }
+      function senaraiArtikel(art, tajuk) {
+        const wrap = document.createElement('div');
+        const p = document.createElement('p'); p.className = 'text-xs text-slate-500'; p.textContent = tajuk; wrap.appendChild(p);
+        const ul = document.createElement('ul'); ul.className = 'mt-1.5 space-y-1';
+        art.forEach(function(a) {
+          const li = document.createElement('li');
+          const b = document.createElement('button'); b.type = 'button';
+          b.className = 'text-left text-xs font-semibold text-perisai-teal hover:underline';
+          b.textContent = '› ' + a.title;
+          b.addEventListener('click', function() { tutup(); const sec = document.getElementById('hebahan'); if (sec) sec.scrollIntoView({ block: 'start' }); openArticleModalBySlug(a.slug, true); });
+          li.appendChild(b); ul.appendChild(li);
+        });
+        wrap.appendChild(ul); gelembung('bot', wrap);
+      }
+      function tanya(teks, faqTerus) {
+        teks = String(teks || '').trim();
+        if (!teks) return;
+        gelembung('user', teks);
+        const f = faqTerus || padanFaq(teks);
+        setTimeout(function() {
+          if (f) { jawab(f, teks); return; }
+          const art = cariArtikel(teks);
+          if (art.length) { senaraiArtikel(art, 'Saya tidak menemui jawapan tepat, tetapi artikel ini mungkin membantu:'); return; }
+          const wrap = document.createElement('div');
+          const p = document.createElement('p');
+          p.textContent = 'Maaf, saya belum mempunyai jawapan untuk soalan tersebut. Sila hantar pertanyaan kepada sekretariat melalui borang Tanya Soalan atau e-mel ' + (siteData.contactEmail || 'perisai@uum.edu.my') + '.';
+          wrap.appendChild(p);
+          const d = document.createElement('div'); d.className = 'mt-2.5';
+          d.appendChild(butang('Borang Tanya Soalan →', function() { pergi('#hubungi'); }, true)); wrap.appendChild(d);
+          gelembung('bot', wrap);
+          cadanganSoalan((siteData.faq || []).slice(0, 4), 'Atau pilih soalan lazim:');
+        }, 250);
+      }
+      function mula() {
+        if (dimulakan) return; dimulakan = true;
+        gelembung('bot', 'Assalamualaikum dan salam sejahtera. Saya pembantu soalan lazim PERISAI UUM. Pilih soalan di bawah atau taip soalan anda. Untuk urusan peribadi, sila hubungi sekretariat.');
+        cadanganSoalan(siteData.faq || [], '');
+      }
+      function buka() { panel.classList.remove('hidden'); panel.classList.add('flex'); toggle.setAttribute('aria-expanded', 'true'); mula(); refreshIcons(); setTimeout(function() { input.focus(); }, 50); }
+      function tutup() { panel.classList.add('hidden'); panel.classList.remove('flex'); toggle.setAttribute('aria-expanded', 'false'); }
+      toggle.addEventListener('click', function() { if (panel.classList.contains('hidden')) buka(); else tutup(); });
+      document.getElementById('faqbot-close').addEventListener('click', function() { tutup(); toggle.focus(); });
+      document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && !panel.classList.contains('hidden')) { tutup(); toggle.focus(); } });
+      document.getElementById('faqbot-form').addEventListener('submit', function(e) { e.preventDefault(); const t = input.value; input.value = ''; tanya(t); });
+      window.bukaFaqBot = buka;
+    })();
+
     // ===== Komen & Maklum Balas Pelawat =====
     // Seksyen kekal tersembunyi sehingga Apps Script menyokong ?aksi=komen.
     let senaraiKomen = [];
@@ -4395,6 +4564,21 @@ function sediakanSheet() {
       }).join('');
 
       // Render Editor Program
+      const elFaqEd = document.getElementById('edit-faq-list');
+      if (elFaqEd) elFaqEd.innerHTML = (siteData.faq || []).map(function(f, idx) {
+        const inp = function(key, ph, cls) { return '<input type="text" data-faq-' + key + '="' + idx + '" value="' + escapeHtml(f[key] || '') + '" placeholder="' + ph + '" class="' + cls + ' px-2.5 py-1.5 rounded border text-xs bg-white" />'; };
+        return '<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">' +
+          '<div class="flex gap-2 items-center">' + inp('q', 'Soalan', 'flex-1 font-bold') +
+            '<button type="button" onclick="moveArrayItem(\'faq\',' + idx + ',-1)" class="px-2 py-1 rounded bg-white border text-xs font-bold">↑</button>' +
+            '<button type="button" onclick="moveArrayItem(\'faq\',' + idx + ',1)" class="px-2 py-1 rounded bg-white border text-xs font-bold">↓</button>' +
+            '<button type="button" onclick="removeArrayItem(\'faq\',' + idx + ')" class="px-2 py-1 rounded bg-red-50 text-red-600 text-xs font-bold">✕</button>' +
+          '</div>' +
+          inp('keywords', 'Kata kunci (pisah dengan koma)', 'w-full') +
+          '<textarea data-faq-a="' + idx + '" rows="3" placeholder="Jawapan" class="w-full px-3 py-1.5 rounded border text-xs bg-white">' + escapeHtml(f.a || '') + '</textarea>' +
+          '<div class="flex flex-wrap gap-2">' + inp('actionLabel', 'Label butang (pilihan)', 'flex-1 min-w-[8rem]') + inp('actionHref', 'Pautan butang (cth. #hubungi)', 'flex-1 min-w-[8rem]') + '</div>' +
+        '</div>';
+      }).join('');
+
       const elPastEd = document.getElementById('edit-past-list');
       if (elPastEd) elPastEd.innerHTML = (siteData.pastActivities || []).map(function(a, idx) {
         const f = function(key, ph, cls) { return '<input type="text" data-past-' + key + '="' + idx + '" value="' + escapeHtml(a[key] || '') + '" placeholder="' + ph + '" class="' + cls + ' px-2.5 py-1.5 rounded border text-xs bg-white" />'; };
@@ -4636,6 +4820,14 @@ function sediakanSheet() {
         }
       });
 
+      (siteData.faq || []).forEach(function(f, i) {
+        if (!document.querySelector('[data-faq-q="' + i + '"]')) return;
+        ['q', 'keywords', 'a', 'actionLabel', 'actionHref'].forEach(function(k) {
+          const el = document.querySelector('[data-faq-' + k + '="' + i + '"]');
+          if (el) f[k] = el.value.trim();
+        });
+      });
+
       (siteData.pastActivities || []).forEach(function(a, i) {
         if (!document.querySelector('[data-past-title="' + i + '"]')) return;
         ['date', 'dateLabel', 'tag', 'title', 'venue', 'desc', 'image', 'imageFit', 'link', 'source'].forEach(function(k) {
@@ -4714,6 +4906,13 @@ function sediakanSheet() {
     document.getElementById('add-program-btn').addEventListener('click', function() {
       syncFormsToSiteData();
       siteData.programs.push({ tag: "Aktiviti", date: "Akan Datang", title: "Program Baharu PERISAI", desc: "Maklumat program akan dikemas kini." });
+      populateCmsForms();
+    });
+
+    document.getElementById('add-faq-btn').addEventListener('click', function() {
+      syncFormsToSiteData();
+      if (!Array.isArray(siteData.faq)) siteData.faq = [];
+      siteData.faq.push({ q: 'Soalan baharu?', keywords: '', a: '', actionLabel: '', actionHref: '' });
       populateCmsForms();
     });
 
