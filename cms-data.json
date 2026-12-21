@@ -41,10 +41,11 @@
       "label": "Ahli Staf Berdaftar"
     },
     {
-      "icon": "smile",
-      "color": "teal",
-      "value": "45+",
-      "label": "Anak-Anak Istimewa Disantuni"
+      "icon": "calendar-check",
+      "color": "amber",
+      "key": "aktiviti_lepas",
+      "value": "3",
+      "label": "Aktiviti Dilaksanakan"
     },
     {
       "icon": "handshake",

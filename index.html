@@ -2382,7 +2382,7 @@ function sediakanSheet() {
       ],
       stats: [
         { icon: "users", color: "navy", value: "42", label: "Ahli Staf Berdaftar" },
-        { icon: "smile", color: "teal", value: "42+", label: "Anak-Anak Istimewa Disantuni" },
+        { icon: "calendar-check", color: "amber", key: "aktiviti_lepas", value: "3", label: "Aktiviti Dilaksanakan" },
         { icon: "handshake", color: "teal", value: "2", label: "Rakan Kerjasama & Terapi" }
       ],
       vision: "Menjadi wadah kebajikan dan jaringan sokongan unggul yang memperkasa kesejahteraan keluarga staf serta potensi anak-anak istimewa ke arah ekosistem Universiti Utara Malaysia yang inklusif dan penyayang.",
@@ -2824,7 +2824,10 @@ function sediakanSheet() {
           const st = getHighlightStyle(s.color);
           const statKey = getStatKey(s, idx);
           const liveEntry = liveStatsMap[statKey];
-          const displayVal = (liveEntry && liveEntry.value) ? liveEntry.value : s.value;
+          // 'aktiviti_lepas' dikira automatik daripada senarai Aktiviti Lepas
+          const displayVal = statKey === 'aktiviti_lepas'
+            ? String((siteData.pastActivities || []).filter(function(a) { return a && a.title; }).length)
+            : ((liveEntry && liveEntry.value) ? liveEntry.value : s.value);
           const displayLbl = (liveEntry && liveEntry.label) ? liveEntry.label : s.label;
           return '<div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-100 shadow-card flex items-center gap-4 hover:-translate-y-0.5 transition">' +
             '<div class="w-12 h-12 rounded-xl ' + st.bg + ' flex items-center justify-center shrink-0">' +
