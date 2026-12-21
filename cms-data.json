@@ -105,22 +105,10 @@
   ],
   "programs": [
     {
-      "tag": "Bengkel & Terapi",
-      "title": "Bengkel Intervensi Awal & Terapi Pertuturan",
-      "date": "Berkala / Semester",
-      "desc": "Sesi bimbingan praktikal bersama pakar terapi bagi membantu ibu bapa melatih kemahiran komunikasi dan motor halus anak di rumah."
-    },
-    {
       "tag": "Komuniti & Keluarga",
       "title": "Hari Keluarga Inklusif PERISAI UUM",
-      "date": "Tahunan",
+      "date": "Tarikh akan dimaklumkan",
       "desc": "Aktiviti riadah santai dan sukaneka mesra sensori untuk mengeratkan silaturahim sesama keluarga staf UUM dalam suasana penuh kasih sayang."
-    },
-    {
-      "tag": "Kebajikan",
-      "title": "Ziarah Kasih & Bantuan Persekolahan PPKI",
-      "date": "Sepanjang Tahun",
-      "desc": "Penyaluran sumbangan kebajikan, alat bantuan pembelajaran khas serta sokongan moral kepada ahli yang memerlukan."
     }
   ],
   "pastActivities": [
@@ -205,9 +193,9 @@
       "actionHref": ""
     },
     {
-      "q": "Apakah program yang dianjurkan?",
-      "keywords": "program, aktiviti, bengkel, terapi, hari keluarga, ziarah, acara, majlis",
-      "a": "Antara program PERISAI UUM ialah {program}. Senarai aktiviti yang telah dilaksanakan juga boleh dilihat di bahagian Program.",
+      "q": "Apakah program akan datang?",
+      "keywords": "program, aktiviti, bengkel, terapi, hari keluarga, ziarah, acara, majlis, akan datang, bila",
+      "a": "Program akan datang PERISAI UUM: {program}. Tarikh akan dimaklumkan melalui bahagian Hebahan. Aktiviti yang telah dilaksanakan boleh dilihat di bahagian Program.",
       "actionLabel": "Lihat program",
       "actionHref": "#program"
     },
