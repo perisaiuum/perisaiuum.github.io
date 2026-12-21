@@ -395,11 +395,11 @@
         </div>
       </div>
 
-      <!-- Objektif Utama PERISAI UUM -->
+      <!-- Matlamat PERISAI UUM (data: siteData.objectives) -->
       <div class="bg-slate-50/80 rounded-3xl p-6 sm:p-10 border border-slate-200/70">
         <div class="text-center max-w-3xl mx-auto mb-8">
-          <span class="text-perisai-teal font-bold text-xs uppercase tracking-widest">Objektif Persatuan</span>
-          <h3 class="text-2xl sm:text-3xl font-extrabold text-perisai-navy mt-1.5">Objektif Utama PERISAI UUM</h3>
+          <span class="text-perisai-teal font-bold text-xs uppercase tracking-widest">Matlamat Persatuan</span>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-perisai-navy mt-1.5">Matlamat PERISAI UUM</h3>
           <p class="text-slate-600 text-xs sm:text-sm mt-2.5">Matlamat teras yang memandu setiap inisiatif kebajikan, pendidikan khas, dan jaringan sokongan ahli.</p>
         </div>
 
@@ -534,6 +534,63 @@
   </section>
 
   <!-- Hubungi Kami -->
+  <!-- Komen & Maklum Balas Pelawat (dipaparkan selepas disemak AJK) -->
+  <section id="komen" class="hidden py-20 bg-slate-50/70 border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-perisai-teal font-bold text-xs uppercase tracking-widest">Suara Pengunjung</span>
+        <h2 class="text-3xl font-extrabold text-perisai-navy mt-2">Komen &amp; Maklum Balas</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">Kongsikan pandangan, cadangan atau penghargaan anda kepada PERISAI UUM. Setiap komen disemak oleh sekretariat sebelum dipaparkan.</p>
+      </div>
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7">
+          <div id="komen-list" class="grid sm:grid-cols-2 gap-4"></div>
+          <p id="komen-empty" class="text-sm text-slate-500 bg-white border border-dashed border-slate-300 rounded-2xl p-6 text-center">Belum ada komen dipaparkan. Jadilah yang pertama berkongsi maklum balas.</p>
+          <button type="button" id="komen-more" class="hidden mt-4 px-4 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-perisai-teal hover:border-perisai-teal transition">Lihat lebih banyak komen</button>
+        </div>
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-card p-6 sm:p-7">
+          <h3 class="text-lg font-extrabold text-perisai-navy mb-1">Tinggalkan Komen</h3>
+          <p class="text-xs text-slate-500 mb-4">Komen akan dipaparkan selepas disemak. Jangan kongsi maklumat peribadi seperti nombor telefon atau maklumat anak.</p>
+          <form id="komen-form" class="space-y-3.5">
+            <input type="text" name="laman" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="komen-nama" class="block text-xs font-bold text-slate-700 mb-1">Nama</label>
+                <input id="komen-nama" type="text" name="nama" required maxlength="60" placeholder="Nama anda" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-perisai-teal" />
+              </div>
+              <div>
+                <label for="komen-kategori" class="block text-xs font-bold text-slate-700 mb-1">Anda ialah</label>
+                <select id="komen-kategori" name="kategori" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-perisai-teal">
+                  <option value="">Pilih (pilihan)</option>
+                  <option>Ahli PERISAI</option>
+                  <option>Staf UUM</option>
+                  <option>Pelajar UUM</option>
+                  <option>Ibu bapa / Penjaga</option>
+                  <option>Orang awam</option>
+                </select>
+              </div>
+            </div>
+            <fieldset>
+              <legend class="block text-xs font-bold text-slate-700 mb-1">Penilaian laman (pilihan)</legend>
+              <div id="komen-bintang" class="flex gap-1" role="radiogroup">
+                <input type="hidden" name="penilaian" value="" />
+              </div>
+            </fieldset>
+            <div>
+              <label for="komen-teks" class="block text-xs font-bold text-slate-700 mb-1">Komen / Maklum Balas</label>
+              <textarea id="komen-teks" name="komen" rows="4" required minlength="5" maxlength="600" placeholder="Tulis komen, cadangan atau penghargaan anda..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-perisai-teal"></textarea>
+              <p class="text-[11px] text-slate-400 text-right"><span id="komen-kira">0</span>/600</p>
+            </div>
+            <button type="submit" id="komen-submit-btn" class="w-full py-3 rounded-xl bg-perisai-teal text-white font-bold text-sm hover:opacity-95 transition flex items-center justify-center gap-2">
+              <i data-lucide="message-square-heart" class="w-4 h-4"></i> Hantar Komen
+            </button>
+            <p id="komen-feedback" class="hidden"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="hubungi" class="py-20 bg-white border-t border-slate-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="bg-perisai-navy rounded-3xl p-8 sm:p-12 lg:p-14 text-white grid lg:grid-cols-12 gap-10 items-center shadow-soft">
@@ -1023,8 +1080,8 @@
           <!-- Objektif Utama -->
           <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <h5 class="text-xs font-extrabold text-perisai-navy uppercase">Objektif Utama PERISAI UUM (Susun ↑ / ↓)</h5>
-              <button type="button" id="add-objective-btn" class="px-3 py-1.5 rounded-lg bg-perisai-navy text-white text-xs font-bold">+ Tambah Objektif</button>
+              <h5 class="text-xs font-extrabold text-perisai-navy uppercase">Matlamat PERISAI UUM (Susun ↑ / ↓)</h5>
+              <button type="button" id="add-objective-btn" class="px-3 py-1.5 rounded-lg bg-perisai-navy text-white text-xs font-bold">+ Tambah Matlamat</button>
             </div>
             <div id="edit-objectives-list" class="space-y-2.5"></div>
           </div>
@@ -1173,6 +1230,10 @@ const SHEETS = {
   // Satu baris sehari: bilangan pelawat (satu pelayar dikira sekali sehari).
   Statistik_Pelawat: [
     'Tarikh', 'Pelawat'
+  ],
+  // Komen pelawat. Hanya baris dengan Status Paparan = 'Papar' dipaparkan di laman web.
+  Maklum_Balas: [
+    'Tarikh/Masa', 'Nama', 'Kategori', 'Penilaian', 'Komen', 'Status Paparan'
   ]
 };
 
@@ -1201,6 +1262,7 @@ function doPost(e) {
 
     if (data.jenis === 'Pendaftaran_Ahli') return simpanAhli_(data);
     if (data.jenis === 'Pertanyaan_Pelawat') return simpanPertanyaan_(data);
+    if (data.jenis === 'Maklum_Balas') return simpanKomen_(data);
     return balas_(false, 'Jenis borang tidak dikenali.');
   } catch (err) {
     console.error(err);
@@ -1215,6 +1277,9 @@ function doGet(e) {
   const params = (e &amp;&amp; e.parameter) ? e.parameter : {};
   if (params.aksi === 'semak') {
     return semakAhli_(params.no_staf || params.check_no || '');
+  }
+  if (params.aksi === 'komen') {
+    return balas_(true, 'Komen pelawat.', { komen: bacaKomen_(30) });
   }
   if (params.aksi === 'pelawat') {
     return balas_(true, 'Statistik pelawat.', { pelawat: bacaPelawat_(30) });
@@ -1459,6 +1524,59 @@ function simpanPertanyaan_(d) {
     '\n\nSoalan:\n' + r.soalan);
 
   return balas_(true, 'Pertanyaan berjaya dihantar.');
+}
+
+/* ---------------------------- Komen pelawat ---------------------------- */
+
+const STATUS_KOMEN = ['Menunggu Semakan', 'Papar', 'Sembunyi'];
+
+// Simpan komen dengan status 'Menunggu Semakan'. AJK tukar kepada 'Papar' dalam
+// sheet Maklum_Balas untuk memaparkannya di laman web.
+function simpanKomen_(d) {
+  const nama = bersih_(d.nama).slice(0, 60);
+  const kategori = bersih_(d.kategori).slice(0, 40);
+  const komen = bersih_(d.komen).slice(0, 600);
+  const nilai = Math.round(Number(d.penilaian) || 0);
+  const penilaian = nilai &gt;= 1 &amp;&amp; nilai &lt;= 5 ? String(nilai) : '';
+  if (!nama || komen.length &lt; 5) {
+    return balas_(false, 'Sila isi nama dan komen (sekurang-kurangnya 5 aksara).');
+  }
+  const sheet = dapatkanSheet_('Maklum_Balas');
+  tambahBaris_(sheet, [new Date(), nama, kategori, penilaian, komen, STATUS_KOMEN[0]]);
+  sheet.getRange(sheet.getLastRow(), 6).setDataValidation(
+    SpreadsheetApp.newDataValidation().requireValueInList(STATUS_KOMEN, true).build());
+
+  notifikasi_('Komen baharu laman web: ' + nama,
+    'Nama: ' + nama + '\nKategori: ' + (kategori || '-') + '\nPenilaian: ' + (penilaian || '-') +
+    '\n\nKomen:\n' + komen +
+    '\n\nUntuk memaparkannya di laman web, tukar Status Paparan kepada "Papar" dalam sheet Maklum_Balas.');
+
+  return balas_(true, 'Komen diterima.');
+}
+
+// Komen berstatus 'Papar', terbaharu dahulu: [{ tarikh, nama, kategori, penilaian, komen }].
+function bacaKomen_(had) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Maklum_Balas');
+  if (!sheet || sheet.getLastRow() &lt; 2) return [];
+  const tajuk = sheet.getRange(1, 1, 1, sheet.getLastColumn()).getValues()[0];
+  const c = function (n) { return tajuk.indexOf(n); };
+  const iT = c('Tarikh/Masa'), iN = c('Nama'), iK = c('Kategori'), iP = c('Penilaian'), iKm = c('Komen'), iS = c('Status Paparan');
+  if (iN &lt; 0 || iKm &lt; 0 || iS &lt; 0) return [];
+  const buang = function (v) { return String(v || '').replace(/^'/, ''); };
+  const hasil = [];
+  const rows = sheet.getRange(2, 1, sheet.getLastRow() - 1, tajuk.length).getValues();
+  for (let i = rows.length - 1; i &gt;= 0 &amp;&amp; hasil.length &lt; had; i--) {
+    const r = rows[i];
+    if (String(r[iS]).trim().toLowerCase() !== 'papar') continue;
+    hasil.push({
+      tarikh: r[iT] instanceof Date ? Utilities.formatDate(r[iT], 'Asia/Kuala_Lumpur', 'yyyy-MM-dd') : '',
+      nama: buang(r[iN]),
+      kategori: iK &gt;= 0 ? buang(r[iK]) : '',
+      penilaian: iP &gt;= 0 ? (Number(r[iP]) || 0) : 0,
+      komen: buang(r[iKm])
+    });
+  }
+  return hasil;
 }
 
 /* ----------------------- Fail borang (JPEG / PDF) ---------------------- */
@@ -2513,6 +2631,7 @@ function sediakanSheet() {
       openArticleFromUrl();
       openRegisterFromUrl();
       syncMemberCountFromSheet();
+      muatKomen();
     }
 
     function openRegisterFromUrl() {
@@ -3875,6 +3994,89 @@ function sediakanSheet() {
         : 'text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl p-3 font-semibold text-center';
     }
 
+    // ===== Komen & Maklum Balas Pelawat =====
+    // Seksyen kekal tersembunyi sehingga Apps Script menyokong ?aksi=komen.
+    let senaraiKomen = [];
+    let komenDipapar = 6;
+    function renderKomen() {
+      const list = document.getElementById('komen-list');
+      const fmtTarikh = function(t) {
+        const b = ['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
+        const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t || '');
+        return m ? (parseInt(m[3], 10) + ' ' + b[parseInt(m[2], 10) - 1] + ' ' + m[1]) : '';
+      };
+      list.innerHTML = senaraiKomen.slice(0, komenDipapar).map(function(k) {
+        const n = Math.max(0, Math.min(5, Math.round(Number(k.penilaian) || 0)));
+        const bintang = n ? '<span class="text-perisai-amber text-sm tracking-tight" aria-label="Penilaian ' + n + ' daripada 5">' + '★'.repeat(n) + '<span class="text-slate-200">' + '★'.repeat(5 - n) + '</span></span>' : '';
+        const awal = String(k.nama || '?').trim().charAt(0).toUpperCase();
+        return '<figure class="bg-white rounded-2xl border border-slate-200/80 shadow-card p-5 flex flex-col gap-3">' +
+          '<blockquote class="text-sm text-slate-700 leading-relaxed flex-1 whitespace-pre-line">' + escapeHtml(k.komen || '') + '</blockquote>' +
+          '<figcaption class="flex items-center gap-3 pt-3 border-t border-slate-100">' +
+            '<span class="w-9 h-9 rounded-full bg-perisai-tealSoft text-perisai-teal font-extrabold text-sm flex items-center justify-center shrink-0" aria-hidden="true">' + escapeHtml(awal) + '</span>' +
+            '<span class="min-w-0 flex-1"><span class="block text-sm font-bold text-perisai-navy truncate">' + escapeHtml(k.nama || '') + '</span>' +
+            '<span class="block text-[11px] text-slate-500">' + escapeHtml([k.kategori, fmtTarikh(k.tarikh)].filter(Boolean).join(' · ')) + '</span></span>' +
+            bintang +
+          '</figcaption>' +
+        '</figure>';
+      }).join('');
+      document.getElementById('komen-empty').classList.toggle('hidden', senaraiKomen.length > 0);
+      document.getElementById('komen-more').classList.toggle('hidden', senaraiKomen.length <= komenDipapar);
+    }
+    async function muatKomen() {
+      const url = siteData.gsheetUrl;
+      if (!url) return;
+      try {
+        const sep = url.indexOf('?') === -1 ? '?' : '&';
+        const res = await fetch(url + sep + 'aksi=komen&t=' + Date.now(), { redirect: 'follow' });
+        const data = await res.json();
+        if (!data || !data.ok || !Array.isArray(data.komen)) return;
+        senaraiKomen = data.komen;
+        renderKomen();
+        document.getElementById('komen').classList.remove('hidden');
+      } catch (e) {}
+    }
+    (function sediakanBorangKomen() {
+      const wrap = document.getElementById('komen-bintang');
+      const input = wrap.querySelector('input[name="penilaian"]');
+      const lukis = function(v) {
+        wrap.querySelectorAll('button').forEach(function(b, i) {
+          b.classList.toggle('text-perisai-amber', i < v);
+          b.classList.toggle('text-slate-300', i >= v);
+          b.setAttribute('aria-checked', String(i + 1 === v));
+        });
+      };
+      for (let i = 1; i <= 5; i++) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.textContent = '★'; b.setAttribute('role', 'radio');
+        b.setAttribute('aria-label', i + ' bintang');
+        b.className = 'text-2xl leading-none text-slate-300 hover:scale-110 transition';
+        b.addEventListener('click', function() { const v = input.value === String(i) ? 0 : i; input.value = v ? String(v) : ''; lukis(v); });
+        wrap.appendChild(b);
+      }
+      const teks = document.getElementById('komen-teks');
+      teks.addEventListener('input', function() { document.getElementById('komen-kira').textContent = teks.value.length; });
+      document.getElementById('komen-more').addEventListener('click', function() { komenDipapar += 6; renderKomen(); });
+      document.getElementById('komen-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn = document.getElementById('komen-submit-btn');
+        const asal = btn.innerHTML;
+        btn.disabled = true; btn.textContent = 'Menghantar...';
+        const fd = new FormData(e.target);
+        const result = await sendToGoogleSheets({
+          jenis: 'Maklum_Balas', laman: fd.get('laman'), nama: fd.get('nama'),
+          kategori: fd.get('kategori'), penilaian: fd.get('penilaian'), komen: fd.get('komen')
+        });
+        if (result.ok) {
+          showFeedback('komen-feedback', true, 'Terima kasih! Komen anda telah diterima dan akan dipaparkan selepas disemak oleh sekretariat.');
+          e.target.reset(); input.value = ''; lukis(0);
+          document.getElementById('komen-kira').textContent = '0';
+        } else {
+          showFeedback('komen-feedback', false, result.message || 'Penghantaran gagal. Sila cuba lagi.');
+        }
+        btn.disabled = false; btn.innerHTML = asal; refreshIcons();
+      });
+    })();
+
     // Hantar Borang Pertanyaan Umum
     document.getElementById('contact-form').addEventListener('submit', async function(e) {
       e.preventDefault();
@@ -4169,7 +4371,7 @@ function sediakanSheet() {
               '<button type="button" onclick="moveArrayItem(\'objectives\',' + idx + ',1)" class="px-2 py-1 rounded bg-slate-50 border text-xs font-bold">↓</button>' +
               '<button type="button" onclick="removeArrayItem(\'objectives\',' + idx + ')" class="px-2 py-1 rounded bg-red-50 text-red-600 text-xs font-bold">✕</button>' +
             '</div>' +
-            '<textarea data-obj-desc="' + idx + '" rows="2" placeholder="Huraian objektif..." class="w-full px-3 py-1.5 rounded border text-xs bg-white">' + escapeHtml(o.desc || '') + '</textarea>' +
+            '<textarea data-obj-desc="' + idx + '" rows="2" placeholder="Huraian matlamat..." class="w-full px-3 py-1.5 rounded border text-xs bg-white">' + escapeHtml(o.desc || '') + '</textarea>' +
           '</div>';
         }).join('');
       }
@@ -4498,7 +4700,7 @@ function sediakanSheet() {
     document.getElementById('add-objective-btn').addEventListener('click', function() {
       syncFormsToSiteData();
       if (!Array.isArray(siteData.objectives)) siteData.objectives = [];
-      siteData.objectives.push({ title: "Objektif Baharu", desc: "Huraian objektif utama PERISAI UUM." });
+      siteData.objectives.push({ title: "Matlamat Baharu", desc: "Huraian matlamat PERISAI UUM." });
       populateCmsForms();
       renderSite();
     });
