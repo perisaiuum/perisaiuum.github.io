@@ -123,6 +123,44 @@
       "desc": "Penyaluran sumbangan kebajikan, alat bantuan pembelajaran khas serta sokongan moral kepada ahli yang memerlukan."
     }
   ],
+  "pastActivities": [
+    {
+      "date": "2026-03-18",
+      "dateLabel": "18 Mac 2026",
+      "tag": "Ceramah Ramadan",
+      "title": "Program Khas Ramadan: Mengejar Istiqomah Kesabaran melalui Insan Istimewa",
+      "venue": "Dalam talian (Webex)",
+      "desc": "Anjuran bersama Jawatankuasa Kebajikan dan Sukan, Pusat Pengajian Pengurusan Teknologi dan Logistik (STML). Ceramah oleh Dr. Mohamad Rushdan Azizan (Institut Aminuddin Baki Cawangan Utara) dengan moderator Dr. Mazri Yaakob, disertai hampir 100 peserta dalam kalangan staf, pelajar dan orang awam.",
+      "image": "aktiviti/program-ramadan-cakna-insan-istimewa-2026.jpg",
+      "imageFit": "contain",
+      "link": "https://uumtoday.com/campus-news/perisai-dan-stml-anjur-program-khas-cakna-insan-istimewa/",
+      "source": "UUM Today"
+    },
+    {
+      "date": "2025-11-04",
+      "dateLabel": "November 2025",
+      "tag": "Jaringan & Penanda Aras",
+      "title": "Lawatan Penanda Aras ke A-Heart UniMAP",
+      "venue": "Universiti Malaysia Perlis (UniMAP)",
+      "desc": "Kunjungan ke Hub Sumber Pendidikan dan Latihan Autisme (A-Heart) UniMAP, susulan lawatan ke Pusat Pemulihan Dalam Komuniti (PDK) USM. Lawatan ini merupakan langkah PERISAI ke arah mewujudkan pusat sokongan setempat di UUM bagi staf dan anak-anak istimewa mereka.",
+      "image": "aktiviti/lawatan-a-heart-unimap-2025.jpg",
+      "imageFit": "cover",
+      "link": "https://uumtoday.com/general-news/perisai-uum-jalin-kerjasama-dengan-a-heart-unimap-demi-kebajikan-anak-istimewa/",
+      "source": "UUM Today"
+    },
+    {
+      "date": "2022-12-20",
+      "dateLabel": "20 Disember 2022",
+      "tag": "Sambutan",
+      "title": "Sambutan Hari OKU Peringkat UUM 2022",
+      "venue": "Auditorium 2, Perpustakaan Sultanah Bahiyah",
+      "desc": "Sambutan julung kali anjuran PERISAI dengan kerjasama Persatuan Kerja Sosial SAPSP dan Unit Latihan Pendaftar UUM, dirasmikan oleh Timbalan Pengarah Jabatan Kebajikan Masyarakat. Program tiga jam ini merangkumi sesi perkongsian bersama JKM, Slot Bicara Anak Syurga, bengkel pengenalan asas terapi dan Bengkel Job Coach.",
+      "image": "aktiviti/sambutan-hari-oku-uum-2022.jpg",
+      "imageFit": "cover",
+      "link": "https://library.uum.edu.my/perisai-anjur-sambutan-hari-oku-buat-kali-pertama/",
+      "source": "Perpustakaan Sultanah Bahiyah UUM"
+    }
+  ],
   "committee": [
     {
       "group": "Pimpinan Utama",
