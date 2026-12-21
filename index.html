@@ -596,12 +596,20 @@
         <img src="Logo Perisai.png" alt="Logo PERISAI" class="w-8 h-8 object-contain bg-white rounded-lg p-1" onerror="this.style.display='none'" />
         <span class="text-sm font-bold text-white">PERISAI UUM</span>
       </div>
-      <p id="visitor-counter" class="hidden text-xs flex items-center gap-1.5" aria-live="polite">
-        <i data-lucide="eye" class="w-3.5 h-3.5 text-slate-500"></i>
-        <span><strong id="visitor-total" class="text-white font-bold">0</strong> pelawat</span>
-        <span class="text-slate-600">&bull;</span>
-        <span><strong id="visitor-today" class="text-white font-bold">0</strong> hari ini</span>
-      </p>
+      <div id="visitor-counter" class="hidden flex items-stretch gap-2" aria-live="polite" aria-label="Kaunter pelawat laman">
+        <div id="visitor-month-box" class="hidden rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 text-center min-w-[5.5rem]">
+          <div id="visitor-month" class="text-lg font-extrabold text-white leading-tight">0</div>
+          <div id="visitor-month-label" class="text-[10px] uppercase tracking-wider text-slate-500">Bulan ini</div>
+        </div>
+        <div class="rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 text-center min-w-[5.5rem]">
+          <div id="visitor-total" class="text-lg font-extrabold text-white leading-tight">0</div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-500">Keseluruhan</div>
+        </div>
+        <div class="rounded-xl bg-slate-900 border border-slate-800 px-3 py-2 text-center min-w-[5.5rem]">
+          <div id="visitor-today" class="text-lg font-extrabold text-white leading-tight">0</div>
+          <div class="text-[10px] uppercase tracking-wider text-slate-500">Hari ini</div>
+        </div>
+      </div>
       <p class="text-xs text-center sm:text-right">
         &copy; <span id="year"></span> Persatuan Staf UUM Yang Mempunyai Anak-Anak Istimewa, Universiti Utara Malaysia. Hak Cipta Terpelihara.
       </p>
@@ -1235,22 +1243,30 @@ function catatLawatan_() {
   }
 }
 
-// { jumlah, hariIni, harian: [{ tarikh, pelawat }] } untuk `hari` hari terakhir (0 = tiada senarai).
+// { jumlah, hariIni, bulanIni, bulan, bulanan: [{ bulan, pelawat }], harian: [{ tarikh, pelawat }] }
+// untuk `hari` hari terakhir (0 = tiada senarai harian). bulanan = semua bulan, terbaharu dahulu.
 function bacaPelawat_(hari) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const sheet = ss.getSheetByName('Statistik_Pelawat');
-  const hasil = { jumlah: 0, hariIni: 0, harian: [] };
+  const hasil = { jumlah: 0, hariIni: 0, bulanIni: 0, bulan: tarikhHariIni_().slice(0, 7), bulanan: [], harian: [] };
   if (!sheet || sheet.getLastRow() &lt; 2) return hasil;
   const hariIni = tarikhHariIni_();
   const peta = {};
+  const petaBulan = {};
   sheet.getRange(2, 1, sheet.getLastRow() - 1, 2).getValues().forEach(function (r) {
     const t = teksTarikh_(r[0]);
     const n = Number(r[1]) || 0;
     if (!t) return;
     hasil.jumlah += n;
     peta[t] = (peta[t] || 0) + n;
+    const b = t.slice(0, 7);
+    petaBulan[b] = (petaBulan[b] || 0) + n;
   });
   hasil.hariIni = peta[hariIni] || 0;
+  hasil.bulanIni = petaBulan[hasil.bulan] || 0;
+  hasil.bulanan = Object.keys(petaBulan).sort().reverse().map(function (b) {
+    return { bulan: b, pelawat: petaBulan[b] };
+  });
   for (let i = hari - 1; i &gt;= 0; i--) {
     const t = Utilities.formatDate(new Date(Date.now() - i * 86400000), 'Asia/Kuala_Lumpur', 'yyyy-MM-dd');
     hasil.harian.push({ tarikh: t, pelawat: peta[t] || 0 });
@@ -2559,6 +2575,13 @@ function sediakanSheet() {
       const fmt = function(n) { return Number(n || 0).toLocaleString('ms-MY'); };
       document.getElementById('visitor-total').textContent = fmt(p.jumlah);
       document.getElementById('visitor-today').textContent = fmt(p.hariIni);
+      if (typeof p.bulanIni === 'number' && p.bulan) {
+        const namaBulan = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+        const bil = parseInt(String(p.bulan).slice(5, 7), 10);
+        document.getElementById('visitor-month').textContent = fmt(p.bulanIni);
+        document.getElementById('visitor-month-label').textContent = namaBulan[bil - 1] || 'Bulan ini';
+        document.getElementById('visitor-month-box').classList.remove('hidden');
+      }
       document.getElementById('visitor-counter').classList.remove('hidden');
     }
 
