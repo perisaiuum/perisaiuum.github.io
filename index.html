@@ -1289,7 +1289,7 @@ function doPost(e) {
   }
 }
 
-// Buka URL /exec untuk semak Web App hidup, jumlah ahli, atau semakan keahlian (?aksi=semak&amp;no_staf=6233).
+// Buka URL /exec untuk semak Web App hidup, jumlah ahli, atau semakan keahlian (?aksi=semak&amp;no_staf=NO_STAF).
 function doGet(e) {
   const params = (e &amp;&amp; e.parameter) ? e.parameter : {};
   if (params.aksi === 'semak') {
