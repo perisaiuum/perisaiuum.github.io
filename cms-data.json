@@ -179,6 +179,18 @@
       ]
     },
     {
+      "date": "2026-06-14",
+      "dateLabel": "14 Jun 2026",
+      "tag": "Mesyuarat Agung",
+      "title": "Mesyuarat Agung PERISAI UUM 2026",
+      "venue": "Bilik Perbincangan Aras 4, Perpustakaan Sultanah Bahiyah",
+      "desc": "Mesyuarat Agung PERISAI UUM bagi tahun 2026.",
+      "image": "",
+      "imageFit": "cover",
+      "link": "",
+      "source": ""
+    },
+    {
       "date": "2026-03-18",
       "dateLabel": "18 Mac 2026",
       "tag": "Ceramah Ramadan",
@@ -201,6 +213,30 @@
       "imageFit": "cover",
       "link": "https://uumtoday.com/general-news/perisai-uum-jalin-kerjasama-dengan-a-heart-unimap-demi-kebajikan-anak-istimewa/",
       "source": "UUM Today"
+    },
+    {
+      "date": "2025-07-15",
+      "dateLabel": "15 Julai 2025",
+      "tag": "Mesyuarat Agung",
+      "title": "Mesyuarat Agung PERISAI UUM Kali Ke-4 (2025)",
+      "venue": "Dalam talian",
+      "desc": "Mesyuarat Agung PERISAI UUM kali keempat, diadakan secara maya.",
+      "image": "",
+      "imageFit": "cover",
+      "link": "",
+      "source": ""
+    },
+    {
+      "date": "2025-04-26",
+      "dateLabel": "26 April 2025",
+      "tag": "Sambutan",
+      "title": "Jamuan Raya Insan Istimewa UUM",
+      "venue": "Dewan INASIS Tradewinds, UUM",
+      "desc": "Jamuan Aidilfitri untuk anak-anak istimewa bersama ibu bapa, bagi merayakan Syawal dan mengeratkan silaturahim keluarga PERISAI.",
+      "image": "",
+      "imageFit": "cover",
+      "link": "",
+      "source": ""
     },
     {
       "date": "2022-12-20",

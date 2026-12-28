@@ -518,6 +518,9 @@
           <span id="announcements-loadmore-text">Lihat Lebih Banyak Hebahan</span>
         </button>
       </div>
+
+      <!-- Senarai semua hebahan mengikut bulan (dijana automatik) -->
+      <div id="announcements-archive" class="mt-14 max-w-4xl mx-auto"></div>
     </div>
   </section>
 
@@ -3709,9 +3712,38 @@ function sediakanSheet() {
       refreshIcons();
     }
 
+    // Senarai semua hebahan mengikut bulan, terbaharu dahulu
+    function renderHebahanArchive(items) {
+      const el = document.getElementById('announcements-archive');
+      if (!el) return;
+      const names = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+      const groups = {};
+      items.forEach(function(item) {
+        const m = /^(\d{4})-(\d{2})-\d{2}$/.exec(item.date.trim());
+        const key = m && names[Number(m[2]) - 1] ? m[1] + '-' + m[2] : '';
+        (groups[key] = groups[key] || []).push(item);
+      });
+      const keys = Object.keys(groups).sort().reverse();
+      el.innerHTML = !items.length ? '' :
+        '<h3 class="text-xl font-extrabold text-perisai-navy text-center mb-5">Semua Hebahan Mengikut Bulan</h3>' +
+        keys.map(function(key, i) {
+          const label = key ? names[Number(key.slice(5)) - 1] + ' ' + key.slice(0, 4) : 'Pengumuman umum';
+          const list = groups[key].slice().sort(function(a, b) { return key ? b.date.localeCompare(a.date) : 0; });
+          return '<details' + (i === 0 ? ' open' : '') + ' class="bg-white rounded-2xl border border-slate-200/80 mb-3 overflow-hidden">' +
+            '<summary class="px-5 py-4 cursor-pointer font-bold text-sm text-perisai-navy">' + label + ' (' + list.length + ')</summary>' +
+            '<ul class="border-t border-slate-100 divide-y divide-slate-100">' + list.map(function(item) {
+              return '<li><button type="button" onclick="openArticleModalBySlug(\'' + item.slug + '\', true)" class="w-full text-left px-5 py-3 flex flex-col sm:flex-row sm:gap-4 hover:bg-slate-50 transition">' +
+                '<span class="sm:w-36 shrink-0 text-xs font-semibold text-slate-500 sm:pt-0.5">' + escapeHtml(item.dateFormatted) + '</span>' +
+                '<span class="text-sm font-semibold text-perisai-navy">' + escapeHtml(item.title) + '</span>' +
+              '</button></li>';
+            }).join('') + '</ul></details>';
+        }).join('');
+    }
+
     function renderHebahanSection() {
       const allItems = getOrderedAnnouncements();
       renderSpotlightBar(allItems);
+      renderHebahanArchive(allItems);
 
       const elFeatured = document.getElementById('announcements-featured');
       const elContainer = document.getElementById('announcements-container');
