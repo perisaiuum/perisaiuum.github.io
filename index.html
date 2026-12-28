@@ -2933,7 +2933,7 @@ function sediakanSheet() {
           const safeLink = /^https?:\/\//i.test(a.link || '') ? a.link : '';
           const fit = a.imageFit === 'contain' ? 'object-contain bg-perisai-navy' : 'object-cover bg-slate-100';
           return '<article class="w-full md:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] bg-white rounded-2xl border border-slate-200/80 shadow-card hover:shadow-soft transition overflow-hidden flex flex-col">' +
-            (a.image ? '<img src="' + escapeHtml(a.image) + '" alt="' + escapeHtml(a.title) + '" loading="lazy" decoding="async" class="w-full aspect-[16/10] ' + fit + '" onerror="this.remove()" />' : '') +
+            (a.image ? '<a href="' + escapeHtml(encodeURI(a.image)) + '" target="_blank" rel="noopener" class="block"><img src="' + escapeHtml(a.image) + '" alt="' + escapeHtml(a.title) + '" loading="lazy" decoding="async" class="w-full aspect-[16/10] ' + fit + '" onerror="this.parentNode.remove()" /></a>' : '') +
             (Array.isArray(a.gallery) && a.gallery.length ? '<div class="grid grid-cols-2 gap-1 pt-1">' + a.gallery.map(function(g, gi) {
               return '<a href="' + escapeHtml(encodeURI(g)) + '" target="_blank" rel="noopener"><img src="' + escapeHtml(encodeURI(g)) + '" alt="' + escapeHtml(a.title + ' - gambar ' + (gi + 2)) + '" loading="lazy" decoding="async" class="w-full aspect-[16/10] object-cover bg-slate-100 hover:opacity-90 transition" onerror="this.parentNode.remove()" /></a>';
             }).join('') + '</div>' : '') +
