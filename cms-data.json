@@ -108,6 +108,42 @@
   ],
   "pastActivities": [
     {
+      "date": "2026-12-16",
+      "dateLabel": "16 Disember 2026",
+      "tag": "Mesyuarat AJK",
+      "title": "Mesyuarat Jawatankuasa PERISAI UUM Kali 3/2026",
+      "venue": "Bilik Mesyuarat Utama, Perpustakaan Sultanah Bahiyah (Bangunan Tambahan)",
+      "desc": "Mesyuarat Ahli Jawatankuasa PERISAI UUM kali ketiga bagi tahun 2026.",
+      "image": "",
+      "imageFit": "cover",
+      "link": "",
+      "source": ""
+    },
+    {
+      "date": "2026-11-23",
+      "dateLabel": "23 November 2026",
+      "tag": "Mesyuarat AJK",
+      "title": "Mesyuarat Jawatankuasa PERISAI UUM Kali 2/2026",
+      "venue": "",
+      "desc": "Mesyuarat Ahli Jawatankuasa PERISAI UUM kali kedua bagi tahun 2026.",
+      "image": "",
+      "imageFit": "cover",
+      "link": "",
+      "source": ""
+    },
+    {
+      "date": "2026-08-06",
+      "dateLabel": "6 Ogos 2026",
+      "tag": "Mesyuarat AJK",
+      "title": "Mesyuarat Jawatankuasa PERISAI UUM Kali 1/2026",
+      "venue": "Anjung Tamu UUM",
+      "desc": "Mesyuarat Ahli Jawatankuasa PERISAI UUM kali pertama bagi tahun 2026.",
+      "image": "",
+      "imageFit": "cover",
+      "link": "",
+      "source": ""
+    },
+    {
       "date": "2026-03-18",
       "dateLabel": "18 Mac 2026",
       "tag": "Ceramah Ramadan",
