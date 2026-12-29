@@ -2239,6 +2239,11 @@ function sediakanSheet() {
         </div>
 
         <!-- Butang Tindakan Bawah -->
+        <div id="cms-draf-lapuk" class="hidden w-full px-4 py-3 bg-amber-50 border-t border-amber-200 text-xs text-amber-900">
+          <b>Draf lama dijumpai dalam pelayar ini.</b> Draf ini dibuat sebelum kandungan live yang terkini, jadi ia tidak digunakan. Muat turun jika ada suntingan yang masih diperlukan, kemudian buang.
+          <button type="button" id="draf-muat-turun-btn" class="ml-2 px-3 py-1 rounded-lg bg-white border border-amber-300 font-bold">Muat Turun Draf</button>
+          <button type="button" id="draf-buang-btn" class="ml-1 px-3 py-1 rounded-lg bg-amber-600 text-white font-bold">Buang Draf</button>
+        </div>
         <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
           <span id="cms-status-msg" class="text-xs font-bold text-perisai-teal"></span>
           <div class="flex flex-wrap gap-2.5">
@@ -2607,22 +2612,42 @@ function sediakanSheet() {
 
     let siteData = JSON.parse(JSON.stringify(defaultData));
 
-    // Muatkan data dari cms-data.json atau localStorage jika wujud
+    // Laman sentiasa memaparkan cms-data.json terkini. Draf pratonton dalam pelayar hanya
+    // digunakan semasa sesi admin, dan hanya jika kandungan live belum berubah sejak draf dibuat.
+    const KUNCI_DRAF = 'perisai_site_draft';
+    let asasCms = null;      // salinan cms-data.json yang menjadi asas suntingan semasa
+    let drafLapuk = false;
+
+    function bacaDraf() {
+      try {
+        const d = JSON.parse(localStorage.getItem(KUNCI_DRAF) || 'null');
+        return d && typeof d === 'object' ? d : null;
+      } catch (e) { return null; }
+    }
+
+    function simpanDraf() {
+      try {
+        localStorage.setItem(KUNCI_DRAF, JSON.stringify({ versi: 2, asas: asasCms, data: siteData }));
+        return true;
+      } catch (e) { return false; }
+    }
+
     async function loadSiteData() {
-      const localDraft = localStorage.getItem('perisai_site_draft');
-      if (localDraft) {
-        try {
-          const parsed = JSON.parse(localDraft);
-          siteData = Object.assign({}, defaultData, parsed);
-        } catch (e) {}
-      } else {
-        try {
-          const res = await fetch('cms-data.json?t=' + Date.now());
-          if (res.ok) {
-            const remoteData = await res.json();
-            siteData = Object.assign({}, defaultData, remoteData);
-          }
-        } catch (e) {}
+      try {
+        const res = await fetch('cms-data.json?t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          const remoteData = await res.json();
+          asasCms = JSON.stringify(remoteData);
+          siteData = Object.assign({}, defaultData, remoteData);
+        }
+      } catch (e) {}
+      const draf = bacaDraf();
+      if (draf && getAdminSession()) {
+        if (draf.versi === 2 && draf.data && asasCms && draf.asas === asasCms) {
+          siteData = Object.assign({}, defaultData, draf.data);
+        } else {
+          drafLapuk = true;
+        }
       }
       applyTheme(siteData.theme || defaultData.theme);
       renderSite();
@@ -4385,8 +4410,31 @@ function sediakanSheet() {
       loginView.classList.add('hidden');
       dashView.classList.remove('hidden');
       populateCmsForms();
+      paparAmaranDraf();
       refreshIcons();
     }
+
+    function paparAmaranDraf() {
+      document.getElementById('cms-draf-lapuk').classList.toggle('hidden', !drafLapuk);
+    }
+
+    document.getElementById('draf-muat-turun-btn').addEventListener('click', function() {
+      const draf = bacaDraf();
+      if (!draf) return;
+      const url = URL.createObjectURL(new Blob([JSON.stringify(draf.versi === 2 ? draf.data : draf, null, 2)], { type: 'application/json' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'perisai-draf-lama.json';
+      a.click();
+      setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    });
+
+    document.getElementById('draf-buang-btn').addEventListener('click', function() {
+      localStorage.removeItem(KUNCI_DRAF);
+      drafLapuk = false;
+      paparAmaranDraf();
+      document.getElementById('cms-status-msg').textContent = 'Draf lama telah dibuang. Kandungan live tidak terjejas.';
+    });
 
     function checkHashTrigger() {
       if (window.location.hash === '#admin') {
@@ -5295,9 +5343,10 @@ function sediakanSheet() {
     // Pratonton Perubahan
     document.getElementById('save-local-btn').addEventListener('click', function() {
       syncFormsToSiteData();
-      try {
-        localStorage.setItem('perisai_site_draft', JSON.stringify(siteData));
-      } catch (e) {}
+      if (simpanDraf()) {
+        drafLapuk = false;
+        paparAmaranDraf();
+      }
       applyTheme(siteData.theme);
       renderSite();
       document.getElementById('cms-status-msg').textContent = 'Pratonton dikemas kini! Klik "Terbit Terus ke GitHub" untuk simpan kekal.';
@@ -5592,21 +5641,34 @@ function sediakanSheet() {
       statusEl.textContent = 'Sedang menerbitkan perubahan ke GitHub...';
 
       try {
+        // Jangan tulis ganti kandungan yang lebih baharu daripada asas suntingan ini
+        const apiUrl = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/cms-data.json';
+        const getRes = await fetch(apiUrl, {
+          cache: 'no-store',
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (!getRes.ok) {
+          statusEl.textContent = 'Penerbitan dihentikan: kandungan semasa di GitHub tidak dapat disemak (ralat ' + getRes.status + '). Semak token dan nama repositori.';
+          return;
+        }
+        const fileInfo = await getRes.json();
+        const sha = fileInfo.sha;
+        let kandunganGithub = null;
+        try {
+          kandunganGithub = JSON.stringify(JSON.parse(decodeURIComponent(escape(atob(String(fileInfo.content || '').replace(/\s+/g, ''))))));
+        } catch (e) {}
+        if (!asasCms || kandunganGithub !== asasCms) {
+          const disimpan = simpanDraf();
+          statusEl.textContent = 'Penerbitan dihentikan: website telah dikemas kini sejak panel ini dibuka, jadi menerbitkan sekarang akan memadam kandungan baharu. ' +
+            (disimpan ? 'Suntingan anda disimpan sebagai draf. ' : 'Salin suntingan anda dahulu. ') +
+            'Muat semula laman (tunggu ~1 minit jika baru diterbitkan), kemudian buat suntingan semula.';
+          return;
+        }
+
         const uploadedCount = await uploadPendingAjkPhotosToGithub(owner, repo, token, statusEl);
         const uploadedPosters = await uploadPendingPostersToGithub(owner, repo, token, statusEl);
         if (uploadedCount + uploadedPosters > 0) {
           statusEl.textContent = (uploadedCount + uploadedPosters) + ' gambar/poster dimuat naik. Sedang menyimpan cms-data.json...';
-        }
-
-        const apiUrl = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/cms-data.json';
-        let sha = null;
-
-        const getRes = await fetch(apiUrl, {
-          headers: { 'Authorization': 'Bearer ' + token }
-        });
-        if (getRes.ok) {
-          const fileInfo = await getRes.json();
-          sha = fileInfo.sha;
         }
 
         const jsonStr = JSON.stringify(siteData, null, 2);
@@ -5616,7 +5678,7 @@ function sediakanSheet() {
           message: 'Kemas kini kandungan & tema PERISAI UUM melalui Panel Admin',
           content: contentBase64
         };
-        if (sha) bodyPayload.sha = sha;
+        bodyPayload.sha = sha;
 
         const putRes = await fetch(apiUrl, {
           method: 'PUT',
@@ -5628,10 +5690,13 @@ function sediakanSheet() {
         });
 
         if (putRes.ok) {
+          asasCms = JSON.stringify(JSON.parse(jsonStr));
           try {
             await syncArticlePagesToGithub(owner, repo, token, statusEl);
           } catch (e) {}
-          localStorage.removeItem('perisai_site_draft');
+          localStorage.removeItem(KUNCI_DRAF);
+          drafLapuk = false;
+          paparAmaranDraf();
           populateCmsForms();
           renderSite();
           statusEl.textContent = 'Berjaya diterbitkan ke GitHub! Laman web & pratonton pautan artikel akan dikemas kini dalam ~1 minit.';
