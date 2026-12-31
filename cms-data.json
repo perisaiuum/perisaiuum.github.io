@@ -251,6 +251,43 @@
       "source": "Perpustakaan Sultanah Bahiyah UUM"
     }
   ],
+  "partners": [
+    {
+      "type": "Rakan Kerjasama",
+      "name": "Jawatankuasa Penaja PPDK UUM",
+      "note": "Webinar Perkongsian Amalan Terbaik PPDK@Universiti, Ogos 2026",
+      "link": "",
+      "logo": ""
+    },
+    {
+      "type": "Rakan Kerjasama",
+      "name": "Pusat Pengajian Pengurusan Teknologi dan Logistik (STML), UUM",
+      "note": "Program Khas Ramadan, Mac 2026",
+      "link": "",
+      "logo": ""
+    },
+    {
+      "type": "Rakan Kerjasama",
+      "name": "A-Heart UniMAP",
+      "note": "Lawatan penanda aras, November 2025",
+      "link": "",
+      "logo": ""
+    },
+    {
+      "type": "Rakan Kerjasama",
+      "name": "Persatuan Kerja Sosial SAPSP, UUM",
+      "note": "Sambutan Hari OKU Peringkat UUM 2022",
+      "link": "",
+      "logo": ""
+    },
+    {
+      "type": "Rakan Kerjasama",
+      "name": "Unit Latihan Pendaftar UUM",
+      "note": "Sambutan Hari OKU Peringkat UUM 2022",
+      "link": "",
+      "logo": ""
+    }
+  ],
   "faq": [
     {
       "q": "Apakah PERISAI UUM?",

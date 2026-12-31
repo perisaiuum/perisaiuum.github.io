@@ -203,6 +203,7 @@
             <span>Hebahan</span>
             <span class="w-1.5 h-1.5 rounded-full bg-perisai-amber animate-pulse" aria-hidden="true"></span>
           </a>
+          <a href="#rakan" class="hover:text-perisai-teal transition whitespace-nowrap">Rakan</a>
           <a href="#hubungi" class="hover:text-perisai-teal transition whitespace-nowrap">Hubungi</a>
 
           <span class="h-5 w-px bg-slate-200 mx-0.5" aria-hidden="true"></span>
@@ -235,6 +236,7 @@
         <span>Hebahan &amp; Artikel</span>
         <span class="px-2 py-0.5 rounded-full bg-perisai-amberSoft text-amber-900 text-[10px] font-bold">Terkini</span>
       </a>
+      <a href="#rakan" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">Penaja &amp; Rakan Kerjasama</a>
       <a href="#hubungi" class="block px-3 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-slate-50">Hubungi</a>
       <a href="semakan.html" class="flex items-center gap-2 px-3 py-2.5 rounded-xl font-bold text-perisai-navy bg-perisai-tealSoft/70 hover:bg-perisai-tealSoft">
         <i data-lucide="badge-check" class="w-4 h-4 text-perisai-teal"></i> Semak Status Keahlian
@@ -578,6 +580,27 @@
             <p id="komen-feedback" class="hidden"></p>
           </form>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Penaja, Rakan Kerjasama & Iklan (siteData.partners) -->
+  <section id="rakan" class="py-20 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-perisai-teal font-bold text-xs uppercase tracking-widest">Penghargaan</span>
+        <h2 class="text-3xl font-extrabold text-perisai-navy mt-2">Penaja &amp; Rakan Kerjasama</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base">Setinggi-tinggi penghargaan kepada pihak yang pernah menaja atau bekerjasama dengan PERISAI UUM.</p>
+      </div>
+      <div id="partners-container" class="space-y-10"></div>
+      <div class="mt-10 rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+        <div>
+          <h3 class="text-base font-extrabold text-perisai-navy">Ruangan Penaja &amp; Iklan</h3>
+          <p class="text-sm text-slate-600 mt-1 leading-relaxed">Organisasi yang berminat untuk menaja, beriklan atau bekerjasama dengan PERISAI UUM boleh menghubungi pihak sekretariat.</p>
+        </div>
+        <a id="partners-contact" href="#hubungi" class="shrink-0 px-5 py-3 rounded-xl bg-perisai-navy text-white font-bold text-sm hover:opacity-95 transition inline-flex items-center gap-2">
+          <i data-lucide="mail" class="w-4 h-4 text-perisai-amber"></i> Hubungi Sekretariat
+        </a>
       </div>
     </div>
   </section>
@@ -951,6 +974,7 @@
           <button class="cms-tab-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700" data-tab="tab-program">📅 Program</button>
           <button class="cms-tab-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700" data-tab="tab-ajk">👥 Jawatankuasa</button>
           <button class="cms-tab-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700" data-tab="tab-hebahan">📢 Hebahan</button>
+          <button class="cms-tab-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700" data-tab="tab-rakan">🤝 Penaja &amp; Rakan</button>
           <button class="cms-tab-btn px-3 py-2 rounded-lg bg-slate-100 text-slate-700" data-tab="tab-faq">🤖 Bot FAQ</button>
           <button class="cms-tab-btn px-3 py-2 rounded-lg bg-emerald-100 text-emerald-800" data-tab="tab-sheets">📊 Google Sheets / Excel</button>
           <button class="cms-tab-btn px-3 py-2 rounded-lg bg-amber-100 text-amber-800" data-tab="tab-github">⚙️ GitHub &amp; Keselamatan</button>
@@ -1114,6 +1138,13 @@
             <div id="edit-past-list" class="space-y-3"></div>
             <button type="button" id="add-past-btn" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-bold">+ Tambah Aktiviti Lepas</button>
           </div>
+        </div>
+
+        <!-- Tab: Penaja & Rakan Kerjasama -->
+        <div id="tab-rakan" class="cms-tab-panel hidden space-y-4 max-h-[60vh] overflow-y-auto pr-1">
+          <p class="text-[11px] text-slate-500 leading-relaxed">Senarai penaja, rakan kerjasama dan iklan. Logo boleh dimuat naik di sini (PNG berlatar putih atau lutsinar paling sesuai). Jika tiada logo, nama organisasi dipaparkan sahaja. Pastikan kebenaran menggunakan logo telah diperoleh.</p>
+          <div id="edit-partners-list" class="space-y-3"></div>
+          <button type="button" id="add-partner-btn" class="px-4 py-2 rounded-lg bg-slate-800 text-white text-xs font-bold">+ Tambah Penaja / Rakan / Iklan</button>
         </div>
 
         <!-- Tab: Bot FAQ -->
@@ -2594,6 +2625,7 @@ function sediakanSheet() {
           subGroup: ""
         }
       ],
+      partners: [],
       pastActivities: [{"date": "2026-03-18", "dateLabel": "18 Mac 2026", "tag": "Ceramah Ramadan", "title": "Program Khas Ramadan: Mengejar Istiqomah Kesabaran melalui Insan Istimewa", "venue": "Dalam talian (Webex)", "desc": "Anjuran bersama Jawatankuasa Kebajikan dan Sukan, Pusat Pengajian Pengurusan Teknologi dan Logistik (STML). Ceramah oleh Dr. Mohamad Rushdan Azizan (Institut Aminuddin Baki Cawangan Utara) dengan moderator Dr. Mazri Yaakob, disertai hampir 100 peserta dalam kalangan staf, pelajar dan orang awam.", "image": "aktiviti/program-ramadan-cakna-insan-istimewa-2026.jpg", "imageFit": "contain", "link": "https://uumtoday.com/campus-news/perisai-dan-stml-anjur-program-khas-cakna-insan-istimewa/", "source": "UUM Today"}, {"date": "2025-11-04", "dateLabel": "November 2025", "tag": "Jaringan & Penanda Aras", "title": "Lawatan Penanda Aras ke A-Heart UniMAP", "venue": "Universiti Malaysia Perlis (UniMAP)", "desc": "Kunjungan ke Hub Sumber Pendidikan dan Latihan Autisme (A-Heart) UniMAP, susulan lawatan ke Pusat Pemulihan Dalam Komuniti (PDK) USM. Lawatan ini merupakan langkah PERISAI ke arah mewujudkan pusat sokongan setempat di UUM bagi staf dan anak-anak istimewa mereka.", "image": "aktiviti/lawatan-a-heart-unimap-2025.jpg", "imageFit": "cover", "link": "https://uumtoday.com/general-news/perisai-uum-jalin-kerjasama-dengan-a-heart-unimap-demi-kebajikan-anak-istimewa/", "source": "UUM Today"}, {"date": "2022-12-20", "dateLabel": "20 Disember 2022", "tag": "Sambutan", "title": "Sambutan Hari OKU Peringkat UUM 2022", "venue": "Auditorium 2, Perpustakaan Sultanah Bahiyah", "desc": "Sambutan julung kali anjuran PERISAI dengan kerjasama Persatuan Kerja Sosial SAPSP dan Unit Latihan Pendaftar UUM, dirasmikan oleh Timbalan Pengarah Jabatan Kebajikan Masyarakat. Program tiga jam ini merangkumi sesi perkongsian bersama JKM, Slot Bicara Anak Syurga, bengkel pengenalan asas terapi dan Bengkel Job Coach.", "image": "aktiviti/sambutan-hari-oku-uum-2022-kumpulan.jpg", "imageFit": "cover", "link": "https://library.uum.edu.my/perisai-anjur-sambutan-hari-oku-buat-kali-pertama/", "source": "Perpustakaan Sultanah Bahiyah UUM"}],
       faq: [{"q": "Apakah PERISAI UUM?", "keywords": "apakah perisai, apa itu perisai, perisai uum, persatuan, tentang, latar belakang", "a": "PERISAI UUM ialah Persatuan Staf Universiti Utara Malaysia Yang Mempunyai Anak-Anak Istimewa, iaitu persatuan kebajikan dan jaringan sokongan bagi staf UUM yang dikurniakan anak-anak istimewa. Persatuan ini menyokong ibu bapa melalui sokongan moral, perkongsian ilmu intervensi dan terapi, serta advokasi kemudahan inklusif di kampus.", "actionLabel": "Baca tentang kami", "actionHref": "#tentang"}, {"q": "Siapa yang layak menjadi ahli?", "keywords": "layak, syarat, kelayakan, siapa boleh, boleh sertai, ahli, keahlian", "a": "Keahlian PERISAI UUM terbuka kepada semua staf Universiti Utara Malaysia yang mempunyai anak-anak istimewa.", "actionLabel": "Daftar sebagai ahli", "actionHref": "daftar"}, {"q": "Bagaimana cara mendaftar sebagai ahli?", "keywords": "daftar, pendaftaran, borang, mohon, permohonan, register, sertai, join", "a": "Pendaftaran dibuat secara dalam talian melalui Borang Pendaftaran Ahli Baharu. Maklumat yang diperlukan ialah nama penuh, No. Staf UUM, e-mel rasmi UUM, nombor telefon, PTJ, kategori anak istimewa dan status Kad OKU JKM. Imbasan borang keahlian yang ditandatangani boleh dimuat naik (JPEG atau PDF, pilihan).", "actionLabel": "Buka borang pendaftaran", "actionHref": "daftar"}, {"q": "Bagaimana menyemak status keahlian?", "keywords": "semak, status, aktif, tidak aktif, no ahli, nombor keahlian, semakan", "a": "Status keahlian boleh disemak di halaman Semakan Keahlian dengan memasukkan No. Staf UUM.", "actionLabel": "Semak status keahlian", "actionHref": "semakan.html"}, {"q": "Berapakah yuran keahlian?", "keywords": "yuran, bayar, bayaran, fee, harga, kos, berapa", "a": "Yuran keahlian PERISAI UUM ialah RM10 setahun. Untuk maklumat cara bayaran, sila hubungi sekretariat PERISAI UUM di {email}.", "actionLabel": "Hubungi sekretariat", "actionHref": "#hubungi"}, {"q": "Bagaimana mendaftar Kad OKU JKM?", "keywords": "kad oku, oku, jkm, mydaftaroku, kebajikan masyarakat, daftar anak", "a": "Pendaftaran Kad OKU dibuat dengan Jabatan Kebajikan Masyarakat (JKM), sama ada di kaunter JKM atau secara dalam talian melalui MyDaftarOKU. Sekretariat PERISAI UUM sedia membantu ahli dalam urusan rujukan pendaftaran ini.", "actionLabel": "", "actionHref": ""}, {"q": "Apakah program akan datang?", "keywords": "program, aktiviti, bengkel, terapi, hari keluarga, ziarah, acara, majlis, akan datang, bila", "a": "Program akan datang PERISAI UUM: {program}. Tarikh akan dimaklumkan melalui bahagian Hebahan. Aktiviti yang telah dilaksanakan boleh dilihat di bahagian Program.", "actionLabel": "Lihat program", "actionHref": "#program"}, {"q": "Di mana boleh membaca panduan dan artikel?", "keywords": "artikel, panduan, hebahan, berita, info, maklumat, bacaan", "a": "Panduan dan artikel berkaitan hak, kemudahan, pendidikan dan kesejahteraan keluarga anak istimewa diterbitkan di bahagian Hebahan & Artikel. Taip topik yang dicari (contohnya “cukai” atau “terapi”) dan artikel berkaitan akan dicadangkan.", "actionLabel": "Buka Hebahan", "actionHref": "#hebahan"}, {"q": "Bagaimana menghubungi PERISAI UUM?", "keywords": "hubungi, emel, email, e-mel, alamat, telefon, contact, sekretariat, pejabat", "a": "Sekretariat PERISAI UUM boleh dihubungi melalui e-mel {email}. Alamat: {alamat}. Pertanyaan juga boleh dihantar melalui borang Tanya Soalan.", "actionLabel": "Borang Tanya Soalan", "actionHref": "#hubungi"}, {"q": "Bolehkah saya memberi komen atau cadangan?", "keywords": "komen, cadangan, maklum balas, feedback, pandangan, aduan", "a": "Boleh. Komen dan cadangan boleh dihantar melalui ruangan Komen & Maklum Balas. Setiap komen disemak oleh sekretariat sebelum dipaparkan.", "actionLabel": "Tulis komen", "actionHref": "#komen"}],
       announcements: [
@@ -2979,6 +3011,9 @@ function sediakanSheet() {
         }).join('');
       }
 
+      // Render Penaja, Rakan Kerjasama & Iklan
+      renderPartnersSection();
+
       // Render AJK (Hierarki Direktori ala UUMIT)
       renderCommitteeSection();
 
@@ -2991,6 +3026,35 @@ function sediakanSheet() {
     // =====================================================================
     // LOGIK DIREKTORI & HIERARKI JAWATANKUASA (ALA DIREKTORI UUMIT)
     // =====================================================================
+    const JENIS_RAKAN = ['Penaja', 'Rakan Kerjasama', 'Iklan'];
+
+    function renderPartnersSection() {
+      const el = document.getElementById('partners-container');
+      if (!el) return;
+      const list = (siteData.partners || []).filter(function(r) { return r && r.name; });
+      el.innerHTML = JENIS_RAKAN.map(function(jenis) {
+        const items = list.filter(function(r) { return (JENIS_RAKAN.indexOf(r.type) === -1 ? 'Rakan Kerjasama' : r.type) === jenis; });
+        if (!items.length) return '';
+        const iklan = jenis === 'Iklan';
+        return '<div>' +
+          '<h3 class="text-center text-sm font-extrabold text-perisai-navy mb-5">' + jenis + '</h3>' +
+          '<div class="flex flex-wrap justify-center gap-5">' + items.map(function(r) {
+            const link = /^https?:\/\//i.test(r.link || '') ? r.link : '';
+            const kelas = 'w-full ' + (iklan ? 'md:w-[calc(50%-0.625rem)]' : 'sm:w-[calc(50%-0.625rem)] lg:w-[calc(25%-0.9375rem)]') +
+              ' bg-white rounded-2xl border border-slate-200/80 shadow-card p-5 flex flex-col items-center text-center' + (link ? ' hover:shadow-soft hover:border-perisai-teal/40 transition' : '');
+            const isi =
+              (r.logo ? '<img src="' + escapeHtml(r.logo) + '" alt="Logo ' + escapeHtml(r.name) + '" loading="lazy" decoding="async" class="w-full ' + (iklan ? 'max-h-64' : 'h-24') + ' object-contain mb-4" onerror="this.remove()" />' : '') +
+              '<p class="text-sm font-extrabold text-perisai-navy leading-snug">' + escapeHtml(r.name) + '</p>' +
+              (r.note ? '<p class="text-xs text-slate-500 mt-2 leading-relaxed">' + escapeHtml(r.note) + '</p>' : '');
+            return link
+              ? '<a href="' + escapeHtml(link) + '" target="_blank" rel="noopener' + (jenis === 'Rakan Kerjasama' ? '' : ' sponsored') + '" class="' + kelas + '">' + isi + '</a>'
+              : '<div class="' + kelas + '">' + isi + '</div>';
+          }).join('') + '</div></div>';
+      }).join('');
+      const btn = document.getElementById('partners-contact');
+      if (btn && siteData.contactEmail) btn.href = 'mailto:' + siteData.contactEmail + '?subject=' + encodeURIComponent('Penajaan / Kerjasama dengan PERISAI UUM');
+    }
+
     let activeCommitteeGroup = 'semua';
     let cmsAjkGroupFilter = 'semua';
     let draggedCommitteeIdx = null;
@@ -4640,6 +4704,29 @@ function sediakanSheet() {
         '</div>';
       }).join('');
 
+      const elRakanEd = document.getElementById('edit-partners-list');
+      if (elRakanEd) elRakanEd.innerHTML = (siteData.partners || []).map(function(r, idx) {
+        const belumTerbit = String(r.logo || '').indexOf('data:image/') === 0;
+        const f = function(key, ph, cls) { return '<input type="text" data-rakan-' + key + '="' + idx + '" value="' + escapeHtml(r[key] || '') + '" placeholder="' + ph + '" class="' + cls + ' px-2.5 py-1.5 rounded border text-xs bg-white" />'; };
+        return '<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">' +
+          '<div class="flex flex-wrap gap-2 items-center">' +
+            '<select data-rakan-type="' + idx + '" class="px-2 py-1.5 rounded border text-xs bg-white">' + JENIS_RAKAN.map(function(j) { return '<option' + (r.type === j ? ' selected' : '') + '>' + j + '</option>'; }).join('') + '</select>' +
+            f('name', 'Nama organisasi', 'flex-1 min-w-[10rem] font-bold') +
+            '<button type="button" onclick="moveArrayItem(\'partners\',' + idx + ',-1)" class="px-2 py-1 rounded bg-white border text-xs font-bold">↑</button>' +
+            '<button type="button" onclick="moveArrayItem(\'partners\',' + idx + ',1)" class="px-2 py-1 rounded bg-white border text-xs font-bold">↓</button>' +
+            '<button type="button" onclick="removeArrayItem(\'partners\',' + idx + ')" class="px-2 py-1 rounded bg-red-50 text-red-600 text-xs font-bold">✕</button>' +
+          '</div>' +
+          f('note', 'Catatan (cth. Penaja Jamuan Raya 2026)', 'w-full') +
+          f('link', 'Pautan laman web (https://...), pilihan', 'w-full') +
+          '<div class="flex flex-wrap gap-2 items-center">' +
+            (r.logo ? '<img src="' + escapeHtml(r.logo) + '" alt="" class="h-10 w-16 object-contain bg-white border rounded" />' : '') +
+            '<input type="text" data-rakan-logo="' + idx + '" data-pending-upload="' + (belumTerbit ? '1' : '0') + '"' + (belumTerbit ? ' readonly' : '') + ' value="' + (belumTerbit ? '(Logo baharu, belum diterbitkan)' : escapeHtml(r.logo || '')) + '" placeholder="Logo (rakan/nama.png), pilihan" class="flex-1 min-w-[10rem] px-2.5 py-1.5 rounded border text-xs bg-white" />' +
+            '<label class="px-3 py-1.5 rounded bg-perisai-teal text-white text-xs font-bold cursor-pointer">Muat Naik Logo<input type="file" accept="image/*" class="hidden" onchange="handlePartnerLogoUpload(this,' + idx + ')" /></label>' +
+            (r.logo ? '<button type="button" onclick="clearPartnerLogo(' + idx + ')" class="px-2 py-1.5 rounded bg-red-50 text-red-600 text-xs font-bold">Buang Logo</button>' : '') +
+          '</div>' +
+        '</div>';
+      }).join('');
+
       const elPastEd = document.getElementById('edit-past-list');
       if (elPastEd) elPastEd.innerHTML = (siteData.pastActivities || []).map(function(a, idx) {
         const f = function(key, ph, cls) { return '<input type="text" data-past-' + key + '="' + idx + '" value="' + escapeHtml(a[key] || '') + '" placeholder="' + ph + '" class="' + cls + ' px-2.5 py-1.5 rounded border text-xs bg-white" />'; };
@@ -4889,6 +4976,14 @@ function sediakanSheet() {
         });
       });
 
+      (siteData.partners || []).forEach(function(r, i) {
+        if (!document.querySelector('[data-rakan-name="' + i + '"]')) return;
+        ['type', 'name', 'note', 'link', 'logo'].forEach(function(k) {
+          const el = document.querySelector('[data-rakan-' + k + '="' + i + '"]');
+          if (el && el.getAttribute('data-pending-upload') !== '1') r[k] = el.value.trim();
+        });
+      });
+
       (siteData.pastActivities || []).forEach(function(a, i) {
         if (!document.querySelector('[data-past-title="' + i + '"]')) return;
         ['date', 'dateLabel', 'tag', 'title', 'venue', 'desc', 'image', 'imageFit', 'link', 'source'].forEach(function(k) {
@@ -4974,6 +5069,13 @@ function sediakanSheet() {
       syncFormsToSiteData();
       if (!Array.isArray(siteData.faq)) siteData.faq = [];
       siteData.faq.push({ q: 'Soalan baharu?', keywords: '', a: '', actionLabel: '', actionHref: '' });
+      populateCmsForms();
+    });
+
+    document.getElementById('add-partner-btn').addEventListener('click', function() {
+      syncFormsToSiteData();
+      if (!Array.isArray(siteData.partners)) siteData.partners = [];
+      siteData.partners.push({ type: 'Penaja', name: 'Nama Organisasi', note: '', link: '', logo: '' });
       populateCmsForms();
     });
 
@@ -5503,6 +5605,80 @@ function sediakanSheet() {
       return uploaded;
     }
 
+    async function handlePartnerLogoUpload(inputEl, idx) {
+      const file = inputEl && inputEl.files && inputEl.files[0];
+      if (!file) return;
+      const statusEl = document.getElementById('cms-status-msg');
+      statusEl.textContent = 'Memproses logo...';
+      try {
+        syncFormsToSiteData();
+        const dataUrl = await processPosterImageFile(file);
+        if (siteData.partners && siteData.partners[idx]) siteData.partners[idx].logo = dataUrl;
+        populateCmsForms();
+        renderSite();
+        statusEl.textContent = 'Logo dimuatkan! Klik "Terbit Terus ke GitHub (Live)" untuk simpan kekal.';
+      } catch (err) {
+        statusEl.textContent = 'Ralat logo: ' + (err.message || 'Gagal memproses fail.');
+      }
+      inputEl.value = '';
+    }
+
+    function clearPartnerLogo(idx) {
+      syncFormsToSiteData();
+      if (siteData.partners && siteData.partners[idx]) siteData.partners[idx].logo = '';
+      populateCmsForms();
+      renderSite();
+    }
+
+    async function uploadPendingPartnerLogosToGithub(owner, repo, token, statusEl) {
+      const list = siteData.partners || [];
+      let uploaded = 0;
+      for (let i = 0; i < list.length; i++) {
+        const a = list[i];
+        if (!a.logo || a.logo.indexOf('data:image/') !== 0) continue;
+        const commaIdx = a.logo.indexOf(',');
+        if (commaIdx === -1) continue;
+        const isPng = a.logo.indexOf('data:image/png') === 0;
+        const ext = isPng ? 'png' : 'jpg';
+        const base64Body = a.logo.slice(commaIdx + 1);
+        const slug = makeAnnouncementSlug((a.type || 'rakan') + ' ' + (a.name || (i + 1)), i);
+        const repoFilePath = 'rakan/' + slug + '.' + ext;
+        statusEl.textContent = 'Memuat naik logo: ' + (a.name || slug) + '...';
+
+        const imgApiUrl = 'https://api.github.com/repos/' + owner + '/' + repo + '/contents/' + repoFilePath;
+        let imgSha = null;
+        const imgGet = await fetch(imgApiUrl, {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        if (imgGet.ok) {
+          const info = await imgGet.json();
+          imgSha = info.sha;
+        }
+
+        const imgPayload = {
+          message: 'Kemas kini logo rakan: ' + slug,
+          content: base64Body
+        };
+        if (imgSha) imgPayload.sha = imgSha;
+
+        const imgPut = await fetch(imgApiUrl, {
+          method: 'PUT',
+          headers: {
+            'Authorization': 'Bearer ' + token,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(imgPayload)
+        });
+        if (!imgPut.ok) {
+          const errInfo = await imgPut.json().catch(function() { return {}; });
+          throw new Error('Gagal muat naik ' + repoFilePath + ': ' + (errInfo.message || imgPut.status));
+        }
+        a.logo = repoFilePath + '?v=' + Date.now();
+        uploaded++;
+      }
+      return uploaded;
+    }
+
     function buildArticleOgPageHtml(item, siteBaseUrl) {
       const base = String(siteBaseUrl || 'https://perisaiuum.org').replace(/\/+$/, '');
       const pageUrl = base + '/artikel/' + encodeURIComponent(item.slug) + '.html';
@@ -5667,8 +5843,9 @@ function sediakanSheet() {
 
         const uploadedCount = await uploadPendingAjkPhotosToGithub(owner, repo, token, statusEl);
         const uploadedPosters = await uploadPendingPostersToGithub(owner, repo, token, statusEl);
-        if (uploadedCount + uploadedPosters > 0) {
-          statusEl.textContent = (uploadedCount + uploadedPosters) + ' gambar/poster dimuat naik. Sedang menyimpan cms-data.json...';
+        const uploadedLogos = await uploadPendingPartnerLogosToGithub(owner, repo, token, statusEl);
+        if (uploadedCount + uploadedPosters + uploadedLogos > 0) {
+          statusEl.textContent = (uploadedCount + uploadedPosters + uploadedLogos) + ' gambar/poster dimuat naik. Sedang menyimpan cms-data.json...';
         }
 
         const jsonStr = JSON.stringify(siteData, null, 2);
